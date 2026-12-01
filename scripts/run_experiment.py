@@ -45,6 +45,8 @@ def commands(stage, paths, out, checkpoints, prepare=False):
         add('run_clip_comparison.py', **base, base_results=p['enhanced_results'], output=out, checkpoints=checkpoints)
         add('analyze_clip.py', **base, results=out, checkpoints=checkpoints)
     elif stage == STAGES[3]:
+        # Analysis also reads benchmark.json; a fresh checkout must generate it.
+        add('run_adaptive.py', **base, prior=p['clip_prior'], output=out, checkpoints=checkpoints, benchmark=True)
         add('run_adaptive.py', **base, prior=p['clip_prior'], output=out, checkpoints=checkpoints)
         add('analyze_adaptive.py', **base, prior=p['clip_prior'], results=out, checkpoints=checkpoints)
     else:
