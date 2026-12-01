@@ -1,0 +1,33 @@
+{
+  "domain": "Art",
+  "seed": 22,
+  "training_seconds": 6.252491099992767,
+  "epochs": [
+    {
+      "epoch": 1,
+      "steps": 121,
+      "loss": 1.4051679446677532,
+      "source_loss": 0.37828160908596575,
+      "target_loss": 2.43205426645673
+    },
+    {
+      "epoch": 2,
+      "steps": 121,
+      "loss": 0.9439226093371053,
+      "source_loss": 0.2600930855293904,
+      "target_loss": 1.6277521326522197
+    },
+    {
+      "epoch": 3,
+      "steps": 121,
+      "loss": 0.7563924279587328,
+      "source_loss": 0.23753298129424577,
+      "target_loss": 1.27525187474637
+    }
+  ],
+  "feature_change_mean_l2": 0.7165813446044922,
+  "q_delta_norm": 2.223203659057617,
+  "v_delta_norm": 1.0921937227249146,
+  "accuracy": 0.816017316017316,
+  "macro_recall": 0.783951817413356
+}

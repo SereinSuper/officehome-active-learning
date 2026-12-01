@@ -1,0 +1,8 @@
+{
+  "wall_seconds": 1661.4357693999773,
+  "runs": 54,
+  "budget_points": 486,
+  "matched_label_anchors": 9,
+  "peak_cuda_mib": 374.3505859375,
+  "frozen_base_parameters_unchanged": true
+}

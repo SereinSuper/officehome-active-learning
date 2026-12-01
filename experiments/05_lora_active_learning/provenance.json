@@ -1,0 +1,512 @@
+{
+  "stage": "05_lora_active_learning",
+  "source_project": "outputs/OfficeHome_coupled",
+  "results_directory": "coupled_results",
+  "expected_runs": 54,
+  "files": [
+    {
+      "source": "outputs/OfficeHome_coupled/prepare.py",
+      "destination": "src/prepare.py",
+      "bytes": 7322,
+      "sha256": "7cfa085f594f0d6ac9e0f4333d032d6cf944761e1bd2868ea43e8ae5211d1bcf"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/strategies.py",
+      "destination": "src/strategies.py",
+      "bytes": 2986,
+      "sha256": "4134bbd302cfb5b4e71246730b34901f52a5e88a9a7d35a86f6fdcbe95be537b"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/run_clip_comparison.py",
+      "destination": "src/run_clip_comparison.py",
+      "bytes": 13496,
+      "sha256": "39acb38456acaab6dc00a88692257ca75bcf8bdb09c522b912382d5e9bcc9ea2"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/adaptive_strategies.py",
+      "destination": "src/adaptive_strategies.py",
+      "bytes": 6000,
+      "sha256": "6689888ae6a16a71f541ba7360cf766f3deec5abe9dff1a13525ad16a51a18bd"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_model.py",
+      "destination": "src/coupled_model.py",
+      "bytes": 6463,
+      "sha256": "bf196c070ca69c25182bf29fc0715c6956adb586cf17d0343d7c5c86e9ec47b8"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/prepare_coupled.py",
+      "destination": "src/prepare_coupled.py",
+      "bytes": 5565,
+      "sha256": "352e8995228b87eaeb1f8faff51c2ef68fdd5146842d7ed6cb1c7b46a9d04021"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/run_coupled.py",
+      "destination": "src/run_coupled.py",
+      "bytes": 13685,
+      "sha256": "1cb1ceb57b528bfda69a7690dbec2b75e74d49d5fb79d0266f09af3d8a5fa599"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/analyze_coupled.py",
+      "destination": "src/analyze_coupled.py",
+      "bytes": 15142,
+      "sha256": "59940f1f782396b1992a855dfb48d9e1ec9c19fadb80b4675294e87c3c280756"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/anchors/Art/11/metrics.json",
+      "destination": "coupled_results/anchors/Art/11/metrics.json",
+      "bytes": 821,
+      "sha256": "34835fb1899e2456e49d5a91166331f2645165f962198b0c9befda1370ea835a"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/anchors/Art/22/metrics.json",
+      "destination": "coupled_results/anchors/Art/22/metrics.json",
+      "bytes": 815,
+      "sha256": "9bcab98cb6cc0582408f717e2dd4edc89121dde0b4529c457c1f0942a7673e74"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/anchors/Art/33/metrics.json",
+      "destination": "coupled_results/anchors/Art/33/metrics.json",
+      "bytes": 820,
+      "sha256": "10923179f569adf796c5b6a098028a61fefe4a4236cd6a4105b878b15382319e"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/anchors/Clipart/11/metrics.json",
+      "destination": "coupled_results/anchors/Clipart/11/metrics.json",
+      "bytes": 820,
+      "sha256": "445d31372b98566c9bc1290c772ccf3c05d0e9d65b50934a50c397ac28e7c195"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/anchors/Clipart/22/metrics.json",
+      "destination": "coupled_results/anchors/Clipart/22/metrics.json",
+      "bytes": 825,
+      "sha256": "99357ab7bdcbd3a49626649ead1ca2d4fd2ccba175a1fcd1a9f9d8f3972b0eb1"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/anchors/Clipart/33/metrics.json",
+      "destination": "coupled_results/anchors/Clipart/33/metrics.json",
+      "bytes": 819,
+      "sha256": "441069a957db12887e261c32294be4f8393d27eb665d7549d8f062b91e0fe89b"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/anchors/Real/11/metrics.json",
+      "destination": "coupled_results/anchors/Real/11/metrics.json",
+      "bytes": 823,
+      "sha256": "154f519f8b22a961ef25731252c9737733c4bb71c6413395f40d330da0592f40"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/anchors/Real/22/metrics.json",
+      "destination": "coupled_results/anchors/Real/22/metrics.json",
+      "bytes": 821,
+      "sha256": "108a54f20a4db6476760bb6434c39fc510b15148fdf2fa13043fd9b153443e0b"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/anchors/Real/33/metrics.json",
+      "destination": "coupled_results/anchors/Real/33/metrics.json",
+      "bytes": 822,
+      "sha256": "485e0997a41707bf818356b5a75abaf85c760ff9080d06ef388a8c546d973193"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/budget_metrics.csv",
+      "destination": "coupled_results/budget_metrics.csv",
+      "bytes": 64166,
+      "sha256": "666654ead549de696ab2047f37f1c2f053f99be07034ac27b452f8ac9520c567"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/execution_complete.json",
+      "destination": "coupled_results/execution_complete.json",
+      "bytes": 194,
+      "sha256": "4b785bbd238cc71ab71e82eb6c1e3eb949b3222b1794226e0c0e02b40adf1f09"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/figures/curve_Art.png",
+      "destination": "coupled_results/figures/curve_Art.png",
+      "bytes": 167742,
+      "sha256": "4483e4cf042f6966886eb185390c2a4989a48d328226da471a46acfaa1302b7c"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/figures/curve_Clipart.png",
+      "destination": "coupled_results/figures/curve_Clipart.png",
+      "bytes": 187716,
+      "sha256": "e38def048fec0ac9b3a7c3f96b0db3e76a99137622aa7bcb831de9a947f1f081"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/figures/curve_Real.png",
+      "destination": "coupled_results/figures/curve_Real.png",
+      "bytes": 187948,
+      "sha256": "9eee0c1fc38d939e19b1a78941e6b9f5a60ac5f3d0ac557aeeec0c1010147966"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/figures/effects.png",
+      "destination": "coupled_results/figures/effects.png",
+      "bytes": 61180,
+      "sha256": "0bd870070d2c43068759d50de9df96b9d7b71e60ed616b99321e903f3cce57d1"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/figures/losses.png",
+      "destination": "coupled_results/figures/losses.png",
+      "bytes": 112545,
+      "sha256": "169f1d8b5376748793a26900bac786f7fb4fa589aa126a39044d9ab7f0cb2941"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/protocol.json",
+      "destination": "coupled_results/protocol.json",
+      "bytes": 237720,
+      "sha256": "f9fdb4a446b16c1f414765003ad2bb3fe3f2c7e748d48bbfcd179c7707f1adf6"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/frozen/combined/11/metrics.json",
+      "destination": "coupled_results/runs/Art/frozen/combined/11/metrics.json",
+      "bytes": 25433,
+      "sha256": "e4dd87643c0df6b2d6447e868c49ef27af00c59524dc0d136de6871a8475b87a"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/frozen/combined/22/metrics.json",
+      "destination": "coupled_results/runs/Art/frozen/combined/22/metrics.json",
+      "bytes": 25448,
+      "sha256": "7e238c56f059ad93ac0047e540a2938b3b6c12a150a21c99944f206da8af5264"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/frozen/combined/33/metrics.json",
+      "destination": "coupled_results/runs/Art/frozen/combined/33/metrics.json",
+      "bytes": 25438,
+      "sha256": "32db12d8b4a9bf7350ac98d471616d188faf930124154fb533c9b3e48244c00b"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/frozen/disagreement20/11/metrics.json",
+      "destination": "coupled_results/runs/Art/frozen/disagreement20/11/metrics.json",
+      "bytes": 26640,
+      "sha256": "5b984b8998f43db1d49c45f6d04f20657eba854f79abf698c3567a8664708238"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/frozen/disagreement20/22/metrics.json",
+      "destination": "coupled_results/runs/Art/frozen/disagreement20/22/metrics.json",
+      "bytes": 26679,
+      "sha256": "e71004d94eaf1163afb847aff9268191f4a0b862ae1d8ddc3d34ec6abee4d13a"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/frozen/disagreement20/33/metrics.json",
+      "destination": "coupled_results/runs/Art/frozen/disagreement20/33/metrics.json",
+      "bytes": 26636,
+      "sha256": "2e154b4b7e31e8bd1b17f821f51d0cd99f12377e9aebb6a0a683cbb1ae9239f7"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/frozen/random/11/metrics.json",
+      "destination": "coupled_results/runs/Art/frozen/random/11/metrics.json",
+      "bytes": 25535,
+      "sha256": "f88b124925d9eff449a26086e54bc2c8fbd413a8e6b37b970e9ed4281440e7d4"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/frozen/random/22/metrics.json",
+      "destination": "coupled_results/runs/Art/frozen/random/22/metrics.json",
+      "bytes": 25544,
+      "sha256": "775a53e97231008af3738ec2c7122aa80a9b34c1c6b05db8bd988762fbaae5ff"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/frozen/random/33/metrics.json",
+      "destination": "coupled_results/runs/Art/frozen/random/33/metrics.json",
+      "bytes": 25472,
+      "sha256": "8181bb3e8d65ab4b87e79cfdecc39e223946adeb0aec58bd83bb86e51a758d37"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/lora/combined/11/metrics.json",
+      "destination": "coupled_results/runs/Art/lora/combined/11/metrics.json",
+      "bytes": 25808,
+      "sha256": "5c2ae2311cb68829abe02d47c7a45f44afab87f4416ef13728bdfa03d640fb33"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/lora/combined/22/metrics.json",
+      "destination": "coupled_results/runs/Art/lora/combined/22/metrics.json",
+      "bytes": 25844,
+      "sha256": "a1dbf4f0fdda7acfc88a4ca6a119e9621d01c028592ddb8d1a6589ab994a442a"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/lora/combined/33/metrics.json",
+      "destination": "coupled_results/runs/Art/lora/combined/33/metrics.json",
+      "bytes": 25839,
+      "sha256": "48655c03e3e51fdc45083b2913241341fb4ce5867f4ad5783fe09cb5cb9a70dc"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/lora/disagreement20/11/metrics.json",
+      "destination": "coupled_results/runs/Art/lora/disagreement20/11/metrics.json",
+      "bytes": 26731,
+      "sha256": "a473fee9bd97b08941704220d6f8c34babb51e91cd039a17a902702f28fc31a1"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/lora/disagreement20/22/metrics.json",
+      "destination": "coupled_results/runs/Art/lora/disagreement20/22/metrics.json",
+      "bytes": 26872,
+      "sha256": "6afac8100ef0436bc5c2d841197b676940dca7cf20982b5d25d33b91734c7918"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/lora/disagreement20/33/metrics.json",
+      "destination": "coupled_results/runs/Art/lora/disagreement20/33/metrics.json",
+      "bytes": 26800,
+      "sha256": "f7c98e9cd90df9b7fb7ec6958cdaa8659e6219227d6cb3248caa2ca28dd00511"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/lora/random/11/metrics.json",
+      "destination": "coupled_results/runs/Art/lora/random/11/metrics.json",
+      "bytes": 25825,
+      "sha256": "e3d45fdab72942a3981c01ca15212ee0479fca14f9be427afa33cb2abe300cdb"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/lora/random/22/metrics.json",
+      "destination": "coupled_results/runs/Art/lora/random/22/metrics.json",
+      "bytes": 25838,
+      "sha256": "1e7c9c9277c3543044b36c75bcca1a860ae27e01e8d8de39696fed9b3935243f"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Art/lora/random/33/metrics.json",
+      "destination": "coupled_results/runs/Art/lora/random/33/metrics.json",
+      "bytes": 25868,
+      "sha256": "c02195729da3fd7284d8c2778a0d51d638fc72502e826cd1053767f8b3eefc4b"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/frozen/combined/11/metrics.json",
+      "destination": "coupled_results/runs/Clipart/frozen/combined/11/metrics.json",
+      "bytes": 25288,
+      "sha256": "9b5fbb0ddcb98f74ebf6ca3c3bc8802b8782d6054e1eb09d0e77e4247b08b465"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/frozen/combined/22/metrics.json",
+      "destination": "coupled_results/runs/Clipart/frozen/combined/22/metrics.json",
+      "bytes": 25310,
+      "sha256": "9fe2628d52129dfcca0a8583ecdea96e79a862365c7bca0f43eb9140daf11857"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/frozen/combined/33/metrics.json",
+      "destination": "coupled_results/runs/Clipart/frozen/combined/33/metrics.json",
+      "bytes": 25298,
+      "sha256": "17eb8e17bd36806c4f95e90c878c2c483c8b7904b3de779a7feeb9e78a86fb34"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/frozen/disagreement20/11/metrics.json",
+      "destination": "coupled_results/runs/Clipart/frozen/disagreement20/11/metrics.json",
+      "bytes": 26773,
+      "sha256": "9f9cf29ad7210ed25e46850f5f3e4d9713e2fcbce8889036fd627a097d7aa473"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/frozen/disagreement20/22/metrics.json",
+      "destination": "coupled_results/runs/Clipart/frozen/disagreement20/22/metrics.json",
+      "bytes": 26737,
+      "sha256": "0cdad89106db1eb712370e95325a091cd51d9ccd11cbb322eff7d1b04dcacdbc"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/frozen/disagreement20/33/metrics.json",
+      "destination": "coupled_results/runs/Clipart/frozen/disagreement20/33/metrics.json",
+      "bytes": 26818,
+      "sha256": "716107abc4e6be8dcb3063dd64829ef7d01474bf4598f022c4434cb3eb8f032c"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/frozen/random/11/metrics.json",
+      "destination": "coupled_results/runs/Clipart/frozen/random/11/metrics.json",
+      "bytes": 25362,
+      "sha256": "e2aaeb40f070d6b5f3a792193fbb7972e75addcc2b0aae65f4f3f0947a32f20f"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/frozen/random/22/metrics.json",
+      "destination": "coupled_results/runs/Clipart/frozen/random/22/metrics.json",
+      "bytes": 25341,
+      "sha256": "6fa13e8df060223c84cb245e0d1d32e3a166f807b471b1d75d7c789203d002ba"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/frozen/random/33/metrics.json",
+      "destination": "coupled_results/runs/Clipart/frozen/random/33/metrics.json",
+      "bytes": 25330,
+      "sha256": "42c83a139dd79d2cd73715d26e9519242cd6dbb23450d8cbfe766f95cc884b43"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/lora/combined/11/metrics.json",
+      "destination": "coupled_results/runs/Clipart/lora/combined/11/metrics.json",
+      "bytes": 25619,
+      "sha256": "da674bf98dba992fbd2a9353ea69264b411d4039dbb4bf2d92d3e0c10ee3365a"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/lora/combined/22/metrics.json",
+      "destination": "coupled_results/runs/Clipart/lora/combined/22/metrics.json",
+      "bytes": 25636,
+      "sha256": "16652c7877c963acb3b9110dd75441ee4fb3c5a83c7667e7e7dca1fffd041264"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/lora/combined/33/metrics.json",
+      "destination": "coupled_results/runs/Clipart/lora/combined/33/metrics.json",
+      "bytes": 25672,
+      "sha256": "a117cc2d688fbd97423dae1243cead104b32a5a9dc89e9c2a39fd15874450044"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/lora/disagreement20/11/metrics.json",
+      "destination": "coupled_results/runs/Clipart/lora/disagreement20/11/metrics.json",
+      "bytes": 27022,
+      "sha256": "2d6b4f082b97da1fd2f44d94c9631fd924f296375bd2cbc44b382f4cb406c46f"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/lora/disagreement20/22/metrics.json",
+      "destination": "coupled_results/runs/Clipart/lora/disagreement20/22/metrics.json",
+      "bytes": 27067,
+      "sha256": "228b1905f418b64c176444ff13e97cf8568b447d905ba3bea1ff8c57b4f1a290"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/lora/disagreement20/33/metrics.json",
+      "destination": "coupled_results/runs/Clipart/lora/disagreement20/33/metrics.json",
+      "bytes": 27173,
+      "sha256": "5457b79ef00f9948778bf99dbacffb8023e101e25f6911bdd982a1fb09fedcf3"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/lora/random/11/metrics.json",
+      "destination": "coupled_results/runs/Clipart/lora/random/11/metrics.json",
+      "bytes": 25784,
+      "sha256": "2d0c00314752ea6099f82a2e9e8d4656d2fa9b915cf289291076395f76831d3b"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/lora/random/22/metrics.json",
+      "destination": "coupled_results/runs/Clipart/lora/random/22/metrics.json",
+      "bytes": 25776,
+      "sha256": "1471c636ee3bfef8c25cbde2f378b8c448faecd4cb827668760fd47e8f7ee043"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Clipart/lora/random/33/metrics.json",
+      "destination": "coupled_results/runs/Clipart/lora/random/33/metrics.json",
+      "bytes": 25756,
+      "sha256": "627847663736a32122680cb034c8f76eab1fb04676315fd9bf71a5a24aefb3e5"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/frozen/combined/11/metrics.json",
+      "destination": "coupled_results/runs/Real/frozen/combined/11/metrics.json",
+      "bytes": 24960,
+      "sha256": "9a6e9febe0021bfce28970ffd67fa63762be368b3490ff64665062218a427c28"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/frozen/combined/22/metrics.json",
+      "destination": "coupled_results/runs/Real/frozen/combined/22/metrics.json",
+      "bytes": 24980,
+      "sha256": "378a7b67e7e9ab08ea049b742993d7b809ea98a1e11a73117db052f5ba629df6"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/frozen/combined/33/metrics.json",
+      "destination": "coupled_results/runs/Real/frozen/combined/33/metrics.json",
+      "bytes": 24964,
+      "sha256": "c9a056c1e0a5f1eba1392376a911f299c1bb0fdd9fef13dbf49e20c61dc3a1ee"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/frozen/disagreement20/11/metrics.json",
+      "destination": "coupled_results/runs/Real/frozen/disagreement20/11/metrics.json",
+      "bytes": 26683,
+      "sha256": "e48aeb61c6aca371cd4e993a0da737bef1200f0c222e98a9020b2c0662a2945a"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/frozen/disagreement20/22/metrics.json",
+      "destination": "coupled_results/runs/Real/frozen/disagreement20/22/metrics.json",
+      "bytes": 26678,
+      "sha256": "163b08f36c2980ff27884c998adf3d7f4faf7ccc01d65d1452a6567262561ed9"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/frozen/disagreement20/33/metrics.json",
+      "destination": "coupled_results/runs/Real/frozen/disagreement20/33/metrics.json",
+      "bytes": 26746,
+      "sha256": "b79a2013e11acfe016fc1753aa3d107c3edc10005a6668edddc996d6f41fadc5"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/frozen/random/11/metrics.json",
+      "destination": "coupled_results/runs/Real/frozen/random/11/metrics.json",
+      "bytes": 24977,
+      "sha256": "e1f5e65d42d1dbae822caaecc01e1f3a3458301361c66a8eb7df92af5ebebab5"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/frozen/random/22/metrics.json",
+      "destination": "coupled_results/runs/Real/frozen/random/22/metrics.json",
+      "bytes": 25001,
+      "sha256": "0602315753717cd784aa2f1e403124ee15b2836b297b9703c79049469a8b7d0b"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/frozen/random/33/metrics.json",
+      "destination": "coupled_results/runs/Real/frozen/random/33/metrics.json",
+      "bytes": 24961,
+      "sha256": "6ac9e4fa55ee9aa5229a0880ec90904f6f72968eb330acf54567cd6d5a0a8add"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/lora/combined/11/metrics.json",
+      "destination": "coupled_results/runs/Real/lora/combined/11/metrics.json",
+      "bytes": 25333,
+      "sha256": "ecc6f7cba277756677fc15d667effbaa64ef57468169690ab640bbba1f0512a3"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/lora/combined/22/metrics.json",
+      "destination": "coupled_results/runs/Real/lora/combined/22/metrics.json",
+      "bytes": 25300,
+      "sha256": "46b853fca6755f9446bfcb23d253eafed12aaeb6e1320e01488cb07c05bb9ee3"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/lora/combined/33/metrics.json",
+      "destination": "coupled_results/runs/Real/lora/combined/33/metrics.json",
+      "bytes": 25312,
+      "sha256": "3c053fa2b2f81f7f9a3bb978471ec90be103728e611f36cc50bb177f8970d985"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/lora/disagreement20/11/metrics.json",
+      "destination": "coupled_results/runs/Real/lora/disagreement20/11/metrics.json",
+      "bytes": 26803,
+      "sha256": "f9dece81e520105bf293e2769966d2a80fbe614ea7c8a71c7abffdf082ae2042"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/lora/disagreement20/22/metrics.json",
+      "destination": "coupled_results/runs/Real/lora/disagreement20/22/metrics.json",
+      "bytes": 26807,
+      "sha256": "6f72b24807282c436a195c563b54120b6c04e6cfa23d50e794e45155de7edbf1"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/lora/disagreement20/33/metrics.json",
+      "destination": "coupled_results/runs/Real/lora/disagreement20/33/metrics.json",
+      "bytes": 26779,
+      "sha256": "4a220124a474251c0221ba3c19eb2104f47ce2c1b8190ed9eb8db45032ee8236"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/lora/random/11/metrics.json",
+      "destination": "coupled_results/runs/Real/lora/random/11/metrics.json",
+      "bytes": 25383,
+      "sha256": "8ceabd8b4d61ce0b23ce70df729d6ec4673bba0b33a250d6ca8e085871924728"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/lora/random/22/metrics.json",
+      "destination": "coupled_results/runs/Real/lora/random/22/metrics.json",
+      "bytes": 25343,
+      "sha256": "7f5bf7a635453181f41192c5d51ab1f52508d488f815b9a17c4bc73bc1981ac9"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/runs/Real/lora/random/33/metrics.json",
+      "destination": "coupled_results/runs/Real/lora/random/33/metrics.json",
+      "bytes": 25416,
+      "sha256": "8f2cb38b4709c578c1361c53d90e6ebb5304d81fda1fb897519a17f6af61cc60"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/coupled_results/summary.json",
+      "destination": "coupled_results/summary.json",
+      "bytes": 51816,
+      "sha256": "a69eab9fe9c6b4dc14b627da3da44184e49eef3d54ed4196bc36e8e8249e78bf"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/environment_freeze.txt",
+      "destination": "environment/environment_freeze.txt",
+      "bytes": 32702,
+      "sha256": "80465d7075fa0718daddd49161f557d34407282e430add0c6d3bd38cceec8d02"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/README.md",
+      "destination": "archive_notes/original_README.md",
+      "bytes": 7569,
+      "sha256": "4a6771f9516f63d4341fd8cd788b1ffb30dbbf1676768e4c2362c4acca77ffc3"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/OfficeHome_编码器适配与主动学习实验报告.md",
+      "destination": "archive_notes/report.md",
+      "bytes": 59454,
+      "sha256": "71232671a110a34b54255b39e9db21d614fa56d21740d0bf0989c1409a8bed9c"
+    },
+    {
+      "source": "outputs/OfficeHome_coupled/quality_checks/model_checks.json",
+      "destination": "quality_checks/model_checks.json",
+      "bytes": 276,
+      "sha256": "6927c6400f659b71891356d6635af4ea5eb9b3e8cfe0ddb5fa445a0559d7a1c9"
+    }
+  ]
+}

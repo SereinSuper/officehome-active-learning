@@ -1,0 +1,33 @@
+{
+  "domain": "Clipart",
+  "seed": 22,
+  "training_seconds": 5.883023299975321,
+  "epochs": [
+    {
+      "epoch": 1,
+      "steps": 121,
+      "loss": 1.6885058801036237,
+      "source_loss": 0.38493070597490986,
+      "target_loss": 2.9920810530008364
+    },
+    {
+      "epoch": 2,
+      "steps": 121,
+      "loss": 1.2523623177827883,
+      "source_loss": 0.2712397579688671,
+      "target_loss": 2.2334848780277348
+    },
+    {
+      "epoch": 3,
+      "steps": 121,
+      "loss": 1.0571756343211025,
+      "source_loss": 0.24684968036560972,
+      "target_loss": 1.8675015879071448
+    }
+  ],
+  "feature_change_mean_l2": 0.7854564785957336,
+  "q_delta_norm": 1.6867637634277344,
+  "v_delta_norm": 1.000789761543274,
+  "accuracy": 0.7203290246768508,
+  "macro_recall": 0.7002631640408492
+}

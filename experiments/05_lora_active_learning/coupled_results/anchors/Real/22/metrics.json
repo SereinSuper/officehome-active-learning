@@ -1,0 +1,33 @@
+{
+  "domain": "Real",
+  "seed": 22,
+  "training_seconds": 6.466873100027442,
+  "epochs": [
+    {
+      "epoch": 1,
+      "steps": 121,
+      "loss": 1.1322855653841633,
+      "source_loss": 0.364959419882002,
+      "target_loss": 1.8996117134724766
+    },
+    {
+      "epoch": 2,
+      "steps": 121,
+      "loss": 0.7795340739005854,
+      "source_loss": 0.24222607190205045,
+      "target_loss": 1.3168420771921963
+    },
+    {
+      "epoch": 3,
+      "steps": 121,
+      "loss": 0.6003526348220415,
+      "source_loss": 0.2220848258122925,
+      "target_loss": 0.9786204385363366
+    }
+  ],
+  "feature_change_mean_l2": 0.6796866655349731,
+  "q_delta_norm": 1.8796474933624268,
+  "v_delta_norm": 1.0999704599380493,
+  "accuracy": 0.8872266973532796,
+  "macro_recall": 0.8726394577347185
+}

@@ -1,0 +1,8 @@
+{
+  "zero_adapter_matches_original_last_block_mixed_precision_max_abs": 0.0,
+  "trainable_encoder_parameters": 12288,
+  "nonzero_q_and_v_gradients": true,
+  "frozen_weights_unchanged": true,
+  "one_step_feature_max_abs_change": 0.0021294355392456055,
+  "passed": true
+}
