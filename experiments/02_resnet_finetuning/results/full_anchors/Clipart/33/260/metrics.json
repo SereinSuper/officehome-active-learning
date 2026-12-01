@@ -1,0 +1,27 @@
+{
+  "mode": "full",
+  "domain": "Clipart",
+  "seed": 33,
+  "budget": 260,
+  "epochs": [
+    {
+      "seconds": 11.464019399951212,
+      "mean_loss": 0.27047017016563535,
+      "steps": 121
+    },
+    {
+      "seconds": 11.511724899988621,
+      "mean_loss": 0.034248810723300806,
+      "steps": 121
+    },
+    {
+      "seconds": 11.419831799925305,
+      "mean_loss": 0.019864215885004227,
+      "steps": 121
+    }
+  ],
+  "encoder_relative_l2_change": 0.04521964212440231,
+  "wall_seconds": 35.13970579998568,
+  "accuracy": 0.5017626321974148,
+  "macro_recall": 0.4950302505041728
+}

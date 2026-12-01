@@ -1,0 +1,950 @@
+{
+  "stage": "02_resnet_finetuning",
+  "source_project": "outputs/OfficeHome_enhanced",
+  "results_directory": "results",
+  "expected_runs": 84,
+  "files": [
+    {
+      "source": "outputs/OfficeHome_enhanced/download_data.py",
+      "destination": "src/download_data.py",
+      "bytes": 4157,
+      "sha256": "a0de0e46da51d4a2c3ad2988cda527015fa70c5602e9183c32f206a1a04a5ed6"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/prepare.py",
+      "destination": "src/prepare.py",
+      "bytes": 7322,
+      "sha256": "7cfa085f594f0d6ac9e0f4333d032d6cf944761e1bd2868ea43e8ae5211d1bcf"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/strategies.py",
+      "destination": "src/strategies.py",
+      "bytes": 2986,
+      "sha256": "4134bbd302cfb5b4e71246730b34901f52a5e88a9a7d35a86f6fdcbe95be537b"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/finetune.py",
+      "destination": "src/finetune.py",
+      "bytes": 12199,
+      "sha256": "3205b188bb13c462d44dc6c5b5ca48b00e26717552faffa4235f1a1f1f1ed7f0"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/train_enhanced.py",
+      "destination": "src/train_enhanced.py",
+      "bytes": 19542,
+      "sha256": "b0b582f8427c4958089544c99a7d625b85b9e02c9c255ca6371cb0ba0dd2a581"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/analyze_enhanced.py",
+      "destination": "src/analyze_enhanced.py",
+      "bytes": 20184,
+      "sha256": "e3efd9020765968d24f8229c34b84894a02287ec28741ae1bd596aa9449c5ced"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/audit_cache.py",
+      "destination": "src/audit_cache.py",
+      "bytes": 2301,
+      "sha256": "f0374315b90484106f490c973e76b43862ee6103f1b170d66af007e7b2ea2979"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/epoch_diagnostics.py",
+      "destination": "src/epoch_diagnostics.py",
+      "bytes": 5467,
+      "sha256": "aeddd9dc953b9fe7fc899590f16d8fa3bd9931e698f846cb8ae8453c5a836b9b"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/budget_metrics.csv",
+      "destination": "results/budget_metrics.csv",
+      "bytes": 19849,
+      "sha256": "552d3d2900e6626195179e2478662a50229a0084a8ef414ca0b996943788795b"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/cache_equivalence_audit.json",
+      "destination": "results/cache_equivalence_audit.json",
+      "bytes": 769,
+      "sha256": "69ef559d0305107e2ae520e44dd4ccd1d3b957a49626164f57bfa4a414b2e390"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/dataset_manifest.json",
+      "destination": "results/dataset_manifest.json",
+      "bytes": 3890584,
+      "sha256": "30b00b504c533ed3ceaef325d9cd3eaec76099c5e0c92c3c104e6733ff95b27e"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/download_provenance.json",
+      "destination": "results/download_provenance.json",
+      "bytes": 424,
+      "sha256": "f85604521ef0a56300f23bbb8611de8638b4d4e20f6403b358e1c87dc11fe114"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/explore20/11/260/metrics.json",
+      "destination": "results/epoch_diagnostics/explore20/11/260/metrics.json",
+      "bytes": 918,
+      "sha256": "3fb91d7b3375ad1b8835491b333044b646b06bfca0030de76d56498f27db4bed"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/explore20/11/520/metrics.json",
+      "destination": "results/epoch_diagnostics/explore20/11/520/metrics.json",
+      "bytes": 916,
+      "sha256": "82876e19db6f266de129d83d53d808a2e778bf9d73ee4de0a635e594fd30efef"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/explore20/11/65/metrics.json",
+      "destination": "results/epoch_diagnostics/explore20/11/65/metrics.json",
+      "bytes": 922,
+      "sha256": "38e0a2e12e430cf0b74aa335aeb0cd7334d74330e4047d01ba0abe6724821a83"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/explore20/22/260/metrics.json",
+      "destination": "results/epoch_diagnostics/explore20/22/260/metrics.json",
+      "bytes": 922,
+      "sha256": "9a783b5e7bb6a054c303b14fe96c79bb3dbd15644dde46064acc88ab0f9c9a8c"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/explore20/22/520/metrics.json",
+      "destination": "results/epoch_diagnostics/explore20/22/520/metrics.json",
+      "bytes": 919,
+      "sha256": "beaa1fdc4eea074bc170243458e25f99aec69ff50605ce53d64555a4fa6c2c24"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/explore20/22/65/metrics.json",
+      "destination": "results/epoch_diagnostics/explore20/22/65/metrics.json",
+      "bytes": 921,
+      "sha256": "515c1f7d6401515b5466271be3d0c49347771e331c3536f9d30865db83370c61"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/explore20/33/260/metrics.json",
+      "destination": "results/epoch_diagnostics/explore20/33/260/metrics.json",
+      "bytes": 923,
+      "sha256": "0d1b90777def41423fa4fba36432f398b638cf3a64b90f42f2feca7c0c6be9b2"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/explore20/33/520/metrics.json",
+      "destination": "results/epoch_diagnostics/explore20/33/520/metrics.json",
+      "bytes": 919,
+      "sha256": "ff2e055fb8f2922a6895a75e623ecbac7959925730b0b6d5e63f957e0df3bcfc"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/explore20/33/65/metrics.json",
+      "destination": "results/epoch_diagnostics/explore20/33/65/metrics.json",
+      "bytes": 920,
+      "sha256": "c2ddebf63d1668fc7be886a24dfaef594ce76d6125e73da43ecb0b42f9e2b62e"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/random/11/260/metrics.json",
+      "destination": "results/epoch_diagnostics/random/11/260/metrics.json",
+      "bytes": 918,
+      "sha256": "f6833b79c947b2ec3d81abd8791b189190201663367bb2aee9545cb3433bf23b"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/random/11/520/metrics.json",
+      "destination": "results/epoch_diagnostics/random/11/520/metrics.json",
+      "bytes": 917,
+      "sha256": "bde67c67d697ba15e77589bd2fcf3b37a20e9385c2840e4e2e99798e6d98d71f"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/random/11/65/metrics.json",
+      "destination": "results/epoch_diagnostics/random/11/65/metrics.json",
+      "bytes": 915,
+      "sha256": "b85e33757f60be9f387c1eba3f86707d8b4b9edd5ba825c7dcd17ddcf1772ed4"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/random/22/260/metrics.json",
+      "destination": "results/epoch_diagnostics/random/22/260/metrics.json",
+      "bytes": 917,
+      "sha256": "559bf047e1452cd7ef1d4a1974e23a6cfc337c2e6671232d3809b709c4311add"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/random/22/520/metrics.json",
+      "destination": "results/epoch_diagnostics/random/22/520/metrics.json",
+      "bytes": 916,
+      "sha256": "4cedeae71928864899c0cbc8857dd368a7c381b393efc9cbf61c550ec59ba4cf"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/random/22/65/metrics.json",
+      "destination": "results/epoch_diagnostics/random/22/65/metrics.json",
+      "bytes": 920,
+      "sha256": "1db1bd7ebafb3c8f63455dbc583628a14cffe1693cafe116c206d40be5ed6d61"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/random/33/260/metrics.json",
+      "destination": "results/epoch_diagnostics/random/33/260/metrics.json",
+      "bytes": 918,
+      "sha256": "96a7c4a9ea4925e57ba8480cef6194d24afab7faab98be25a9f4eabafa938186"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/random/33/520/metrics.json",
+      "destination": "results/epoch_diagnostics/random/33/520/metrics.json",
+      "bytes": 919,
+      "sha256": "7595d8806abd3fb961a7d08d2e87fe76c0260957097742e6f9c6c8a20f8f23c2"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics/random/33/65/metrics.json",
+      "destination": "results/epoch_diagnostics/random/33/65/metrics.json",
+      "bytes": 918,
+      "sha256": "5e9f8add06e39f978de59629deb6ad19c0ad5df837496f2c427fc64b7b07d26a"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics_complete.json",
+      "destination": "results/epoch_diagnostics_complete.json",
+      "bytes": 84,
+      "sha256": "ce263712070485b26e4bcab3b0c5794115d6d331c76a3ab7721844d41a409146"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/epoch_diagnostics_protocol.json",
+      "destination": "results/epoch_diagnostics_protocol.json",
+      "bytes": 531,
+      "sha256": "60febfa2889565ddd4a72b4ac1cc55afcc42bbad187e0949a953dc3958e4f791"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/execution_complete.json",
+      "destination": "results/execution_complete.json",
+      "bytes": 159,
+      "sha256": "74daddbdc40f9ca81f025a3bc511d650a68e0cc414204e7a79990d9f6591ef76"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/figures/curve_Art.png",
+      "destination": "results/figures/curve_Art.png",
+      "bytes": 231909,
+      "sha256": "a0a6a29252278af9cb9ae74446d7c121d96e3b751a884cecc0751c2b8998ac71"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/figures/curve_Clipart.png",
+      "destination": "results/figures/curve_Clipart.png",
+      "bytes": 279582,
+      "sha256": "25de2f6a3f2b01cb9c8efef789168e1f08f0df84b852bb2728fc7d7d1876ab03"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/figures/curve_Real.png",
+      "destination": "results/figures/curve_Real.png",
+      "bytes": 304972,
+      "sha256": "f153ae0b0e36acdd397ecdb8ddbaeec6171377e5cc69e318f138a85348b0bc09"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/figures/encoder_change.png",
+      "destination": "results/figures/encoder_change.png",
+      "bytes": 134958,
+      "sha256": "c9146440b50ce6254f0a2022870bbe07344de91cbc86acbce3dfbae3b93ac67d"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/figures/epoch_diagnostics.png",
+      "destination": "results/figures/epoch_diagnostics.png",
+      "bytes": 218013,
+      "sha256": "0e07107d2bc17c16a75ed7f962bbc2c5c27284a135ccb1a064073ba0884b0bdd"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/figures/exploration_ablation.png",
+      "destination": "results/figures/exploration_ablation.png",
+      "bytes": 164545,
+      "sha256": "82e112cce112c701d95b0c9a162b8542c048931ce852330ee9e5933617cee74e"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/figures/model_capacity.png",
+      "destination": "results/figures/model_capacity.png",
+      "bytes": 56606,
+      "sha256": "f325afc224b5ed83b5145c894a0f83d9748d7b5e44949c8cea394492f3f013c6"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Art/11/520/metrics.json",
+      "destination": "results/full_anchors/Art/11/520/metrics.json",
+      "bytes": 603,
+      "sha256": "37c60d280062597fa0acd3afe6ba086fce8b28cef7e89648d043d295152d9b2d"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Art/22/520/metrics.json",
+      "destination": "results/full_anchors/Art/22/520/metrics.json",
+      "bytes": 602,
+      "sha256": "b540a557932f75b8036fb31d0e282e52c9a32b548d47d947ed722ae6a0dbe218"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Art/33/520/metrics.json",
+      "destination": "results/full_anchors/Art/33/520/metrics.json",
+      "bytes": 604,
+      "sha256": "311d311a78efb0b322fcb9dd01937384e23db7ca7a24f51e5514578cf7d9dcc1"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Clipart/11/260/metrics.json",
+      "destination": "results/full_anchors/Clipart/11/260/metrics.json",
+      "bytes": 607,
+      "sha256": "34851ba45ddbcd33bcc1c10c93c855a4efa07411621f1700b546cd183790d69b"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Clipart/11/520/metrics.json",
+      "destination": "results/full_anchors/Clipart/11/520/metrics.json",
+      "bytes": 603,
+      "sha256": "f5f6aedfd331bd20827511238fee4a087247a677297a92800a36cbd21b425130"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Clipart/22/260/metrics.json",
+      "destination": "results/full_anchors/Clipart/22/260/metrics.json",
+      "bytes": 605,
+      "sha256": "8d4431e942d88b92e0e428f745b3bac65cb0e9b7e97a83e5883074197ed3e062"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Clipart/22/520/metrics.json",
+      "destination": "results/full_anchors/Clipart/22/520/metrics.json",
+      "bytes": 606,
+      "sha256": "cbb1f08446dbedaa3f2ca0e6c2433553f5180342648249f38db3cb34a14860ec"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Clipart/33/260/metrics.json",
+      "destination": "results/full_anchors/Clipart/33/260/metrics.json",
+      "bytes": 609,
+      "sha256": "0eb1007dffdec2788437fb3c5fb56dc1f908c8235d78fa8fff6b4634e49bea42"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Clipart/33/520/metrics.json",
+      "destination": "results/full_anchors/Clipart/33/520/metrics.json",
+      "bytes": 606,
+      "sha256": "02c127b48f78581b2faabff57c9b7cb2daa122c1e6d690e4d161ee49029187b4"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Real/11/260/metrics.json",
+      "destination": "results/full_anchors/Real/11/260/metrics.json",
+      "bytes": 604,
+      "sha256": "fb5c77e27d91653dd22602f2b2dfd953d7b60bd52527c27a31fa387d0d718ddb"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Real/11/520/metrics.json",
+      "destination": "results/full_anchors/Real/11/520/metrics.json",
+      "bytes": 603,
+      "sha256": "3b3eeca6f1c65b7b6b16369865bae7a55d8ffe73cf9b22f4f1a4844018c1e08c"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Real/22/260/metrics.json",
+      "destination": "results/full_anchors/Real/22/260/metrics.json",
+      "bytes": 606,
+      "sha256": "f47876d32d4dbe836fb16fbdf6bd0549f5a0f1da37409d145097dd8709348364"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Real/22/520/metrics.json",
+      "destination": "results/full_anchors/Real/22/520/metrics.json",
+      "bytes": 602,
+      "sha256": "84f183139bb732ceb47ac9bc745cb23d36d7ab90ce6b60632fcbfc4c7920fec3"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Real/33/260/metrics.json",
+      "destination": "results/full_anchors/Real/33/260/metrics.json",
+      "bytes": 606,
+      "sha256": "f250c6e22b8acad6b46d1660d4accf0c47eac76c8eb86a550adf9eeebf2fbf66"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/full_anchors/Real/33/520/metrics.json",
+      "destination": "results/full_anchors/Real/33/520/metrics.json",
+      "bytes": 603,
+      "sha256": "2bc613de78118825407648e9db7e9caec35bc5464e0d9096565f9003ccc9ed67"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/hardware_benchmark.json",
+      "destination": "results/hardware_benchmark.json",
+      "bytes": 1048,
+      "sha256": "18fea4ad09e102f2561372c5376a3d21ba98022826b6a80f538c313ff44b462a"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/postprocess_timing.json",
+      "destination": "results/postprocess_timing.json",
+      "bytes": 108,
+      "sha256": "2ab0543ee5d4f37bb431551afa3805839682ef1b1353ea66ef45ae89fe7ba657"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/preflight_checks.json",
+      "destination": "results/preflight_checks.json",
+      "bytes": 194,
+      "sha256": "d24c67d7d884a7434db1ee25b0dc456fc0ca9b02d0612c0d95b2e6ef272fb78c"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/protocol.json",
+      "destination": "results/protocol.json",
+      "bytes": 234296,
+      "sha256": "b4480380cd650ea345a5f1fcee6c49f55c0207d418cbf3b0b36ff30df7b68faf"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Art/combined/11/metrics.json",
+      "destination": "results/runs/head/Art/combined/11/metrics.json",
+      "bytes": 57005,
+      "sha256": "0bae11da7dd441281be29af33fb5aa3a9e9c69af50127decd7090dbfd3862bbb"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Art/combined/22/metrics.json",
+      "destination": "results/runs/head/Art/combined/22/metrics.json",
+      "bytes": 57008,
+      "sha256": "58de4fab882049f5de939188e4a1ff68f9bdbff3c4a875f482ca09362c9501f1"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Art/combined/33/metrics.json",
+      "destination": "results/runs/head/Art/combined/33/metrics.json",
+      "bytes": 57017,
+      "sha256": "317e3f36bef99c8dded41432c859d0b111920289f412ffd777a8dcc990d2ee93"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Art/explore20/11/metrics.json",
+      "destination": "results/runs/head/Art/explore20/11/metrics.json",
+      "bytes": 57016,
+      "sha256": "b03ad91ac3454479a7882ae294ad9d6bdc883e103c4fb84fc5f4a85d3cae3fee"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Art/explore20/22/metrics.json",
+      "destination": "results/runs/head/Art/explore20/22/metrics.json",
+      "bytes": 57002,
+      "sha256": "9e9016932dfddb8075ed5a5e0ec67dd9c3b9a7e11f3f9609a1f7eb2808de73b1"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Art/explore20/33/metrics.json",
+      "destination": "results/runs/head/Art/explore20/33/metrics.json",
+      "bytes": 57019,
+      "sha256": "0358f0769e3155bca9bc2db200fc5d10143727ee02828c837c77690fbcd1e834"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Art/random/11/metrics.json",
+      "destination": "results/runs/head/Art/random/11/metrics.json",
+      "bytes": 56890,
+      "sha256": "261774afef09df311860da0f8190eb4848c2cf4f02e9938dec4f7ee54dcc1ff8"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Art/random/22/metrics.json",
+      "destination": "results/runs/head/Art/random/22/metrics.json",
+      "bytes": 56907,
+      "sha256": "088df1bc2dbc0bd141ab63ae4d0b012b41b7605ef66969ff07b40734dcabd551"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Art/random/33/metrics.json",
+      "destination": "results/runs/head/Art/random/33/metrics.json",
+      "bytes": 56875,
+      "sha256": "1e94ecd6412e553953696adc43d4159c0c18c41b9edd6eeaffc981460aeeac5f"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/combined/11/metrics.json",
+      "destination": "results/runs/head/Clipart/combined/11/metrics.json",
+      "bytes": 56964,
+      "sha256": "95a01448415b13e08f504366b3a7830676a75196c52d3c3072874f2e43a3dd83"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/combined/22/metrics.json",
+      "destination": "results/runs/head/Clipart/combined/22/metrics.json",
+      "bytes": 56941,
+      "sha256": "29628b427ef2df43f8e8951964c18273c488878f8ba2b20a066e7251e5759345"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/combined/33/metrics.json",
+      "destination": "results/runs/head/Clipart/combined/33/metrics.json",
+      "bytes": 56964,
+      "sha256": "50a0853fb20bc9f6c054abae1aeb9659cafcbb89828ba8b1ec3a48cb70a36339"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/diversity/11/metrics.json",
+      "destination": "results/runs/head/Clipart/diversity/11/metrics.json",
+      "bytes": 56768,
+      "sha256": "9c3f22219c6abce35440dfe30e05a0e51801c0f713e911f7273e12c6542da99f"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/diversity/22/metrics.json",
+      "destination": "results/runs/head/Clipart/diversity/22/metrics.json",
+      "bytes": 56790,
+      "sha256": "f3fb7fce8cd77d3fa31c70d877f7f6a1278c88533e1fd76eaaaf6dff940d669a"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/diversity/33/metrics.json",
+      "destination": "results/runs/head/Clipart/diversity/33/metrics.json",
+      "bytes": 56799,
+      "sha256": "410a0e09ee8753d612fa08981bc52529b8057f517451321a762a0950080a62f3"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/entropy/11/metrics.json",
+      "destination": "results/runs/head/Clipart/entropy/11/metrics.json",
+      "bytes": 56955,
+      "sha256": "bb154b268575d0916712ff42604734917aafea331a93f3692f4ddc4acf7eeafe"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/entropy/22/metrics.json",
+      "destination": "results/runs/head/Clipart/entropy/22/metrics.json",
+      "bytes": 56973,
+      "sha256": "50099f566c02997ebda72baef011b47fa135ea7ce432e9bfbac6115b7646b075"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/entropy/33/metrics.json",
+      "destination": "results/runs/head/Clipart/entropy/33/metrics.json",
+      "bytes": 56970,
+      "sha256": "eb584c50547d8dff6f28fd1b77b744057e45e2e2eb8e2482d0c651b5a295b61f"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/explore20/11/metrics.json",
+      "destination": "results/runs/head/Clipart/explore20/11/metrics.json",
+      "bytes": 56890,
+      "sha256": "9e0d87d7fdaa9ab25ea044e66dde8a93ee0c81232fb759f8b84e0f487af6e6f9"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/explore20/22/metrics.json",
+      "destination": "results/runs/head/Clipart/explore20/22/metrics.json",
+      "bytes": 56938,
+      "sha256": "f4e27a45ffb3b608c5e2cd96e9a04f0d80b7ec3f1158f83491dc0643c6561798"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/explore20/33/metrics.json",
+      "destination": "results/runs/head/Clipart/explore20/33/metrics.json",
+      "bytes": 56887,
+      "sha256": "e756a6bf4cac3f2b032f1565c3765fc719465d580d5239d96f6264bfed436676"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/random/11/metrics.json",
+      "destination": "results/runs/head/Clipart/random/11/metrics.json",
+      "bytes": 56844,
+      "sha256": "599f22cce6c3e790beba6b9cd5b952f76ead938dcb1eacb511c59303001bfa9c"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/random/22/metrics.json",
+      "destination": "results/runs/head/Clipart/random/22/metrics.json",
+      "bytes": 56851,
+      "sha256": "3d69319d0fbf1e048b4f8fa540dbf3e9d38b2cc4fac5e7830682217a63149b97"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Clipart/random/33/metrics.json",
+      "destination": "results/runs/head/Clipart/random/33/metrics.json",
+      "bytes": 56852,
+      "sha256": "5e6cf82cb71c9903c7fe80e57b3b79248e92559a93c9218fa38807b57d41fe0e"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/combined/11/metrics.json",
+      "destination": "results/runs/head/Real/combined/11/metrics.json",
+      "bytes": 56562,
+      "sha256": "9d78a6e2071e94a7add5d51762e00d81e1e46de061fbfb3edb8d6553ada95004"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/combined/22/metrics.json",
+      "destination": "results/runs/head/Real/combined/22/metrics.json",
+      "bytes": 56529,
+      "sha256": "f2151792404ebc7c73cf9ff37bff9542207ca82dacb4d74105cb4e519cae023e"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/combined/33/metrics.json",
+      "destination": "results/runs/head/Real/combined/33/metrics.json",
+      "bytes": 56559,
+      "sha256": "6199ee18d6d099dcc8eb89959c5eb0fe5fd2421abf011aa4d8de35dbf86ead8b"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/diversity/11/metrics.json",
+      "destination": "results/runs/head/Real/diversity/11/metrics.json",
+      "bytes": 56395,
+      "sha256": "50f0a1ddf3308882cbabad9145dee769bda4982e1892712550810f530b14dcbc"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/diversity/22/metrics.json",
+      "destination": "results/runs/head/Real/diversity/22/metrics.json",
+      "bytes": 56422,
+      "sha256": "9ef9cae4811575d05dbdbf0b41f836ded9a3f6552307478039fea38dc1fbff74"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/diversity/33/metrics.json",
+      "destination": "results/runs/head/Real/diversity/33/metrics.json",
+      "bytes": 56423,
+      "sha256": "3cfae494e9b6326b64d876ed95e7999f815cccca5c49467418db2047bb69b776"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/entropy/11/metrics.json",
+      "destination": "results/runs/head/Real/entropy/11/metrics.json",
+      "bytes": 56548,
+      "sha256": "ba882dfbfd14aa13eb9013a8ad1c0a4d109dcd477e167af3d9654ae317a81a3a"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/entropy/22/metrics.json",
+      "destination": "results/runs/head/Real/entropy/22/metrics.json",
+      "bytes": 56607,
+      "sha256": "712cfed81cc467de4299388c7b0bc563d54851880c05f5ee40f9181b8ccedcf6"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/entropy/33/metrics.json",
+      "destination": "results/runs/head/Real/entropy/33/metrics.json",
+      "bytes": 56592,
+      "sha256": "b6f281600d705f94b2a76cc7a0a60018af28e694974d630b74e2851cd999d351"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/explore20/11/metrics.json",
+      "destination": "results/runs/head/Real/explore20/11/metrics.json",
+      "bytes": 56489,
+      "sha256": "b69b8caa9af1b9dd937b91fc9a36266f921832b5b3d77dc2711758beb84a5856"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/explore20/22/metrics.json",
+      "destination": "results/runs/head/Real/explore20/22/metrics.json",
+      "bytes": 56528,
+      "sha256": "e2e8ba57090beac90364de5597c18632f7fb53867e2429ef73dbe5a90a906df9"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/explore20/33/metrics.json",
+      "destination": "results/runs/head/Real/explore20/33/metrics.json",
+      "bytes": 56516,
+      "sha256": "02a8250d74ff2cc6783889f5421df6c6fd53d29416ebeba8948ebba0f29edd9a"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/random/11/metrics.json",
+      "destination": "results/runs/head/Real/random/11/metrics.json",
+      "bytes": 56318,
+      "sha256": "05b83ba7aef3eee66c986f73e3566c3ed094913580e57456cafb4f279e4b900d"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/random/22/metrics.json",
+      "destination": "results/runs/head/Real/random/22/metrics.json",
+      "bytes": 56379,
+      "sha256": "954da9269779846cd4c518678d7bffcce4a950ba8c8b199dc958f00570349c6b"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/head/Real/random/33/metrics.json",
+      "destination": "results/runs/head/Real/random/33/metrics.json",
+      "bytes": 56320,
+      "sha256": "93ad87d6a47852ff017111d7bc2a2502ba1106fab11f0dcc3d2e7ebac88ca1c9"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Art/combined/11/metrics.json",
+      "destination": "results/runs/layer4/Art/combined/11/metrics.json",
+      "bytes": 57044,
+      "sha256": "e0ada472622c135f414201aa92144b31838988faa1949f65d393c3f594ec3934"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Art/combined/22/metrics.json",
+      "destination": "results/runs/layer4/Art/combined/22/metrics.json",
+      "bytes": 57028,
+      "sha256": "fa8485e843d36bbd98e91686c8279c4df88ed6a3cb40eb3a82c0c24468fc3d64"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Art/combined/33/metrics.json",
+      "destination": "results/runs/layer4/Art/combined/33/metrics.json",
+      "bytes": 57029,
+      "sha256": "6bfecd47559b71a647012ad1c6256801d045419486df0dad60e0af0f797a8d2b"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Art/explore20/11/metrics.json",
+      "destination": "results/runs/layer4/Art/explore20/11/metrics.json",
+      "bytes": 57018,
+      "sha256": "61a9fa27322c1779850cfa4300d922ae9d800fdd17a3c363bbd707aeb869af1e"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Art/explore20/22/metrics.json",
+      "destination": "results/runs/layer4/Art/explore20/22/metrics.json",
+      "bytes": 57079,
+      "sha256": "c63feb22f07d577ef833c58a496ad32b1377285d963dc756c6f240455953fbc6"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Art/explore20/33/metrics.json",
+      "destination": "results/runs/layer4/Art/explore20/33/metrics.json",
+      "bytes": 57001,
+      "sha256": "78c3d2ae824b5b81fa89a294fd0694f9bef42425936b9db9b1cc21278918c7fd"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Art/random/11/metrics.json",
+      "destination": "results/runs/layer4/Art/random/11/metrics.json",
+      "bytes": 57009,
+      "sha256": "7d2395b68bc094873d77c3987adc470207de07dfcf8c373128d9d9b2dc16976c"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Art/random/22/metrics.json",
+      "destination": "results/runs/layer4/Art/random/22/metrics.json",
+      "bytes": 57012,
+      "sha256": "4f752a9e1fe3c7fd3356282c40e5505b4130b27ef6b22b7cc54d8f0288cdd421"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Art/random/33/metrics.json",
+      "destination": "results/runs/layer4/Art/random/33/metrics.json",
+      "bytes": 57008,
+      "sha256": "22d79d965c9531990e19d8b9d309227a6951e073179d02e0b5c96dee486a46a9"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/combined/11/metrics.json",
+      "destination": "results/runs/layer4/Clipart/combined/11/metrics.json",
+      "bytes": 56941,
+      "sha256": "c6efc16f01f1b75c61b7be00e0ba29dd0606913bfbd9d8b95630ef2ef755e1f6"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/combined/22/metrics.json",
+      "destination": "results/runs/layer4/Clipart/combined/22/metrics.json",
+      "bytes": 56965,
+      "sha256": "3d5f36cfa3a6c4c28de850d56290161199e433ecb8ac4087a764534d8b11a176"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/combined/33/metrics.json",
+      "destination": "results/runs/layer4/Clipart/combined/33/metrics.json",
+      "bytes": 56975,
+      "sha256": "cc01acd013ba3bb02f9e1ebff494b352795c1ce5fe01a9dc48af93cd23d4ccd6"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/diversity/11/metrics.json",
+      "destination": "results/runs/layer4/Clipart/diversity/11/metrics.json",
+      "bytes": 56933,
+      "sha256": "5a418ac31f4cc0f154dd5e48a2818fad0c739c02b258f33d3f02033968fb7697"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/diversity/22/metrics.json",
+      "destination": "results/runs/layer4/Clipart/diversity/22/metrics.json",
+      "bytes": 56977,
+      "sha256": "aafcf848cd50b6d359382cd47d41c79ee5b46c04f450047d64eb66cd651b70aa"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/diversity/33/metrics.json",
+      "destination": "results/runs/layer4/Clipart/diversity/33/metrics.json",
+      "bytes": 56915,
+      "sha256": "2acb366823bb3ead9d466ea981a9c1efd8b6340d38d6a2a61426d9d00cfc8b91"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/entropy/11/metrics.json",
+      "destination": "results/runs/layer4/Clipart/entropy/11/metrics.json",
+      "bytes": 56987,
+      "sha256": "992320dbbf35ce07fafc3f3527a785d7ae8af0ca07f7ec082bf0148676f2b60d"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/entropy/22/metrics.json",
+      "destination": "results/runs/layer4/Clipart/entropy/22/metrics.json",
+      "bytes": 57015,
+      "sha256": "14b59a95064955cb3693fe3aaabf3f13161a618825e7817fa48a4d5e12341237"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/entropy/33/metrics.json",
+      "destination": "results/runs/layer4/Clipart/entropy/33/metrics.json",
+      "bytes": 57026,
+      "sha256": "22030c09ef2522fbcc0b6cee6a4fdda1b1d6d981268832d75bd39b0d7063b146"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/explore20/11/metrics.json",
+      "destination": "results/runs/layer4/Clipart/explore20/11/metrics.json",
+      "bytes": 56974,
+      "sha256": "74f33a6dd13d8f156afeaf8124bfce7d1a5833741114690ff98cf6a88dfb13df"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/explore20/22/metrics.json",
+      "destination": "results/runs/layer4/Clipart/explore20/22/metrics.json",
+      "bytes": 56979,
+      "sha256": "a412f104c33e603a92b5993ba9d08dd7d21a8714f22ec1998b837a5e26fb5196"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/explore20/33/metrics.json",
+      "destination": "results/runs/layer4/Clipart/explore20/33/metrics.json",
+      "bytes": 56940,
+      "sha256": "a7a063d21081368ae8460d3bb23014bac3f93dceb8e60809d7db6f34cc9690b3"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/random/11/metrics.json",
+      "destination": "results/runs/layer4/Clipart/random/11/metrics.json",
+      "bytes": 56940,
+      "sha256": "ef014e6c7ce3dde5415b6c2d3db3ca2bb2abbba0e2d0086975a117a446cd6705"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/random/22/metrics.json",
+      "destination": "results/runs/layer4/Clipart/random/22/metrics.json",
+      "bytes": 56874,
+      "sha256": "624dc39a10c007078dc09c3f0aa618e3908dc5075bdf896c26e1ad57aecce9e2"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Clipart/random/33/metrics.json",
+      "destination": "results/runs/layer4/Clipart/random/33/metrics.json",
+      "bytes": 56858,
+      "sha256": "0b9d224b38a410d992f2c3cadb817451fce1c5125f38b131518745185dfdd307"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/combined/11/metrics.json",
+      "destination": "results/runs/layer4/Real/combined/11/metrics.json",
+      "bytes": 56529,
+      "sha256": "89d7d10f44fdc21186a5a42233abcf4fe70a9735885e11b98262044f05422f1c"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/combined/22/metrics.json",
+      "destination": "results/runs/layer4/Real/combined/22/metrics.json",
+      "bytes": 56555,
+      "sha256": "79420a481e5746edffd5eef289a74dca4e727ccbe41bbddd06ccc6b54b6f1a06"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/combined/33/metrics.json",
+      "destination": "results/runs/layer4/Real/combined/33/metrics.json",
+      "bytes": 56528,
+      "sha256": "403272e078b1cb44c5694d1e03318974d33cf986e819c49f485f0c77b2434987"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/diversity/11/metrics.json",
+      "destination": "results/runs/layer4/Real/diversity/11/metrics.json",
+      "bytes": 56514,
+      "sha256": "8750ac960b924d0011188c41792f4b8d1b1e7cf4fc01e4a6cf648a5e141d1fbc"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/diversity/22/metrics.json",
+      "destination": "results/runs/layer4/Real/diversity/22/metrics.json",
+      "bytes": 56550,
+      "sha256": "5b214af5a701d14a1bb153bb71c7eaca7d58f9df95dcdd0a009a01214cd07f9f"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/diversity/33/metrics.json",
+      "destination": "results/runs/layer4/Real/diversity/33/metrics.json",
+      "bytes": 56525,
+      "sha256": "b4279539ee12e21f780475a7b7e48c83e211d24ddf9d78ed043114af81346850"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/entropy/11/metrics.json",
+      "destination": "results/runs/layer4/Real/entropy/11/metrics.json",
+      "bytes": 56564,
+      "sha256": "10967a29d760023f2e80d4f3c6f09cf609577d596edbaebbd7cefc1a023c0ad5"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/entropy/22/metrics.json",
+      "destination": "results/runs/layer4/Real/entropy/22/metrics.json",
+      "bytes": 56569,
+      "sha256": "707a4ed60e5cb61e25b72a3815e024c478121ca5a0c9d56ddafe488609c3fcc9"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/entropy/33/metrics.json",
+      "destination": "results/runs/layer4/Real/entropy/33/metrics.json",
+      "bytes": 56565,
+      "sha256": "dd5e3e5301bfcddb4d1d5f0c1f942c11779eccc44b3be8351f07ee54516886a9"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/explore20/11/metrics.json",
+      "destination": "results/runs/layer4/Real/explore20/11/metrics.json",
+      "bytes": 56541,
+      "sha256": "37673b1e14e969bdccee3fe3a83e680295b9887ce9f87d53a19b7bd6dd43301d"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/explore20/22/metrics.json",
+      "destination": "results/runs/layer4/Real/explore20/22/metrics.json",
+      "bytes": 56564,
+      "sha256": "4b7944a6a26d3bd355680f64669e4f5f41b96e799a40e37d5d48855b2a9061e5"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/explore20/33/metrics.json",
+      "destination": "results/runs/layer4/Real/explore20/33/metrics.json",
+      "bytes": 56566,
+      "sha256": "4c32b24513a3d0051db1605ea630fd8512c180e4b91a10a6ca4ec9a45a515816"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/explore40/11/metrics.json",
+      "destination": "results/runs/layer4/Real/explore40/11/metrics.json",
+      "bytes": 56520,
+      "sha256": "a651b8b957843dce67a7d40ed086aabc0b037f74dd6d34db24008154da1042aa"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/explore40/22/metrics.json",
+      "destination": "results/runs/layer4/Real/explore40/22/metrics.json",
+      "bytes": 56548,
+      "sha256": "f84f787a9803d5e068ea735b01ad971c839ed39d5aa7c17bf9f762d1cd68b622"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/explore40/33/metrics.json",
+      "destination": "results/runs/layer4/Real/explore40/33/metrics.json",
+      "bytes": 56540,
+      "sha256": "f6008bb832d4997215e31b404ace2818026cc0bda5a28c2a53a80a23caaa3d25"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/random/11/metrics.json",
+      "destination": "results/runs/layer4/Real/random/11/metrics.json",
+      "bytes": 56584,
+      "sha256": "19108651c73a19e3014f59896f47bdfc9bfad5962a5f09a9529c593e45b74daa"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/random/22/metrics.json",
+      "destination": "results/runs/layer4/Real/random/22/metrics.json",
+      "bytes": 56594,
+      "sha256": "7acc0f6850bfb5438b7fe561b0ef83ec6388752edfa418cb2d1b1950ea24f939"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/random/33/metrics.json",
+      "destination": "results/runs/layer4/Real/random/33/metrics.json",
+      "bytes": 56575,
+      "sha256": "a806d270b3c8e63eaa3e5366db1047d2c19e48ab243707013528513500370fd1"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/random_explore20/11/metrics.json",
+      "destination": "results/runs/layer4/Real/random_explore20/11/metrics.json",
+      "bytes": 56692,
+      "sha256": "31854814e890ae09f380819bc2790ef4a214e48bf1cd4cc8a863feb351d316bc"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/random_explore20/22/metrics.json",
+      "destination": "results/runs/layer4/Real/random_explore20/22/metrics.json",
+      "bytes": 56726,
+      "sha256": "cb86cfe50fd35e43ad70685afee67d0b46d5cab3b045fbe3bc71cbeff697eac0"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/runs/layer4/Real/random_explore20/33/metrics.json",
+      "destination": "results/runs/layer4/Real/random_explore20/33/metrics.json",
+      "bytes": 56673,
+      "sha256": "b5968c1a68652bb2523a8e003b94cb54a7f6e07454b5bc8e3bd863dccf79b2f2"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/source/full/11/source.json",
+      "destination": "results/source/full/11/source.json",
+      "bytes": 1354,
+      "sha256": "7cc93e078e1dc823c05a67be8fbbfe74f49cfc2f59eee2d62e90717db2d03e9d"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/source/full/22/source.json",
+      "destination": "results/source/full/22/source.json",
+      "bytes": 1352,
+      "sha256": "3d3807a43d9433a33e56eb59f3f64fd4683692552d0a756a6db579e017551d51"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/source/full/33/source.json",
+      "destination": "results/source/full/33/source.json",
+      "bytes": 1355,
+      "sha256": "2fe1297e921ce99e57e46d4df713eec3d245ed8dd1b57d22df98d9d362e54ba8"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/source/head/11/source.json",
+      "destination": "results/source/head/11/source.json",
+      "bytes": 1357,
+      "sha256": "f30b1e5df58ba8e02d75a273d2da22f9710703676a2e9105016d448e0377da65"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/source/head/22/source.json",
+      "destination": "results/source/head/22/source.json",
+      "bytes": 1355,
+      "sha256": "5ca6d1a9a5e977f8366ea2405dfd8cb6f3660291608d5c7e06a649330ef85fc1"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/source/head/33/source.json",
+      "destination": "results/source/head/33/source.json",
+      "bytes": 1355,
+      "sha256": "41889a78782b5584f9417c06695bc1a9d76150c0f039020ba74b756746391ac9"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/source/layer4/11/source.json",
+      "destination": "results/source/layer4/11/source.json",
+      "bytes": 1355,
+      "sha256": "3e402a74d05366b7bc475148f41c7f9d3f2874f3f55691f4b33c4697af3f6e6d"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/source/layer4/22/source.json",
+      "destination": "results/source/layer4/22/source.json",
+      "bytes": 1359,
+      "sha256": "2560c25f5e585050ae9539fb16346a6f0cc6dc9959fcfe7a6a4af5a9404553f1"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/source/layer4/33/source.json",
+      "destination": "results/source/layer4/33/source.json",
+      "bytes": 1358,
+      "sha256": "0ef9004e1d5165f3d1ca4185538e428fd52afba934903cdbcbe4ae46861407c7"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/results/summary.json",
+      "destination": "results/summary.json",
+      "bytes": 109647,
+      "sha256": "afff7e364f4b308c31f82044c4fe630ff64b26c73ebd504dafae00a1fd277e6f"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/environment.txt",
+      "destination": "environment/environment.txt",
+      "bytes": 252,
+      "sha256": "6a4189f64e02ce4036dbfbe05cb90cb2733379014d4ca8cb2b5b1cca648feda9"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/environment_freeze.txt",
+      "destination": "environment/environment_freeze.txt",
+      "bytes": 32481,
+      "sha256": "6a9ee2a9f12ea4b0e82ecf9da59770ba80d7aa54ea077e127692027830a96110"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/README.md",
+      "destination": "archive_notes/original_README.md",
+      "bytes": 9655,
+      "sha256": "99c81f4b4356431ecc062aa5ee46bb104a3cac08ede1bad644dc79255bbb9bb4"
+    },
+    {
+      "source": "outputs/OfficeHome_enhanced/OfficeHome_增强版实验报告.md",
+      "destination": "archive_notes/report.md",
+      "bytes": 22407,
+      "sha256": "ffa6a6f517874321decbb49f5c107b30369854ba35a888edfc5cbc33d9b23644"
+    }
+  ]
+}

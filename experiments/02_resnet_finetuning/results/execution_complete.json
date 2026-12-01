@@ -1,0 +1,7 @@
+{
+  "wall_seconds": 8152.8211381,
+  "peak_cuda_allocated_mib": 1047.931640625,
+  "active_runs": 84,
+  "active_budget_points": 756,
+  "full_anchors": 15
+}

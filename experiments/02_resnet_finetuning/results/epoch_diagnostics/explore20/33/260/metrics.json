@@ -1,0 +1,38 @@
+{
+  "method": "explore20",
+  "seed": 33,
+  "budget": 260,
+  "rows": [
+    {
+      "epoch": 0,
+      "accuracy": 0.6789413118527042,
+      "macro_recall": 0.6614524299758879
+    },
+    {
+      "epoch": 1,
+      "seconds": 5.829473000019789,
+      "mean_loss": 0.27084663153187305,
+      "steps": 121,
+      "accuracy": 0.7387802071346375,
+      "macro_recall": 0.7199202429572755
+    },
+    {
+      "epoch": 2,
+      "seconds": 6.042896999977529,
+      "mean_loss": 0.03665315064270634,
+      "steps": 121,
+      "accuracy": 0.7295742232451093,
+      "macro_recall": 0.7101014729098797
+    },
+    {
+      "epoch": 3,
+      "seconds": 5.8957636000122875,
+      "mean_loss": 0.022044317011744523,
+      "steps": 121,
+      "accuracy": 0.7399309551208285,
+      "macro_recall": 0.7204027503152294
+    }
+  ],
+  "main_model_probability_difference": 0.0,
+  "wall_seconds": 19.755622400087304
+}

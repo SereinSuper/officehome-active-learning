@@ -1,0 +1,8 @@
+{
+  "official_description": "https://www.hemanthdv.org/officeHomeDataset.html",
+  "download_url": "https://huggingface.co/datasets/Kellter/OfficeHomeDataset/resolve/main/Office-Home.zip",
+  "archive_bytes": 1132584657,
+  "sha256": "e0166b22856395fb17a55fbe88e566291382c4590644a83558e4ad3221962a3f",
+  "access_date": "2026-11-29",
+  "note": "Third-party ZIP mirror. Validate category/domain counts after extraction."
+}

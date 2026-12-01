@@ -1,0 +1,30 @@
+{
+  "source_images_only": true,
+  "original_and_horizontal_flip_checked": true,
+  "batch_checks": [
+    {
+      "batch_size": 32,
+      "flipped_images": 11,
+      "feature_max_abs_difference": 0.0006432235240936279,
+      "probability_max_abs_difference": 0.007688045501708984
+    },
+    {
+      "batch_size": 41,
+      "flipped_images": 23,
+      "feature_max_abs_difference": 0.0,
+      "probability_max_abs_difference": 0.0
+    },
+    {
+      "batch_size": 64,
+      "flipped_images": 33,
+      "feature_max_abs_difference": 0.0,
+      "probability_max_abs_difference": 0.0
+    },
+    {
+      "batch_size": 128,
+      "flipped_images": 55,
+      "feature_max_abs_difference": 0.0,
+      "probability_max_abs_difference": 0.0
+    }
+  ]
+}

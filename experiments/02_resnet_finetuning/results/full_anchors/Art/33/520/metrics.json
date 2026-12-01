@@ -1,0 +1,27 @@
+{
+  "mode": "full",
+  "domain": "Art",
+  "seed": 33,
+  "budget": 520,
+  "epochs": [
+    {
+      "seconds": 11.469300600001588,
+      "mean_loss": 0.33695909294707715,
+      "steps": 121
+    },
+    {
+      "seconds": 11.435121900052764,
+      "mean_loss": 0.04552927687148417,
+      "steps": 121
+    },
+    {
+      "seconds": 11.499155199970119,
+      "mean_loss": 0.025128198941507616,
+      "steps": 121
+    }
+  ],
+  "encoder_relative_l2_change": 0.04625734883795112,
+  "wall_seconds": 34.97588300006464,
+  "accuracy": 0.6277056277056277,
+  "macro_recall": 0.5723447919601765
+}

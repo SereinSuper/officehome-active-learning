@@ -1,0 +1,28 @@
+{
+  "declared_date": "2026-11-30",
+  "domain": "Real",
+  "mode": "layer4",
+  "methods": [
+    "random",
+    "explore20"
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "budgets": [
+    65,
+    260,
+    520
+  ],
+  "epochs": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "fixed_acquired_sets": "Use saved main-run samples at each budget",
+  "purpose": "Learning/overfitting diagnostics; main results keep the fixed 3-epoch model",
+  "code_sha256": "aeddd9dc953b9fe7fc899590f16d8fa3bd9931e698f846cb8ae8453c5a836b9b"
+}

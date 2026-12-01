@@ -1,0 +1,52 @@
+{
+  "best_epoch": 5,
+  "trials": [
+    {
+      "epoch": 0,
+      "accuracy": 0.8598130841121495,
+      "macro_recall": 0.8417277167277167
+    },
+    {
+      "epoch": 1,
+      "seconds": 2.9107388999545947,
+      "mean_loss": 0.5162938971164798,
+      "steps": 121,
+      "accuracy": 0.8785046728971962,
+      "macro_recall": 0.8688400488400487
+    },
+    {
+      "epoch": 2,
+      "seconds": 2.9202218999853358,
+      "mean_loss": 0.22562172171498132,
+      "steps": 121,
+      "accuracy": 0.8925233644859814,
+      "macro_recall": 0.8837362637362637
+    },
+    {
+      "epoch": 3,
+      "seconds": 2.9088605999713764,
+      "mean_loss": 0.12056654888736315,
+      "steps": 121,
+      "accuracy": 0.9135514018691588,
+      "macro_recall": 0.9144383394383394
+    },
+    {
+      "epoch": 4,
+      "seconds": 2.9329181999200955,
+      "mean_loss": 0.07272813647739158,
+      "steps": 121,
+      "accuracy": 0.9228971962616822,
+      "macro_recall": 0.9151831501831502
+    },
+    {
+      "epoch": 5,
+      "seconds": 2.9191742999246344,
+      "mean_loss": 0.045401896080694906,
+      "steps": 121,
+      "accuracy": 0.927570093457944,
+      "macro_recall": 0.920909645909646
+    }
+  ],
+  "checkpoint_sha256": "2ad7388509d71a386899cb5002b9023c2c4dea456cefd7577c0dab9863fe970a",
+  "trainable_parameters": 8427073
+}

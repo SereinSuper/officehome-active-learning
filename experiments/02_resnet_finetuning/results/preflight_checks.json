@@ -1,0 +1,6 @@
+{
+  "cached_head_matches_direct_encoder_max_difference": 0.0,
+  "frozen_early_layer_unchanged": true,
+  "trainable_layer4_updated": true,
+  "checkpoint_reload_probability_difference": 0.0
+}

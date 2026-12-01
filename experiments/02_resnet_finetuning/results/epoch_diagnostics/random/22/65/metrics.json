@@ -1,0 +1,38 @@
+{
+  "method": "random",
+  "seed": 22,
+  "budget": 65,
+  "rows": [
+    {
+      "epoch": 0,
+      "accuracy": 0.6651323360184119,
+      "macro_recall": 0.6447854920872306
+    },
+    {
+      "epoch": 1,
+      "seconds": 5.852628399967216,
+      "mean_loss": 0.047037613847531565,
+      "steps": 121,
+      "accuracy": 0.6789413118527042,
+      "macro_recall": 0.6623489994697426
+    },
+    {
+      "epoch": 2,
+      "seconds": 5.840207800036296,
+      "mean_loss": 0.015224563850721053,
+      "steps": 121,
+      "accuracy": 0.6743383199079401,
+      "macro_recall": 0.6553406759682064
+    },
+    {
+      "epoch": 3,
+      "seconds": 5.837857100064866,
+      "mean_loss": 0.010567643210168712,
+      "steps": 121,
+      "accuracy": 0.6869965477560415,
+      "macro_recall": 0.6645181974623509
+    }
+  ],
+  "main_model_probability_difference": 0.0,
+  "wall_seconds": 19.484213599935174
+}

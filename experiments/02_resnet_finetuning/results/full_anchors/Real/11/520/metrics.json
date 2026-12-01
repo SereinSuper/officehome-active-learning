@@ -1,0 +1,27 @@
+{
+  "mode": "full",
+  "domain": "Real",
+  "seed": 11,
+  "budget": 520,
+  "epochs": [
+    {
+      "seconds": 11.483451300067827,
+      "mean_loss": 0.196950640344669,
+      "steps": 121
+    },
+    {
+      "seconds": 11.461041099973954,
+      "mean_loss": 0.03083612603589523,
+      "steps": 121
+    },
+    {
+      "seconds": 11.501241799909621,
+      "mean_loss": 0.017892538131145407,
+      "steps": 121
+    }
+  ],
+  "encoder_relative_l2_change": 0.04321226905830968,
+  "wall_seconds": 35.24109850008972,
+  "accuracy": 0.7456846950517837,
+  "macro_recall": 0.7232570035743411
+}
