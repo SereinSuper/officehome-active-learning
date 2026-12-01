@@ -60,29 +60,37 @@
 
 ## 快速开始：克隆与检查
 
-以下命令在 **Windows PowerShell** 中运行。先安装Git和Python 3.13。后续命令均在仓库根目录执行。
+以下命令在 **Windows PowerShell** 中运行。需要Git和可用的Conda命令；锁定环境会安装Python 3.13.5。后续命令均在仓库根目录执行。
 
 ```powershell
 git clone https://github.com/SereinSuper/officehome-active-learning.git
 cd officehome-active-learning
-python --version
-python scripts/verify_repository.py
+conda --version
+conda run -n base --no-capture-output python scripts/verify_repository.py
 ```
 
 最后一条只使用Python标准库，检查归档文件哈希、协议中的代码哈希、Python语法及选样记录，不下载数据、不训练模型。输出中`"passed": true`表示这些检查通过；它不等于全流程训练复现成功。
 
-## 安装训练环境
+## 安装训练环境：锁定Windows二进制构建
 
-历史环境为Python 3.13、PyTorch 2.10.0+cu128、RTX 3060 Laptop 6GB。完整五阶段训练需要可用的NVIDIA CUDA GPU；下面使用对应CUDA 12.8版PyTorch。不同设备或软件版本可能影响数值和耗时。
+历史环境为Windows、Python 3.13.5、PyTorch 2.10.0+cu128、RTX 3060 Laptop 6GB。完整五阶段训练需要可用的NVIDIA CUDA GPU。
+
+**仅固定Python包的版本号还不够。** 例如Pillow 11.1.0的PyPI安装包使用libjpeg-turbo，而历史Conda构建使用JPEG 9；NumPy的OpenBLAS和MKL构建也不同。已实测这种差异会改变图像特征和主动选样结果。核对历史实验请使用随仓库提供的Windows x86_64构建锁：
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print('CUDA available:', torch.cuda.is_available())"
+conda create --prefix .\.conda-env --file environment-win64.explicit.txt --yes --no-default-packages
+conda env config vars set --prefix .\.conda-env PYTHONNOUSERSITE=1
+conda run --prefix .\.conda-env --no-capture-output python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+conda run --prefix .\.conda-env --no-capture-output python -m pip install -r requirements.txt
+conda run --prefix .\.conda-env --no-capture-output python scripts/check_environment.py --require-locked --require-cuda
+conda run --prefix .\.conda-env --no-capture-output python -m pip check
 ```
 
-确认`CUDA available: True`后再运行完整实验。这里直接调用虚拟环境中的Python，无需激活脚本。requirements固定了官方CLIP代码版本；安装时需要访问PyTorch软件源、PyPI和GitHub。
+环境检查应输出`"passed": true`。检查工具核对Conda包构建记录、JPEG解码库、NumPy的BLAS实现和CUDA；它不代替后续训练验证。`conda run`保证子进程使用该环境的DLL和Python，无需激活脚本。不要只替换Python解释器却省略Conda环境配置。
+
+构建锁记录77个包的官方下载地址和校验值，不依赖原电脑的Anaconda安装目录或系统包；requirements固定官方CLIP代码版本。安装需要访问Anaconda软件源、PyTorch软件源、PyPI和GitHub。锁文件仅适用于Windows x86_64，不适用于macOS或Linux。
+
+上述Windows CUDA版PyTorch安装包约2.87 GB，此外还有约294 MB的Conda包和其他依赖。pip默认可以复用软件安装包缓存；这不等于复用旧Python环境或实验结果。创建新环境通常不需要额外加`--no-cache-dir`，否则可能增加大量重复下载时间。
 
 ## 新电脑：从原始数据开始复现
 
@@ -90,19 +98,19 @@ python -m venv .venv
 
 ```powershell
 # 01：下载数据、提取ResNet特征、运行冻结基线及分析
-.\.venv\Scripts\python.exe scripts/run_experiment.py 01_baseline --prepare --execute
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 01_baseline --prepare --execute
 
 # 02：准备图像缓存，运行ResNet微调、容量对照和诊断
-.\.venv\Scripts\python.exe scripts/run_experiment.py 02_resnet_finetuning --prepare --execute
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 02_resnet_finetuning --prepare --execute
 
 # 03：下载CLIP权重、提取特征、运行匹配冻结对照
-.\.venv\Scripts\python.exe scripts/run_experiment.py 03_frozen_clip --prepare --execute
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 03_frozen_clip --prepare --execute
 
 # 04：运行语义分歧、多划分、BADGE与消融
-.\.venv\Scripts\python.exe scripts/run_experiment.py 04_semantic_exploration --execute
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 04_semantic_exploration --execute
 
 # 05：生成冻结前缀缓存，运行LoRA与主动选样及同标签对照
-.\.venv\Scripts\python.exe scripts/run_experiment.py 05_lora_active_learning --prepare --execute
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 05_lora_active_learning --prepare --execute
 ```
 
 后续阶段会读取前阶段的协议、源域配置、选样记录或预测，不能在输入未准备时直接跳到第五阶段。只想查看将执行哪些命令，可以去掉`--execute`；命令预览不会下载或训练，也不会检查所有输入文件是否存在。
@@ -115,13 +123,13 @@ python -m venv .venv
 
 ```powershell
 # 先预览命令，不训练
-.\.venv\Scripts\python.exe scripts/run_experiment.py 05_lora_active_learning --use-local
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 05_lora_active_learning --use-local
 
 # 确认输入就绪后执行，输出仍写入本仓库artifacts
-.\.venv\Scripts\python.exe scripts/run_experiment.py 05_lora_active_learning --use-local --execute
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 05_lora_active_learning --use-local --execute
 ```
 
-如果使用其他已经安装依赖的Python环境，可将`.\.venv\Scripts\python.exe`替换为该环境的解释器路径。本轮LoRA只训练最后视觉模块的低秩参数，冻结前11层的激活可复用；上述耗时不代表全CLIP微调成本。
+如果使用其他已经安装依赖的环境，应先核对二进制构建；Conda环境仍通过`conda run`执行。本轮LoRA只训练最后视觉模块的低秩参数，冻结前11层的激活可复用；上述耗时不代表全CLIP微调成本。
 
 ## 输出位置与参数
 
@@ -145,7 +153,7 @@ python -m venv .venv
 如需使用其他磁盘，例如第一阶段可以这样运行；后续阶段也应附加同一个`--artifact-root`：
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/run_experiment.py 01_baseline --prepare --execute --artifact-root "D:\officehome-artifacts"
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 01_baseline --prepare --execute --artifact-root "D:\officehome-artifacts"
 ```
 
 同一协议的中断运行可使用相同命令和输出目录继续；修改算法或实验协议时应使用新的输出根目录。`artifacts/`默认被Git忽略，避免提交大量生成文件。

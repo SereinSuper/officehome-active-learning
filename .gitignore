@@ -1,6 +1,7 @@
 # Large runtime assets remain outside version control.
 artifacts/
 .venv/
+.conda-env/
 venv/
 __pycache__/
 *.py[cod]
