@@ -1,0 +1,6 @@
+{
+  "wall_seconds": 837.2943689000094,
+  "runs": 315,
+  "budget_points": 2835,
+  "peak_cuda_mib": 107.57275390625
+}
