@@ -1,0 +1,2 @@
+# Optional PDF export; training and Markdown/plot reports do not require this.
+reportlab==4.4.9

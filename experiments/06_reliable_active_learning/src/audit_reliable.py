@@ -27,6 +27,18 @@ def main():
         assert sha(Path(__file__).with_name(name))==protocol['code_sha256'][name]
     started = time.perf_counter()
     records = []
+    shared_prefix_points = 0
+    if args.phase=='full':
+        pilot = args.artifact_root.resolve()/'replays/06_reliable_active_learning/pilot'
+        for domain in study.DOMAINS:
+            for arm in list(study.ARMS)[:4]:
+                relative = Path('runs')/'original'/domain/arm/'11'/'metrics.json'
+                before,after = study.read(pilot/relative),study.read(output/relative)
+                for first,second in zip(before,after):
+                    for key in ['accuracy','macro_recall','selected_ids','selected_labels','pseudo_count','pseudo_classes']:
+                        assert first[key]==second[key],(domain,arm,first['round'],key,'pilot prefix mismatch')
+                    shared_prefix_points += 1
+        assert shared_prefix_points==60
     with threadpool_limits(limits=4):
         data = study.load(args)
         tail,tokens,frozen,teacher,oracle,source,val = (data[k] for k in ['tail','tokens','frozen','teacher','oracle','source','val'])
@@ -72,6 +84,7 @@ def main():
                         records.append(dict(split=split,domain=domain,arm=arm,seed=11,budget=index*65,
                                             acquisition_exact=True,pseudo_replayed=pseudo_checked))
     result = dict(passed=True,acquisition_batches=len(records),pseudo_batches=sum(x['pseudo_replayed'] for x in records),
+                  pilot_prefix_exact_points=shared_prefix_points,
                   records=records,seconds=time.perf_counter()-started,auditor_sha256=sha(Path(__file__)),
                   scope='Representative first and last query rounds in B/C/D, seed 11, every domain/split. Reconstructed from preceding checkpoints and revealed labels; not a replay of every acquisition batch.')
     atomic_json(output/'selection_audit.json',result)

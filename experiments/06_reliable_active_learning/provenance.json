@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-01T10:44:24.811449+00:00",
+  "created_utc": "2026-12-01T11:23:03.259794+00:00",
   "origin": "Newly authored stage06 code and compact outputs from actual local execution. Initial registration committed before pilot target results.",
   "registration_commit": "9cf61da",
   "results_directory": "pilot_results",
@@ -32,13 +32,13 @@
     },
     {
       "destination": "pilot_results/report/curves_original.png",
-      "sha256": "46e75b916333e75e807c3e5f9e3cff4eb6a3023081befab55054f2bcc40c8490",
-      "bytes": 187734
+      "sha256": "bd2a19e748b98c3a522a2d1c531ff62bf4fcdc9faa0f0d182c3ec7d65dcd8a0d",
+      "bytes": 208276
     },
     {
       "destination": "pilot_results/report/report.md",
-      "sha256": "06dccc0e86af380b3b425a3fac392da85392fc2133dedf8c44609c7df2f11fd2",
-      "bytes": 4833
+      "sha256": "0edc6062f5ef27536c224e573761f3fa027a0d6a394e9d6aeea601a33920f57b",
+      "bytes": 6915
     },
     {
       "destination": "pilot_results/runs/original/Art/A_supervised_combined/11/metrics.json",
@@ -112,8 +112,8 @@
     },
     {
       "destination": "src/audit_reliable.py",
-      "sha256": "b6fcbd6e0f7f448c51bbabc5cc68e6087cf6b4008e8eb2d0e1fd1ca074aa2536",
-      "bytes": 5045
+      "sha256": "b882486b90e48272b83a230f5712bee2abd93e28679404863fdeb504332d3518",
+      "bytes": 5883
     },
     {
       "destination": "src/check_reliable.py",
@@ -127,8 +127,13 @@
     },
     {
       "destination": "src/report.py",
-      "sha256": "9cf8289138e50881bb238586de86cc647d6e92e80479c30f2210a022a5a1e5ce",
-      "bytes": 9683
+      "sha256": "705fbf0efa37a7481edee4735c5a209cefce02e5761dc676bc6e1263fa78e582",
+      "bytes": 13788
+    },
+    {
+      "destination": "src/report_pdf.py",
+      "sha256": "0d2489e0caea03dca61bc877ada004147e1a6dd0a840a446cd1191f01e6d810b",
+      "bytes": 6138
     },
     {
       "destination": "src/study.py",

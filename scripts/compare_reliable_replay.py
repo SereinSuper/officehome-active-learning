@@ -27,6 +27,12 @@ def main():
     assert paths==actual_paths and len(paths)==reference_summary['execution']['runs']
     count = 0
     differences = []
+    expected_protocol = read(archived/'protocol.json')
+    actual_protocol = read(replay/'protocol.json')
+    for key in ['phase','splits','arms','seeds','domains','rounds','query_size',
+                'config','rule','code_sha256','cache_sha256']:
+        if expected_protocol[key] != actual_protocol[key]:
+            differences.append(dict(run='protocol.json',field=key))
     for path in paths:
         before,after = read(archived/path),read(replay/path)
         assert len(before)==len(after)==(5 if args.phase=='pilot' else 9)
@@ -38,7 +44,7 @@ def main():
     assert count==reference_summary['execution']['budget_points']
     report = dict(passed=not differences,phase=args.phase,runs=len(paths),budget_points=count,
                   mismatched_fields=len(differences),differences=differences,
-                  scope='Exact metrics, selected IDs/labels and pseudo counts; excludes timings and checkpoint bytes. Independent predictive and checkpoint checks are required from the new analysis summary.')
+                  scope='Exact frozen protocol, metrics, selected IDs/labels and pseudo counts; excludes environment metadata, timings and checkpoint bytes. Independent predictive and checkpoint checks are required from the new analysis summary.')
     text=json.dumps(report,indent=2)
     print(text)
     if args.output:
