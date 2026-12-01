@@ -1,0 +1,31 @@
+[
+  {
+    "label": "benchmark",
+    "started_utc": "2026-12-01T10:29:51.668549+00:00",
+    "completed_utc": "2026-12-01T10:30:28.020950+00:00",
+    "status": "passed",
+    "exit_code": 0,
+    "wall_seconds": 36.3519938999998
+  },
+  {
+    "label": "full",
+    "started_utc": "2026-12-01T10:38:44.722693+00:00",
+    "status": "running"
+  },
+  {
+    "label": "pilot",
+    "started_utc": "2026-12-01T10:31:06.695359+00:00",
+    "completed_utc": "2026-12-01T10:37:18.010303+00:00",
+    "status": "passed",
+    "exit_code": 0,
+    "wall_seconds": 371.31445170000006
+  },
+  {
+    "label": "pilot_analysis",
+    "started_utc": "2026-12-01T10:37:18.110611+00:00",
+    "completed_utc": "2026-12-01T10:38:06.916240+00:00",
+    "status": "passed",
+    "exit_code": 0,
+    "wall_seconds": 48.80516369999896
+  }
+]

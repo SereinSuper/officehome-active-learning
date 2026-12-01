@@ -1,0 +1,140 @@
+{
+  "created_utc": "2026-12-01T10:44:24.811449+00:00",
+  "origin": "Newly authored stage06 code and compact outputs from actual local execution. Initial registration committed before pilot target results.",
+  "registration_commit": "9cf61da",
+  "results_directory": "pilot_results",
+  "expected_runs": 12,
+  "rounds": 4,
+  "code_paths": {
+    "registration.md": "README.md",
+    "coupled_model.py": "../05_lora_active_learning/src/coupled_model.py"
+  },
+  "files": [
+    {
+      "destination": "benchmark.json",
+      "sha256": "535bc1442ded4e3caa59afb6fcee30a0d6ed9b98f47385aeebf667250ce374eb",
+      "bytes": 2387
+    },
+    {
+      "destination": "execution_receipts.json",
+      "sha256": "e1aafad739c27abfde6027a0e22d7b7f5c927212a9a0fcb871a8707f78ca1117",
+      "bytes": 831
+    },
+    {
+      "destination": "pilot_results/execution_complete.json",
+      "sha256": "ad262fa6521cfe62e2e88f3c1dabe15df3dfd0330f824e45a24a3b068708578e",
+      "bytes": 212
+    },
+    {
+      "destination": "pilot_results/protocol.json",
+      "sha256": "718af47f9396758f681da17108a4bda16b6a3c811d53cf75d3757146c2a099e0",
+      "bytes": 265373
+    },
+    {
+      "destination": "pilot_results/report/curves_original.png",
+      "sha256": "46e75b916333e75e807c3e5f9e3cff4eb6a3023081befab55054f2bcc40c8490",
+      "bytes": 187734
+    },
+    {
+      "destination": "pilot_results/report/report.md",
+      "sha256": "06dccc0e86af380b3b425a3fac392da85392fc2133dedf8c44609c7df2f11fd2",
+      "bytes": 4833
+    },
+    {
+      "destination": "pilot_results/runs/original/Art/A_supervised_combined/11/metrics.json",
+      "sha256": "b94cf6f397885dd96706ee098361403659b8b77b77ec8fe3f1d20efc9dec8359",
+      "bytes": 12325
+    },
+    {
+      "destination": "pilot_results/runs/original/Art/B_supervised_reliable/11/metrics.json",
+      "sha256": "ea69004caa048455525bbebdcabafb48bffda7af383cad116c98bb5726083946",
+      "bytes": 12340
+    },
+    {
+      "destination": "pilot_results/runs/original/Art/C_ssl_combined/11/metrics.json",
+      "sha256": "a232e9ad1dc2dd9f0cf629f5026e8591e9d0aef38d90c0369745174484372209",
+      "bytes": 12841
+    },
+    {
+      "destination": "pilot_results/runs/original/Art/D_ssl_reliable/11/metrics.json",
+      "sha256": "47e738d0049d8171b518cf2f1b49bd26381122dadacdb9fee1033cbb627c8dba",
+      "bytes": 12864
+    },
+    {
+      "destination": "pilot_results/runs/original/Clipart/A_supervised_combined/11/metrics.json",
+      "sha256": "46880fc620e7db2fc6948f8e3c6b115b40ef93f0f5e21db9b58ea20765a1a5c9",
+      "bytes": 12233
+    },
+    {
+      "destination": "pilot_results/runs/original/Clipart/B_supervised_reliable/11/metrics.json",
+      "sha256": "fc8868fbe2ea6be4e47059980b9363ade2a155d7f9ccd420c8f21dd723479adf",
+      "bytes": 12235
+    },
+    {
+      "destination": "pilot_results/runs/original/Clipart/C_ssl_combined/11/metrics.json",
+      "sha256": "1c3e0133cf46d625f0d7f04de4ccbe1ceaa4c4fa78a771145a7d0af5c56dfada",
+      "bytes": 12759
+    },
+    {
+      "destination": "pilot_results/runs/original/Clipart/D_ssl_reliable/11/metrics.json",
+      "sha256": "111b1ba3b830ed441d2a42da62cfff36e7a58e19b4f5474388b195d07595bc77",
+      "bytes": 12774
+    },
+    {
+      "destination": "pilot_results/runs/original/Real/A_supervised_combined/11/metrics.json",
+      "sha256": "c85db299e2219f459f50844635175cb0de1be7e4d865668cac9bb725f8b0764c",
+      "bytes": 12111
+    },
+    {
+      "destination": "pilot_results/runs/original/Real/B_supervised_reliable/11/metrics.json",
+      "sha256": "721cc0dd4a5d11d17f8e1c2e8620c37693c58d126ecba3cc408e7a023ae6c009",
+      "bytes": 12097
+    },
+    {
+      "destination": "pilot_results/runs/original/Real/C_ssl_combined/11/metrics.json",
+      "sha256": "f53acd90ec9436465b50a0e5d7038017cc02bfe60f4b1d78417cfa2520001127",
+      "bytes": 12628
+    },
+    {
+      "destination": "pilot_results/runs/original/Real/D_ssl_reliable/11/metrics.json",
+      "sha256": "e6eadacc999bbeb5302109ea2e9a4dba723930ed92f8af5237e967e736bdf597",
+      "bytes": 12631
+    },
+    {
+      "destination": "pilot_results/summary.json",
+      "sha256": "56f7a5d25a92a32276dcc4b53eed93bf25bbf19bdc33cc2bd33ad3660a34813c",
+      "bytes": 8806
+    },
+    {
+      "destination": "README.md",
+      "sha256": "7f44a6d10bcd91dbe19f387a9112c7e659e2a23aa0adf19db5af487d7d826787",
+      "bytes": 4194
+    },
+    {
+      "destination": "src/audit_reliable.py",
+      "sha256": "b6fcbd6e0f7f448c51bbabc5cc68e6087cf6b4008e8eb2d0e1fd1ca074aa2536",
+      "bytes": 5045
+    },
+    {
+      "destination": "src/check_reliable.py",
+      "sha256": "1df5c6a6d779b69f456c0cd45bd1c296ecff34dee619a6c0d7d87af79699430d",
+      "bytes": 1811
+    },
+    {
+      "destination": "src/reliable.py",
+      "sha256": "f8f971d379cd357e5828173f454d394c054d10105f7b739b1b955847806eaa14",
+      "bytes": 6923
+    },
+    {
+      "destination": "src/report.py",
+      "sha256": "9cf8289138e50881bb238586de86cc647d6e92e80479c30f2210a022a5a1e5ce",
+      "bytes": 9683
+    },
+    {
+      "destination": "src/study.py",
+      "sha256": "93cd647aa58696366b5e8557443a2dcd3044d4828e46607a25c40544b64f304c",
+      "bytes": 25257
+    }
+  ],
+  "note": "Runtime tensors, prediction arrays and checkpoints remain in ignored artifacts; regenerate with the documented commands."
+}

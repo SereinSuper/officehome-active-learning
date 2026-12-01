@@ -21,6 +21,8 @@ def main():
         if not stage.is_dir():
             continue
         provenance = json.loads((stage/'provenance.json').read_text(encoding='utf-8'))
+        rounds = provenance.get('rounds', 8)
+        assert isinstance(rounds, int) and rounds >= 1, stage.name
         for row in provenance['files']:
             p = stage/row['destination']
             assert sha(p) == row['sha256'], str(p)
@@ -32,12 +34,14 @@ def main():
         if protocol.exists():
             config = json.loads(protocol.read_text(encoding='utf-8'))
             for name, expected in config.get('code_sha256', {}).items():
-                assert sha(stage/'src'/name) == expected, (stage.name, name)
+                code_path = (stage/provenance.get('code_paths', {}).get(name, 'src/'+name)).resolve()
+                assert code_path.is_relative_to(ROOT.resolve()), (stage.name, name)
+                assert sha(code_path) == expected, (stage.name, name)
         runs = list((result/'runs').rglob('metrics.json'))
         points = 0
         for p in runs:
             rows = json.loads(p.read_text(encoding='utf-8'))
-            assert len(rows) == 9, str(p)
+            assert len(rows) == rounds + 1, str(p)
             used = set()
             for i, row in enumerate(rows):
                 assert row['round'] == i and row['budget'] == 65*i

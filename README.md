@@ -6,6 +6,8 @@
 
 源域为Product；每轮查询65张目标图，8轮至520张。不同阶段的模型、训练规则和划分范围不同，比较时必须使用各自匹配基线。
 
+**新增第六阶段正在进行：** [可靠伪标签与主动选样](experiments/06_reliable_active_learning/README.md)固定CLIP和LoRA，只研究人工查询与自动学习的分工。预注册小试已完成12条轨迹并达到扩展门槛，[小试报告](experiments/06_reliable_active_learning/pilot_results/report/report.md)同时保留收益和负结果；两套划分的完整对照尚在运行，小试不能作为稳定提升的结论。
+
 ## 已归档阶段
 
 | 阶段 | 研究内容 | 完整学习轨迹数 |
