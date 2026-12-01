@@ -12,6 +12,7 @@
 |---|---|---:|
 | 01 | [冻结ResNet基线与主动选样](experiments/01_baseline/README.md) | 36 |
 | 02 | [ResNet微调与容量对照](experiments/02_resnet_finetuning/README.md) | 84 |
+| 03 | [冻结CLIP与匹配ResNet对照](experiments/03_frozen_clip/README.md) | 54 |
 
 阶段目录中，`src/`保存当时的计算代码，结果目录保存协议、逐轮选样ID、标签、指标、损失与时间记录，以及汇总CSV/JSON和图表。`provenance.json`记录从原项目复制的文件来源与SHA256。
 

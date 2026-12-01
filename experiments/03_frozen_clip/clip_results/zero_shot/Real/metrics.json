@@ -1,0 +1,8 @@
+{
+  "domain": "Real",
+  "target_training_labels": 0,
+  "source_training_labels": 0,
+  "prompts_fixed_before_evaluation": true,
+  "accuracy": 0.8757192174913694,
+  "macro_recall": 0.8529326270300313
+}

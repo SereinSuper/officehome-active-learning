@@ -1,0 +1,8 @@
+{
+  "domain": "Art",
+  "target_training_labels": 0,
+  "source_training_labels": 0,
+  "prompts_fixed_before_evaluation": true,
+  "accuracy": 0.7857142857142857,
+  "macro_recall": 0.7533950878181648
+}

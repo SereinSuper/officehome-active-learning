@@ -1,0 +1,9 @@
+{
+  "wall_seconds": 171.48285899998154,
+  "active_runs": 54,
+  "budget_points": 486,
+  "clip_runs": 27,
+  "matched_resnet_runs": 27,
+  "zero_shot_domains": 3,
+  "peak_cuda_allocated_mib": 106.55322265625
+}

@@ -1,0 +1,42 @@
+{
+  "lr": 0.03,
+  "epochs": 200,
+  "regularization": 0.0001,
+  "source_validation_accuracy": 0.9415887850467289,
+  "source_validation_nll": 0.5476763844490051,
+  "seconds": 0.24258299998473376,
+  "trials": [
+    {
+      "lr": 0.01,
+      "epochs": 100,
+      "regularization": 0.0001,
+      "source_validation_accuracy": 0.9345794392523364,
+      "source_validation_nll": 0.7438133955001831,
+      "seconds": 0.13178160006646067
+    },
+    {
+      "lr": 0.01,
+      "epochs": 200,
+      "regularization": 0.0001,
+      "source_validation_accuracy": 0.9392523364485982,
+      "source_validation_nll": 0.59627366065979,
+      "seconds": 0.25987950002308935
+    },
+    {
+      "lr": 0.03,
+      "epochs": 100,
+      "regularization": 0.0001,
+      "source_validation_accuracy": 0.9415887850467289,
+      "source_validation_nll": 0.5611446499824524,
+      "seconds": 0.13877750001847744
+    },
+    {
+      "lr": 0.03,
+      "epochs": 200,
+      "regularization": 0.0001,
+      "source_validation_accuracy": 0.9415887850467289,
+      "source_validation_nll": 0.5476763844490051,
+      "seconds": 0.24258299998473376
+    }
+  ]
+}

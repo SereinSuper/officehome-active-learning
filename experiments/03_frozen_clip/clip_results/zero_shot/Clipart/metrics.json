@@ -1,0 +1,8 @@
+{
+  "domain": "Clipart",
+  "target_training_labels": 0,
+  "source_training_labels": 0,
+  "prompts_fixed_before_evaluation": true,
+  "accuracy": 0.6580493537015276,
+  "macro_recall": 0.6474368589390023
+}
