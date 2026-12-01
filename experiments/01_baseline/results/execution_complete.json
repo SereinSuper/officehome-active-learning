@@ -1,0 +1,6 @@
+{
+  "seconds_this_invocation": 113.99881390004884,
+  "pilot": false,
+  "device": "cuda",
+  "peak_cuda_allocated_mib": 106.29833984375
+}

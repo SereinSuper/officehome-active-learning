@@ -1,0 +1,32 @@
+{
+  "domains": [
+    "Real",
+    "Clipart"
+  ],
+  "main_methods": [
+    "random",
+    "entropy",
+    "diversity",
+    "combined",
+    "explore20"
+  ],
+  "ablation_methods": [
+    "explore40",
+    "random_explore20"
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "rounds": 8,
+  "batch_size": 65,
+  "primary_method": "explore20",
+  "test_policy": "Fixed protocol before test evaluation; selection and training use no test feedback.",
+  "config_sha256": "ace6798a639ec009fa004c32c94662ee9154b1a8cc9ded172cef5b067101eaf9",
+  "code_sha256": {
+    "prepare.py": "7cfa085f594f0d6ac9e0f4333d032d6cf944761e1bd2868ea43e8ae5211d1bcf",
+    "strategies.py": "4134bbd302cfb5b4e71246730b34901f52a5e88a9a7d35a86f6fdcbe95be537b",
+    "experiment.py": "30546aeef60b78a4d495d99892269b1c200dde7c60631c45bda86aa50114fd38"
+  }
+}

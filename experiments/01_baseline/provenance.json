@@ -1,0 +1,386 @@
+{
+  "stage": "01_baseline",
+  "source_project": "outputs/OfficeHome_project",
+  "results_directory": "results",
+  "expected_runs": 36,
+  "files": [
+    {
+      "source": "outputs/OfficeHome_project/download_data.py",
+      "destination": "src/download_data.py",
+      "bytes": 3708,
+      "sha256": "9b78ddfa38d90121d9c86ae21718846a26d287558fb29cd728a0181634fd3b7b"
+    },
+    {
+      "source": "outputs/OfficeHome_project/prepare.py",
+      "destination": "src/prepare.py",
+      "bytes": 7322,
+      "sha256": "7cfa085f594f0d6ac9e0f4333d032d6cf944761e1bd2868ea43e8ae5211d1bcf"
+    },
+    {
+      "source": "outputs/OfficeHome_project/strategies.py",
+      "destination": "src/strategies.py",
+      "bytes": 2986,
+      "sha256": "4134bbd302cfb5b4e71246730b34901f52a5e88a9a7d35a86f6fdcbe95be537b"
+    },
+    {
+      "source": "outputs/OfficeHome_project/experiment.py",
+      "destination": "src/experiment.py",
+      "bytes": 13439,
+      "sha256": "30546aeef60b78a4d495d99892269b1c200dde7c60631c45bda86aa50114fd38"
+    },
+    {
+      "source": "outputs/OfficeHome_project/analyze.py",
+      "destination": "src/analyze.py",
+      "bytes": 14968,
+      "sha256": "52abd7af70f00d47432ca0d0b72aa924b43df370fdc012e5d5d39f42de6c60f3"
+    },
+    {
+      "source": "outputs/OfficeHome_project/diagnose.py",
+      "destination": "src/diagnose.py",
+      "bytes": 4390,
+      "sha256": "91c08b5cf5eb84750661627bc2c59461c815e7ae2b2ff614e97c9445c57fb14a"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/budget_metrics.csv",
+      "destination": "results/budget_metrics.csv",
+      "bytes": 6804,
+      "sha256": "77c7b1d36c0ba26a0f6898518cbf7296ab31bd76daddaecd187161ca131d10b3"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/class_names.json",
+      "destination": "results/class_names.json",
+      "bytes": 895,
+      "sha256": "22dc816499972382734ffc64974e3c6047d40c7199ab76c30b0f9d9050114648"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/dataset_audit.json",
+      "destination": "results/dataset_audit.json",
+      "bytes": 44172,
+      "sha256": "38b08d3d6a00d34e0b01d7a659a07f262d2298c8253b4f98b6b7bb44bd8d3dd3"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/dataset_manifest.json",
+      "destination": "results/dataset_manifest.json",
+      "bytes": 3890584,
+      "sha256": "30b00b504c533ed3ceaef325d9cd3eaec76099c5e0c92c3c104e6733ff95b27e"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/download_provenance.json",
+      "destination": "results/download_provenance.json",
+      "bytes": 424,
+      "sha256": "f85604521ef0a56300f23bbb8611de8638b4d4e20f6403b358e1c87dc11fe114"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/execution_complete.json",
+      "destination": "results/execution_complete.json",
+      "bytes": 140,
+      "sha256": "e89caebcda21c8d0dcbb25ac94a4afea7842b52193034c0b15eb32a7d2d4d252"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/experiment_registry.json",
+      "destination": "results/experiment_registry.json",
+      "bytes": 838,
+      "sha256": "20d8590cace209c6c4e7b2931e6a456a4c09cf63fb140c9c7c452d044e073345"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/extraction_complete.json",
+      "destination": "results/extraction_complete.json",
+      "bytes": 104,
+      "sha256": "e3b30109e765e18b886a3b7ed35bd57a200d0657f4d5f606765da943de780574"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/feature_extraction.json",
+      "destination": "results/feature_extraction.json",
+      "bytes": 579,
+      "sha256": "2bf966aca9ac6e79f67f6e3dda9488ddef7294ae01fc78805adc6c32b9b88bfc"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/figures/exploration_ablation.png",
+      "destination": "results/figures/exploration_ablation.png",
+      "bytes": 153540,
+      "sha256": "fcf580f14cb5f17d33409c9a1945338a3dd9512b395432f295ae6578524dd1cd"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/figures/learning_curve_Clipart.png",
+      "destination": "results/figures/learning_curve_Clipart.png",
+      "bytes": 222963,
+      "sha256": "347ffa34cf017f123acd666d1b7c6665b1a1c1d4cb51ee47e723a9b83ad21638"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/figures/learning_curve_Real.png",
+      "destination": "results/figures/learning_curve_Real.png",
+      "bytes": 210279,
+      "sha256": "80d1ea9080cb4c959b0220ac9bb0f2601c02b3af7984b4cec9ab3d2b5a8b4933"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/figures/per_class_changes.png",
+      "destination": "results/figures/per_class_changes.png",
+      "bytes": 76409,
+      "sha256": "615928a0cf01c5696ca238d658301dc8e07195afff887e200486cf9569c7be0c"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/frozen_config.json",
+      "destination": "results/frozen_config.json",
+      "bytes": 1786,
+      "sha256": "ace6798a639ec009fa004c32c94662ee9154b1a8cc9ded172cef5b067101eaf9"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/posthoc_diagnosis.json",
+      "destination": "results/posthoc_diagnosis.json",
+      "bytes": 4743,
+      "sha256": "d67eeba4e68640abed873930d7459d09dd7bb1bae93d285c1b0df481a3f41d45"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/reproducibility_check.json",
+      "destination": "results/reproducibility_check.json",
+      "bytes": 349,
+      "sha256": "9dce2ea97bf6e66e4492b9a34d003cbd4cb8ea3f7e2390bf492f0177775e2199"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/combined/11/metrics.json",
+      "destination": "results/runs/Clipart/combined/11/metrics.json",
+      "bytes": 52852,
+      "sha256": "e7c90ec2732a8a754d45f7e8ad435f4490e99efb3010fa536ef77240ae79e3c7"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/combined/22/metrics.json",
+      "destination": "results/runs/Clipart/combined/22/metrics.json",
+      "bytes": 52859,
+      "sha256": "e6e60dd32cc04cabfe53b95108d9b22ef2b6f0661eceab64b963abc4e02ebcd2"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/combined/33/metrics.json",
+      "destination": "results/runs/Clipart/combined/33/metrics.json",
+      "bytes": 52833,
+      "sha256": "b5dcd125cd15823aa64979608c0a1499f58175a1821d3bfc0e598eb7147499f2"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/diversity/11/metrics.json",
+      "destination": "results/runs/Clipart/diversity/11/metrics.json",
+      "bytes": 52745,
+      "sha256": "e9050d5d1626cfbe31a52e07bf0d02d183c34e5350accc918698c943f106e59c"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/diversity/22/metrics.json",
+      "destination": "results/runs/Clipart/diversity/22/metrics.json",
+      "bytes": 52750,
+      "sha256": "cd6e32b528ff3dd71c46e55e2431848087a5fe1bdfa38080a6ecfd01f9e163f3"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/diversity/33/metrics.json",
+      "destination": "results/runs/Clipart/diversity/33/metrics.json",
+      "bytes": 52743,
+      "sha256": "f9b8e7be6f2cb5aaf41f3628677f1b91977c3d41bf152de726212df4a8a4cdb1"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/entropy/11/metrics.json",
+      "destination": "results/runs/Clipart/entropy/11/metrics.json",
+      "bytes": 52837,
+      "sha256": "a0e33473a580edeb9cfb5e2902d8e636579685eaf9d6563ed6b017e3992f5351"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/entropy/22/metrics.json",
+      "destination": "results/runs/Clipart/entropy/22/metrics.json",
+      "bytes": 52849,
+      "sha256": "046dcd66d56f666bdb50e8a36c2525c0695c3e8a5a226d3dbfb40ea7b380373d"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/entropy/33/metrics.json",
+      "destination": "results/runs/Clipart/entropy/33/metrics.json",
+      "bytes": 52861,
+      "sha256": "c5bcf095e4b727ca198a881980d7c9457368a387fce91b6ff05e595c9fd94d5a"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/explore20/11/metrics.json",
+      "destination": "results/runs/Clipart/explore20/11/metrics.json",
+      "bytes": 52775,
+      "sha256": "989109138ce0ea5b033bc7bd23155e8bd9101aedd7067f014796a6694cc12f04"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/explore20/22/metrics.json",
+      "destination": "results/runs/Clipart/explore20/22/metrics.json",
+      "bytes": 52779,
+      "sha256": "dd365a8c2dced4bcc98c171cfd1afd9c88e9e3ed2dcbb10f8287ff170f3a6f3c"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/explore20/33/metrics.json",
+      "destination": "results/runs/Clipart/explore20/33/metrics.json",
+      "bytes": 52806,
+      "sha256": "6da44161db078512ec1b6b9b4e1833f87c7c85f4e911d7807e6174ca14bf1e97"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/random/11/metrics.json",
+      "destination": "results/runs/Clipart/random/11/metrics.json",
+      "bytes": 52778,
+      "sha256": "70d1490c3b2f69cfbf99e625de08318650604055ac127f3bdd1351e97f9e1a1f"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/random/22/metrics.json",
+      "destination": "results/runs/Clipart/random/22/metrics.json",
+      "bytes": 52830,
+      "sha256": "2450f11e7efd8d3029b2733734294f433172c52d7db2862431eb07fc1881c28f"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Clipart/random/33/metrics.json",
+      "destination": "results/runs/Clipart/random/33/metrics.json",
+      "bytes": 52730,
+      "sha256": "7927bcf4476a93ebf2220b5d6eff03ba6611842fead4afbd4d470451c8b4f880"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/combined/11/metrics.json",
+      "destination": "results/runs/Real/combined/11/metrics.json",
+      "bytes": 52463,
+      "sha256": "8af9ba5cb6680b7f227f4c7499a94790797b291cb9d193065eb77a15a8d49782"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/combined/22/metrics.json",
+      "destination": "results/runs/Real/combined/22/metrics.json",
+      "bytes": 52477,
+      "sha256": "c0cd36c5ec91e6646730c2f4b7da50ea935c9aff0765d81596fcc694cc6341ec"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/combined/33/metrics.json",
+      "destination": "results/runs/Real/combined/33/metrics.json",
+      "bytes": 52492,
+      "sha256": "94265a5575c2289b617e4b3634c8b33abe2453aaca91264dc1589ec34b591b8c"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/diversity/11/metrics.json",
+      "destination": "results/runs/Real/diversity/11/metrics.json",
+      "bytes": 52328,
+      "sha256": "5a916e91a2cdbf79d6f0a74db3177b3526305a62e14180f34a7ce780874b5ba2"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/diversity/22/metrics.json",
+      "destination": "results/runs/Real/diversity/22/metrics.json",
+      "bytes": 52354,
+      "sha256": "29930183938bfbf4da8b50c99600c047a517bcc72c19b2765bd09ce8adbd5c54"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/diversity/33/metrics.json",
+      "destination": "results/runs/Real/diversity/33/metrics.json",
+      "bytes": 52351,
+      "sha256": "14e37fd95880115c7b4c1d726d5727049ea2e272d8451e77e04437b19f2263dc"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/entropy/11/metrics.json",
+      "destination": "results/runs/Real/entropy/11/metrics.json",
+      "bytes": 52509,
+      "sha256": "c34e5880c5cc78788af03e9ad0ed3a03a21b27e7d781577bcea368bc5dbe1375"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/entropy/22/metrics.json",
+      "destination": "results/runs/Real/entropy/22/metrics.json",
+      "bytes": 52531,
+      "sha256": "e583a42022eaba7a2525f7e2d763b597c2d28f1e89c20c6958721623f72ee641"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/entropy/33/metrics.json",
+      "destination": "results/runs/Real/entropy/33/metrics.json",
+      "bytes": 52540,
+      "sha256": "fc065c9ff4ff5277fcb1904a424435d662b2a73cb00d0a13f9002d877442510b"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/explore20/11/metrics.json",
+      "destination": "results/runs/Real/explore20/11/metrics.json",
+      "bytes": 52432,
+      "sha256": "e3a284b9a6c91b5e832ea239a545a945eba58a65a40f18044357089a7d82758e"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/explore20/22/metrics.json",
+      "destination": "results/runs/Real/explore20/22/metrics.json",
+      "bytes": 52415,
+      "sha256": "389dd60e40dc0b1e9a0c8629f760f6d354453fda01b0b3232658efcc9988b690"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/explore20/33/metrics.json",
+      "destination": "results/runs/Real/explore20/33/metrics.json",
+      "bytes": 52442,
+      "sha256": "e9f74ab61ec8f44d3a0509011d39b93f500aeb54a527bc56aef3301de9dc36d7"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/explore40/11/metrics.json",
+      "destination": "results/runs/Real/explore40/11/metrics.json",
+      "bytes": 52413,
+      "sha256": "abe8a703cec644cea72360391950d506ac05d407c6da3d5892cb2091304d03f2"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/explore40/22/metrics.json",
+      "destination": "results/runs/Real/explore40/22/metrics.json",
+      "bytes": 52408,
+      "sha256": "52346e60fc131c9b6b30177b567a877459e5ebf234c3eb7fbbf85f8df53d619c"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/explore40/33/metrics.json",
+      "destination": "results/runs/Real/explore40/33/metrics.json",
+      "bytes": 52372,
+      "sha256": "ab5768cb74297dd6994c8a96df8101a9874b0f5033ba0e26c82878930eb431ef"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/random/11/metrics.json",
+      "destination": "results/runs/Real/random/11/metrics.json",
+      "bytes": 52280,
+      "sha256": "a00274be941ec8ecde93d3faaf7a0e0e0492920e2d548ac624fe2f8e1eb9ec13"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/random/22/metrics.json",
+      "destination": "results/runs/Real/random/22/metrics.json",
+      "bytes": 52317,
+      "sha256": "fca98f6f105018f1a16bdf5b6588a91788b85557570b69df636d3c994f58a307"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/random/33/metrics.json",
+      "destination": "results/runs/Real/random/33/metrics.json",
+      "bytes": 52307,
+      "sha256": "ef1cc45d791880b132b528ec0a8cf4e42d68805e714a4fb30e8f7d42a37cce17"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/random_explore20/11/metrics.json",
+      "destination": "results/runs/Real/random_explore20/11/metrics.json",
+      "bytes": 52582,
+      "sha256": "93bca40e32502105fee675fa316e0b9c044e557441b5c1400a9c5deb479787e8"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/random_explore20/22/metrics.json",
+      "destination": "results/runs/Real/random_explore20/22/metrics.json",
+      "bytes": 52575,
+      "sha256": "1c0015a26881697f31a7f68398a6714b7a4f352809765635564a28477c708636"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/runs/Real/random_explore20/33/metrics.json",
+      "destination": "results/runs/Real/random_explore20/33/metrics.json",
+      "bytes": 52591,
+      "sha256": "68c41a676c2ec4e499917cab13b2302aae92408618b2c4671e2611769d29e636"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/splits.json",
+      "destination": "results/splits.json",
+      "bytes": 169268,
+      "sha256": "dda092c6918c7b320ade2422b1f4c19dd2856b3d533354b86b27c796ca9528da"
+    },
+    {
+      "source": "outputs/OfficeHome_project/results/summary.json",
+      "destination": "results/summary.json",
+      "bytes": 21353,
+      "sha256": "8a0eab44e777d692d3dbbfe3b7f7e2ec162f4682511502d5b9e567c4f240c36c"
+    },
+    {
+      "source": "outputs/OfficeHome_project/environment.txt",
+      "destination": "environment/environment.txt",
+      "bytes": 252,
+      "sha256": "6a4189f64e02ce4036dbfbe05cb90cb2733379014d4ca8cb2b5b1cca648feda9"
+    },
+    {
+      "source": "outputs/OfficeHome_project/README.md",
+      "destination": "archive_notes/original_README.md",
+      "bytes": 6494,
+      "sha256": "3f1dcdca3e47be9e25861bde49f74c99cd82b43534b259a217193fb12222036d"
+    },
+    {
+      "source": "outputs/OfficeHome_project/OfficeHome_实验报告.md",
+      "destination": "archive_notes/report.md",
+      "bytes": 13586,
+      "sha256": "412a0be16c51d8553d161945c0f5bc5e30cd5910143481970bdacd7adf7b63e2"
+    }
+  ]
+}

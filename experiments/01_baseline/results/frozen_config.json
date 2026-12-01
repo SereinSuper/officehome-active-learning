@@ -1,0 +1,67 @@
+{
+  "lr": 0.03,
+  "epochs": 200,
+  "regularization": 0.0001,
+  "batch_size": 65,
+  "rounds": 8,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "source_target_loss_weights": [
+    0.5,
+    0.5
+  ],
+  "feature_model": "ResNet18 IMAGENET1K_V1, frozen, 512 dimensions, L2 normalized",
+  "split_seed": 20261129,
+  "manifest_sha256": "c0087749cc948b86bff7888265ca9c0bbb86808fa64e8a418f24bd063f9dc301",
+  "selection_basis": "Product validation accuracy, ties by validation NLL",
+  "trials": [
+    {
+      "lr": 0.01,
+      "epochs": 100,
+      "regularization": 0.0001,
+      "validation_accuracy": 0.8271028037383178,
+      "validation_nll": 1.247177004814148,
+      "training_seconds": 0.2894422000972554
+    },
+    {
+      "lr": 0.01,
+      "epochs": 200,
+      "regularization": 0.0001,
+      "validation_accuracy": 0.852803738317757,
+      "validation_nll": 1.0145726203918457,
+      "training_seconds": 0.31210920005105436
+    },
+    {
+      "lr": 0.03,
+      "epochs": 100,
+      "regularization": 0.0001,
+      "validation_accuracy": 0.8551401869158879,
+      "validation_nll": 0.9435107707977295,
+      "training_seconds": 0.12876799993682653
+    },
+    {
+      "lr": 0.03,
+      "epochs": 200,
+      "regularization": 0.0001,
+      "validation_accuracy": 0.8598130841121495,
+      "validation_nll": 0.8944626450538635,
+      "training_seconds": 0.2680374000919983
+    }
+  ],
+  "primary_comparisons": [
+    "explore20 minus random",
+    "explore20 minus combined"
+  ],
+  "primary_exploration_fraction": 0.2,
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cu128",
+    "numpy": "2.1.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU"
+  }
+}

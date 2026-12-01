@@ -1,0 +1,1667 @@
+{
+  "raw_counts": {
+    "Art": 2427,
+    "Clipart": 4365,
+    "Product": 4439,
+    "Real": 4357
+  },
+  "raw_total": 15588,
+  "duplicates": [
+    {
+      "removed": "Product/Alarm_Clock/00055.jpg",
+      "retained": "Product/Alarm_Clock/00054.jpg"
+    },
+    {
+      "removed": "Product/Backpack/00034.jpg",
+      "retained": "Product/Backpack/00031.jpg"
+    },
+    {
+      "removed": "Product/Backpack/00042.jpg",
+      "retained": "Product/Backpack/00040.jpg"
+    },
+    {
+      "removed": "Product/Backpack/00051.jpg",
+      "retained": "Product/Backpack/00047.jpg"
+    },
+    {
+      "removed": "Product/Backpack/00066.jpg",
+      "retained": "Product/Backpack/00062.jpg"
+    },
+    {
+      "removed": "Product/Backpack/00073.jpg",
+      "retained": "Product/Backpack/00069.jpg"
+    },
+    {
+      "removed": "Product/Backpack/00077.jpg",
+      "retained": "Product/Backpack/00074.jpg"
+    },
+    {
+      "removed": "Product/Backpack/00085.jpg",
+      "retained": "Product/Backpack/00082.jpg"
+    },
+    {
+      "removed": "Product/Backpack/00093.jpg",
+      "retained": "Product/Backpack/00091.jpg"
+    },
+    {
+      "removed": "Product/Batteries/00051.jpg",
+      "retained": "Product/Batteries/00024.jpg"
+    },
+    {
+      "removed": "Product/Batteries/00052.jpg",
+      "retained": "Product/Batteries/00026.jpg"
+    },
+    {
+      "removed": "Product/Bed/00005.jpg",
+      "retained": "Product/Bed/00003.jpg"
+    },
+    {
+      "removed": "Product/Bed/00021.jpg",
+      "retained": "Product/Bed/00019.jpg"
+    },
+    {
+      "removed": "Product/Bed/00040.jpg",
+      "retained": "Product/Bed/00038.jpg"
+    },
+    {
+      "removed": "Product/Bike/00010.jpg",
+      "retained": "Product/Bike/00008.jpg"
+    },
+    {
+      "removed": "Product/Bike/00013.jpg",
+      "retained": "Product/Bike/00011.jpg"
+    },
+    {
+      "removed": "Product/Bike/00017.jpg",
+      "retained": "Product/Bike/00014.jpg"
+    },
+    {
+      "removed": "Product/Bike/00027.jpg",
+      "retained": "Product/Bike/00021.jpg"
+    },
+    {
+      "removed": "Product/Bike/00029.jpg",
+      "retained": "Product/Bike/00028.jpg"
+    },
+    {
+      "removed": "Product/Bike/00032.jpg",
+      "retained": "Product/Bike/00030.jpg"
+    },
+    {
+      "removed": "Product/Bike/00039.jpg",
+      "retained": "Product/Bike/00034.jpg"
+    },
+    {
+      "removed": "Product/Bike/00044.jpg",
+      "retained": "Product/Bike/00041.jpg"
+    },
+    {
+      "removed": "Product/Bottle/00006.jpg",
+      "retained": "Product/Bottle/00005.jpg"
+    },
+    {
+      "removed": "Product/Bottle/00009.jpg",
+      "retained": "Product/Bottle/00007.jpg"
+    },
+    {
+      "removed": "Product/Bottle/00012.jpg",
+      "retained": "Product/Bottle/00011.jpg"
+    },
+    {
+      "removed": "Product/Bottle/00035.jpg",
+      "retained": "Product/Bottle/00034.jpg"
+    },
+    {
+      "removed": "Product/Bottle/00038.jpg",
+      "retained": "Product/Bottle/00037.jpg"
+    },
+    {
+      "removed": "Product/Bottle/00040.jpg",
+      "retained": "Product/Bottle/00039.jpg"
+    },
+    {
+      "removed": "Product/Bottle/00042.jpg",
+      "retained": "Product/Bottle/00041.jpg"
+    },
+    {
+      "removed": "Product/Bottle/00057.jpg",
+      "retained": "Product/Bottle/00056.jpg"
+    },
+    {
+      "removed": "Product/Candles/00016.jpg",
+      "retained": "Product/Candles/00015.jpg"
+    },
+    {
+      "removed": "Product/Candles/00054.jpg",
+      "retained": "Product/Candles/00041.jpg"
+    },
+    {
+      "removed": "Product/Chair/00007.jpg",
+      "retained": "Product/Chair/00001.jpg"
+    },
+    {
+      "removed": "Product/Chair/00014.jpg",
+      "retained": "Product/Chair/00008.jpg"
+    },
+    {
+      "removed": "Product/Chair/00063.jpg",
+      "retained": "Product/Chair/00060.jpg"
+    },
+    {
+      "removed": "Product/Chair/00067.jpg",
+      "retained": "Product/Chair/00066.jpg"
+    },
+    {
+      "removed": "Product/Chair/00090.jpg",
+      "retained": "Product/Chair/00089.jpg"
+    },
+    {
+      "removed": "Product/Chair/00094.jpg",
+      "retained": "Product/Chair/00093.jpg"
+    },
+    {
+      "removed": "Product/Clipboards/00006.jpg",
+      "retained": "Product/Clipboards/00003.jpg"
+    },
+    {
+      "removed": "Product/Clipboards/00015.jpg",
+      "retained": "Product/Clipboards/00005.jpg"
+    },
+    {
+      "removed": "Product/Clipboards/00022.jpg",
+      "retained": "Product/Clipboards/00003.jpg"
+    },
+    {
+      "removed": "Product/Clipboards/00052.jpg",
+      "retained": "Product/Clipboards/00004.jpg"
+    },
+    {
+      "removed": "Product/Clipboards/00053.jpg",
+      "retained": "Product/Clipboards/00005.jpg"
+    },
+    {
+      "removed": "Product/Computer/00052.jpg",
+      "retained": "Product/Computer/00025.jpg"
+    },
+    {
+      "removed": "Product/Computer/00077.jpg",
+      "retained": "Product/Computer/00075.jpg"
+    },
+    {
+      "removed": "Product/Computer/00088.jpg",
+      "retained": "Product/Computer/00055.jpg"
+    },
+    {
+      "removed": "Product/Computer/00090.jpg",
+      "retained": "Product/Computer/00078.jpg"
+    },
+    {
+      "removed": "Product/Computer/00092.jpg",
+      "retained": "Product/Computer/00080.jpg"
+    },
+    {
+      "removed": "Product/Couch/00037.jpg",
+      "retained": "Product/Couch/00035.jpg"
+    },
+    {
+      "removed": "Product/Couch/00052.jpg",
+      "retained": "Product/Couch/00050.jpg"
+    },
+    {
+      "removed": "Product/Couch/00071.jpg",
+      "retained": "Product/Couch/00069.jpg"
+    },
+    {
+      "removed": "Product/Couch/00086.jpg",
+      "retained": "Product/Couch/00084.jpg"
+    },
+    {
+      "removed": "Product/Curtains/00027.jpg",
+      "retained": "Product/Curtains/00026.jpg"
+    },
+    {
+      "removed": "Product/Curtains/00061.jpg",
+      "retained": "Product/Curtains/00057.jpg"
+    },
+    {
+      "removed": "Product/Curtains/00065.jpg",
+      "retained": "Product/Curtains/00062.jpg"
+    },
+    {
+      "removed": "Product/Curtains/00069.jpg",
+      "retained": "Product/Curtains/00067.jpg"
+    },
+    {
+      "removed": "Product/Eraser/00005.jpg",
+      "retained": "Product/Eraser/00003.jpg"
+    },
+    {
+      "removed": "Product/Eraser/00030.jpg",
+      "retained": "Product/Eraser/00003.jpg"
+    },
+    {
+      "removed": "Product/Exit_Sign/00045.jpg",
+      "retained": "Product/Exit_Sign/00007.jpg"
+    },
+    {
+      "removed": "Product/Fan/00053.jpg",
+      "retained": "Product/Fan/00052.jpg"
+    },
+    {
+      "removed": "Product/File_Cabinet/00051.jpg",
+      "retained": "Product/File_Cabinet/00050.jpg"
+    },
+    {
+      "removed": "Product/File_Cabinet/00058.jpg",
+      "retained": "Product/File_Cabinet/00057.jpg"
+    },
+    {
+      "removed": "Product/Flipflops/00018.jpg",
+      "retained": "Product/Flipflops/00011.jpg"
+    },
+    {
+      "removed": "Product/Flipflops/00028.jpg",
+      "retained": "Product/Flipflops/00026.jpg"
+    },
+    {
+      "removed": "Product/Flipflops/00059.jpg",
+      "retained": "Product/Flipflops/00058.jpg"
+    },
+    {
+      "removed": "Product/Flipflops/00081.jpg",
+      "retained": "Product/Flipflops/00073.jpg"
+    },
+    {
+      "removed": "Product/Flowers/00077.jpg",
+      "retained": "Product/Flowers/00005.jpg"
+    },
+    {
+      "removed": "Product/Flowers/00081.jpg",
+      "retained": "Product/Flowers/00033.jpg"
+    },
+    {
+      "removed": "Product/Flowers/00090.jpg",
+      "retained": "Product/Flowers/00032.jpg"
+    },
+    {
+      "removed": "Product/Folder/00036.jpg",
+      "retained": "Product/File_Cabinet/00031.jpg"
+    },
+    {
+      "removed": "Product/Folder/00037.jpg",
+      "retained": "Product/File_Cabinet/00032.jpg"
+    },
+    {
+      "removed": "Product/Folder/00084.jpg",
+      "retained": "Product/File_Cabinet/00033.jpg"
+    },
+    {
+      "removed": "Product/Folder/00085.jpg",
+      "retained": "Product/File_Cabinet/00034.jpg"
+    },
+    {
+      "removed": "Product/Folder/00088.jpg",
+      "retained": "Product/File_Cabinet/00024.jpg"
+    },
+    {
+      "removed": "Product/Glasses/00050.jpg",
+      "retained": "Product/Glasses/00047.jpg"
+    },
+    {
+      "removed": "Product/Glasses/00052.jpg",
+      "retained": "Product/Glasses/00051.jpg"
+    },
+    {
+      "removed": "Product/Hammer/00039.jpg",
+      "retained": "Product/Hammer/00027.jpg"
+    },
+    {
+      "removed": "Product/Hammer/00040.jpg",
+      "retained": "Product/Hammer/00028.jpg"
+    },
+    {
+      "removed": "Product/Hammer/00041.jpg",
+      "retained": "Product/Hammer/00029.jpg"
+    },
+    {
+      "removed": "Product/Hammer/00042.jpg",
+      "retained": "Product/Hammer/00030.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00030.jpg",
+      "retained": "Product/Helmet/00027.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00039.jpg",
+      "retained": "Product/Helmet/00035.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00046.jpg",
+      "retained": "Product/Helmet/00045.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00048.jpg",
+      "retained": "Product/Helmet/00047.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00055.jpg",
+      "retained": "Product/Helmet/00054.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00058.jpg",
+      "retained": "Product/Helmet/00056.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00065.jpg",
+      "retained": "Product/Helmet/00064.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00071.jpg",
+      "retained": "Product/Helmet/00069.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00073.jpg",
+      "retained": "Product/Helmet/00072.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00077.jpg",
+      "retained": "Product/Helmet/00076.jpg"
+    },
+    {
+      "removed": "Product/Helmet/00086.jpg",
+      "retained": "Product/Helmet/00084.jpg"
+    },
+    {
+      "removed": "Product/Knives/00018.jpg",
+      "retained": "Product/Knives/00015.jpg"
+    },
+    {
+      "removed": "Product/Knives/00034.jpg",
+      "retained": "Product/Knives/00033.jpg"
+    },
+    {
+      "removed": "Product/Lamp_Shade/00040.jpg",
+      "retained": "Product/Desk_Lamp/00054.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00034.jpg",
+      "retained": "Product/Computer/00019.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00054.jpg",
+      "retained": "Product/Laptop/00052.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00069.jpg",
+      "retained": "Product/Laptop/00004.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00070.jpg",
+      "retained": "Product/Laptop/00005.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00071.jpg",
+      "retained": "Product/Laptop/00006.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00072.jpg",
+      "retained": "Product/Laptop/00007.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00074.jpg",
+      "retained": "Product/Laptop/00008.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00080.jpg",
+      "retained": "Product/Laptop/00076.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00081.jpg",
+      "retained": "Product/Laptop/00035.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00082.jpg",
+      "retained": "Product/Laptop/00036.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00083.jpg",
+      "retained": "Product/Laptop/00037.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00084.jpg",
+      "retained": "Product/Laptop/00038.jpg"
+    },
+    {
+      "removed": "Product/Laptop/00085.jpg",
+      "retained": "Product/Laptop/00039.jpg"
+    },
+    {
+      "removed": "Product/Monitor/00097.jpg",
+      "retained": "Product/Monitor/00062.jpg"
+    },
+    {
+      "removed": "Product/Mop/00017.jpg",
+      "retained": "Product/Mop/00015.jpg"
+    },
+    {
+      "removed": "Product/Mug/00022.jpg",
+      "retained": "Product/Mug/00018.jpg"
+    },
+    {
+      "removed": "Product/Notebook/00015.jpg",
+      "retained": "Product/Calendar/00001.jpg"
+    },
+    {
+      "removed": "Product/Notebook/00065.jpg",
+      "retained": "Product/Notebook/00064.jpg"
+    },
+    {
+      "removed": "Product/Pan/00055.jpg",
+      "retained": "Product/Pan/00051.jpg"
+    },
+    {
+      "removed": "Product/Postit_Notes/00032.jpg",
+      "retained": "Product/Postit_Notes/00011.jpg"
+    },
+    {
+      "removed": "Product/Printer/00065.jpg",
+      "retained": "Product/Printer/00063.jpg"
+    },
+    {
+      "removed": "Product/Printer/00066.jpg",
+      "retained": "Product/Printer/00064.jpg"
+    },
+    {
+      "removed": "Product/Printer/00070.jpg",
+      "retained": "Product/Printer/00067.jpg"
+    },
+    {
+      "removed": "Product/Printer/00071.jpg",
+      "retained": "Product/Printer/00068.jpg"
+    },
+    {
+      "removed": "Product/Printer/00072.jpg",
+      "retained": "Product/Printer/00063.jpg"
+    },
+    {
+      "removed": "Product/Printer/00073.jpg",
+      "retained": "Product/Printer/00064.jpg"
+    },
+    {
+      "removed": "Product/Printer/00074.jpg",
+      "retained": "Product/Printer/00067.jpg"
+    },
+    {
+      "removed": "Product/Printer/00075.jpg",
+      "retained": "Product/Printer/00068.jpg"
+    },
+    {
+      "removed": "Product/Radio/00010.jpg",
+      "retained": "Product/Radio/00008.jpg"
+    },
+    {
+      "removed": "Product/Radio/00011.jpg",
+      "retained": "Product/Radio/00007.jpg"
+    },
+    {
+      "removed": "Product/Radio/00018.jpg",
+      "retained": "Product/Radio/00016.jpg"
+    },
+    {
+      "removed": "Product/Refrigerator/00051.jpg",
+      "retained": "Product/Refrigerator/00049.jpg"
+    },
+    {
+      "removed": "Product/Ruler/00047.jpg",
+      "retained": "Product/Ruler/00013.jpg"
+    },
+    {
+      "removed": "Product/Scissors/00016.jpg",
+      "retained": "Product/Scissors/00013.jpg"
+    },
+    {
+      "removed": "Product/Scissors/00017.jpg",
+      "retained": "Product/Scissors/00010.jpg"
+    },
+    {
+      "removed": "Product/Shelf/00027.jpg",
+      "retained": "Product/Shelf/00026.jpg"
+    },
+    {
+      "removed": "Product/Sink/00045.jpg",
+      "retained": "Product/Sink/00043.jpg"
+    },
+    {
+      "removed": "Product/Sink/00046.jpg",
+      "retained": "Product/Sink/00005.jpg"
+    },
+    {
+      "removed": "Product/Sneakers/00016.jpg",
+      "retained": "Product/Sneakers/00010.jpg"
+    },
+    {
+      "removed": "Product/Sneakers/00028.jpg",
+      "retained": "Product/Sneakers/00021.jpg"
+    },
+    {
+      "removed": "Product/Sneakers/00040.jpg",
+      "retained": "Product/Sneakers/00032.jpg"
+    },
+    {
+      "removed": "Product/Sneakers/00048.jpg",
+      "retained": "Product/Sneakers/00041.jpg"
+    },
+    {
+      "removed": "Product/Sneakers/00057.jpg",
+      "retained": "Product/Sneakers/00049.jpg"
+    },
+    {
+      "removed": "Product/Sneakers/00074.jpg",
+      "retained": "Product/Sneakers/00069.jpg"
+    },
+    {
+      "removed": "Product/Sneakers/00081.jpg",
+      "retained": "Product/Sneakers/00077.jpg"
+    },
+    {
+      "removed": "Product/Sneakers/00092.jpg",
+      "retained": "Product/Sneakers/00088.jpg"
+    },
+    {
+      "removed": "Product/Soda/00018.jpg",
+      "retained": "Product/Soda/00017.jpg"
+    },
+    {
+      "removed": "Product/Soda/00029.jpg",
+      "retained": "Product/Soda/00028.jpg"
+    },
+    {
+      "removed": "Product/Soda/00032.jpg",
+      "retained": "Product/Soda/00031.jpg"
+    },
+    {
+      "removed": "Product/Spoon/00030.jpg",
+      "retained": "Product/Spoon/00017.jpg"
+    },
+    {
+      "removed": "Product/Spoon/00031.jpg",
+      "retained": "Product/Spoon/00028.jpg"
+    },
+    {
+      "removed": "Product/Spoon/00032.jpg",
+      "retained": "Product/Spoon/00029.jpg"
+    },
+    {
+      "removed": "Product/TV/00061.jpg",
+      "retained": "Product/TV/00008.jpg"
+    },
+    {
+      "removed": "Product/TV/00062.jpg",
+      "retained": "Product/TV/00010.jpg"
+    },
+    {
+      "removed": "Product/TV/00063.jpg",
+      "retained": "Product/TV/00041.jpg"
+    },
+    {
+      "removed": "Product/Table/00015.jpg",
+      "retained": "Product/Table/00014.jpg"
+    },
+    {
+      "removed": "Product/Table/00017.jpg",
+      "retained": "Product/Table/00016.jpg"
+    },
+    {
+      "removed": "Product/Table/00049.jpg",
+      "retained": "Product/Table/00046.jpg"
+    },
+    {
+      "removed": "Product/Table/00058.jpg",
+      "retained": "Product/Table/00057.jpg"
+    },
+    {
+      "removed": "Product/Telephone/00021.jpg",
+      "retained": "Product/Telephone/00020.jpg"
+    },
+    {
+      "removed": "Product/ToothBrush/00026.jpg",
+      "retained": "Product/ToothBrush/00023.jpg"
+    },
+    {
+      "removed": "Product/Toys/00027.jpg",
+      "retained": "Product/Toys/00024.jpg"
+    },
+    {
+      "removed": "Product/Trash_Can/00086.jpg",
+      "retained": "Product/Trash_Can/00084.jpg"
+    },
+    {
+      "removed": "Product/Trash_Can/00088.jpg",
+      "retained": "Product/Trash_Can/00008.jpg"
+    },
+    {
+      "removed": "Product/Webcam/00037.jpg",
+      "retained": "Product/Webcam/00009.jpg"
+    },
+    {
+      "removed": "Product/Webcam/00038.jpg",
+      "retained": "Product/Webcam/00010.jpg"
+    },
+    {
+      "removed": "Product/Webcam/00065.jpg",
+      "retained": "Product/Webcam/00016.jpg"
+    },
+    {
+      "removed": "Product/Webcam/00066.jpg",
+      "retained": "Product/Webcam/00018.jpg"
+    },
+    {
+      "removed": "Real_World/Couch/00024.jpg",
+      "retained": "Real_World/Chair/00028.jpg"
+    },
+    {
+      "removed": "Real_World/Keyboard/00034.jpg",
+      "retained": "Real_World/Computer/00031.jpg"
+    },
+    {
+      "removed": "Real_World/Laptop/00010.jpg",
+      "retained": "Real_World/Computer/00017.jpg"
+    },
+    {
+      "removed": "Real_World/Laptop/00016.jpg",
+      "retained": "Real_World/Computer/00021.jpg"
+    },
+    {
+      "removed": "Real_World/Laptop/00019.jpg",
+      "retained": "Real_World/Computer/00027.jpg"
+    },
+    {
+      "removed": "Real_World/Monitor/00025.jpg",
+      "retained": "Real_World/Computer/00063.jpg"
+    },
+    {
+      "removed": "Real_World/Monitor/00068.jpg",
+      "retained": "Real_World/Computer/00008.jpg"
+    },
+    {
+      "removed": "Real_World/Mop/00023.jpg",
+      "retained": "Real_World/Bucket/00056.jpg"
+    },
+    {
+      "removed": "Real_World/Paper_Clip/00027.jpg",
+      "retained": "Real_World/Paper_Clip/00023.jpg"
+    },
+    {
+      "removed": "Real_World/Pen/00040.jpg",
+      "retained": "Real_World/Marker/00010.jpg"
+    },
+    {
+      "removed": "Real_World/Pencil/00014.jpg",
+      "retained": "Real_World/Eraser/00021.jpg"
+    },
+    {
+      "removed": "Real_World/Pencil/00031.jpg",
+      "retained": "Real_World/Eraser/00024.jpg"
+    },
+    {
+      "removed": "Real_World/Pencil/00056.jpg",
+      "retained": "Real_World/Eraser/00023.jpg"
+    },
+    {
+      "removed": "Real_World/Radio/00029.jpg",
+      "retained": "Real_World/Alarm_Clock/00055.jpg"
+    },
+    {
+      "removed": "Real_World/Radio/00031.jpg",
+      "retained": "Real_World/Alarm_Clock/00068.jpg"
+    },
+    {
+      "removed": "Real_World/Radio/00040.jpg",
+      "retained": "Real_World/Alarm_Clock/00058.jpg"
+    },
+    {
+      "removed": "Clipart/Alarm_Clock/00021.jpg",
+      "retained": "Clipart/Alarm_Clock/00002.jpg"
+    },
+    {
+      "removed": "Clipart/Bed/00024.jpg",
+      "retained": "Clipart/Bed/00010.jpg"
+    },
+    {
+      "removed": "Clipart/Bed/00025.jpg",
+      "retained": "Clipart/Bed/00011.jpg"
+    },
+    {
+      "removed": "Clipart/Bed/00034.jpg",
+      "retained": "Clipart/Bed/00005.jpg"
+    },
+    {
+      "removed": "Clipart/Bed/00073.jpg",
+      "retained": "Clipart/Alarm_Clock/00029.jpg"
+    },
+    {
+      "removed": "Clipart/Bike/00040.jpg",
+      "retained": "Clipart/Bike/00023.jpg"
+    },
+    {
+      "removed": "Clipart/Bike/00046.jpg",
+      "retained": "Clipart/Bike/00030.jpg"
+    },
+    {
+      "removed": "Clipart/Bucket/00027.jpg",
+      "retained": "Clipart/Bucket/00009.jpg"
+    },
+    {
+      "removed": "Clipart/Bucket/00033.jpg",
+      "retained": "Clipart/Bucket/00021.jpg"
+    },
+    {
+      "removed": "Clipart/Candles/00027.jpg",
+      "retained": "Clipart/Candles/00025.jpg"
+    },
+    {
+      "removed": "Clipart/Chair/00051.jpg",
+      "retained": "Clipart/Chair/00023.jpg"
+    },
+    {
+      "removed": "Clipart/Chair/00061.jpg",
+      "retained": "Clipart/Chair/00060.jpg"
+    },
+    {
+      "removed": "Clipart/Couch/00004.jpg",
+      "retained": "Clipart/Bed/00006.jpg"
+    },
+    {
+      "removed": "Clipart/Couch/00006.jpg",
+      "retained": "Clipart/Chair/00017.jpg"
+    },
+    {
+      "removed": "Clipart/Couch/00009.jpg",
+      "retained": "Clipart/Chair/00020.jpg"
+    },
+    {
+      "removed": "Clipart/Curtains/00016.jpg",
+      "retained": "Clipart/Curtains/00007.jpg"
+    },
+    {
+      "removed": "Clipart/Desk_Lamp/00013.jpg",
+      "retained": "Clipart/Desk_Lamp/00004.jpg"
+    },
+    {
+      "removed": "Clipart/Drill/00018.jpg",
+      "retained": "Clipart/Drill/00001.jpg"
+    },
+    {
+      "removed": "Clipart/Drill/00019.jpg",
+      "retained": "Clipart/Drill/00015.jpg"
+    },
+    {
+      "removed": "Clipart/Eraser/00015.jpg",
+      "retained": "Clipart/Eraser/00013.jpg"
+    },
+    {
+      "removed": "Clipart/File_Cabinet/00022.jpg",
+      "retained": "Clipart/File_Cabinet/00020.jpg"
+    },
+    {
+      "removed": "Clipart/Flowers/00056.jpg",
+      "retained": "Clipart/Flowers/00006.jpg"
+    },
+    {
+      "removed": "Clipart/Folder/00061.jpg",
+      "retained": "Clipart/Folder/00060.jpg"
+    },
+    {
+      "removed": "Clipart/Folder/00075.jpg",
+      "retained": "Clipart/Folder/00067.jpg"
+    },
+    {
+      "removed": "Clipart/Hammer/00032.jpg",
+      "retained": "Clipart/Hammer/00018.jpg"
+    },
+    {
+      "removed": "Clipart/Hammer/00039.jpg",
+      "retained": "Clipart/Hammer/00016.jpg"
+    },
+    {
+      "removed": "Clipart/Kettle/00004.jpg",
+      "retained": "Clipart/Kettle/00001.jpg"
+    },
+    {
+      "removed": "Clipart/Kettle/00012.jpg",
+      "retained": "Clipart/Kettle/00011.jpg"
+    },
+    {
+      "removed": "Clipart/Keyboard/00001.jpg",
+      "retained": "Clipart/Computer/00004.jpg"
+    },
+    {
+      "removed": "Clipart/Keyboard/00003.jpg",
+      "retained": "Clipart/Computer/00010.jpg"
+    },
+    {
+      "removed": "Clipart/Keyboard/00004.jpg",
+      "retained": "Clipart/Computer/00011.jpg"
+    },
+    {
+      "removed": "Clipart/Keyboard/00053.jpg",
+      "retained": "Clipart/Keyboard/00017.jpg"
+    },
+    {
+      "removed": "Clipart/Keyboard/00077.jpg",
+      "retained": "Clipart/Keyboard/00050.jpg"
+    },
+    {
+      "removed": "Clipart/Knives/00007.jpg",
+      "retained": "Clipart/Fork/00012.jpg"
+    },
+    {
+      "removed": "Clipart/Lamp_Shade/00001.jpg",
+      "retained": "Clipart/Desk_Lamp/00008.jpg"
+    },
+    {
+      "removed": "Clipart/Lamp_Shade/00016.jpg",
+      "retained": "Clipart/Desk_Lamp/00018.jpg"
+    },
+    {
+      "removed": "Clipart/Lamp_Shade/00018.jpg",
+      "retained": "Clipart/Desk_Lamp/00021.jpg"
+    },
+    {
+      "removed": "Clipart/Lamp_Shade/00022.jpg",
+      "retained": "Clipart/Desk_Lamp/00023.jpg"
+    },
+    {
+      "removed": "Clipart/Lamp_Shade/00026.jpg",
+      "retained": "Clipart/Desk_Lamp/00024.jpg"
+    },
+    {
+      "removed": "Clipart/Lamp_Shade/00027.jpg",
+      "retained": "Clipart/Desk_Lamp/00026.jpg"
+    },
+    {
+      "removed": "Clipart/Lamp_Shade/00028.jpg",
+      "retained": "Clipart/Desk_Lamp/00027.jpg"
+    },
+    {
+      "removed": "Clipart/Lamp_Shade/00029.jpg",
+      "retained": "Clipart/Desk_Lamp/00029.jpg"
+    },
+    {
+      "removed": "Clipart/Lamp_Shade/00037.jpg",
+      "retained": "Clipart/Desk_Lamp/00039.jpg"
+    },
+    {
+      "removed": "Clipart/Laptop/00001.jpg",
+      "retained": "Clipart/Computer/00002.jpg"
+    },
+    {
+      "removed": "Clipart/Laptop/00002.jpg",
+      "retained": "Clipart/Computer/00008.jpg"
+    },
+    {
+      "removed": "Clipart/Laptop/00053.jpg",
+      "retained": "Clipart/Laptop/00048.jpg"
+    },
+    {
+      "removed": "Clipart/Laptop/00057.jpg",
+      "retained": "Clipart/Keyboard/00050.jpg"
+    },
+    {
+      "removed": "Clipart/Laptop/00058.jpg",
+      "retained": "Clipart/Keyboard/00060.jpg"
+    },
+    {
+      "removed": "Clipart/Laptop/00059.jpg",
+      "retained": "Clipart/Keyboard/00062.jpg"
+    },
+    {
+      "removed": "Clipart/Marker/00049.jpg",
+      "retained": "Clipart/Marker/00046.jpg"
+    },
+    {
+      "removed": "Clipart/Marker/00050.jpg",
+      "retained": "Clipart/Marker/00047.jpg"
+    },
+    {
+      "removed": "Clipart/Marker/00051.jpg",
+      "retained": "Clipart/Marker/00048.jpg"
+    },
+    {
+      "removed": "Clipart/Monitor/00004.jpg",
+      "retained": "Clipart/Computer/00004.jpg"
+    },
+    {
+      "removed": "Clipart/Monitor/00006.jpg",
+      "retained": "Clipart/Computer/00009.jpg"
+    },
+    {
+      "removed": "Clipart/Monitor/00007.jpg",
+      "retained": "Clipart/Keyboard/00007.jpg"
+    },
+    {
+      "removed": "Clipart/Monitor/00008.jpg",
+      "retained": "Clipart/Keyboard/00008.jpg"
+    },
+    {
+      "removed": "Clipart/Monitor/00010.jpg",
+      "retained": "Clipart/Keyboard/00012.jpg"
+    },
+    {
+      "removed": "Clipart/Monitor/00036.jpg",
+      "retained": "Clipart/Monitor/00035.jpg"
+    },
+    {
+      "removed": "Clipart/Monitor/00087.jpg",
+      "retained": "Clipart/Monitor/00084.jpg"
+    },
+    {
+      "removed": "Clipart/Monitor/00093.jpg",
+      "retained": "Clipart/Keyboard/00044.jpg"
+    },
+    {
+      "removed": "Clipart/Mop/00003.jpg",
+      "retained": "Clipart/Bucket/00006.jpg"
+    },
+    {
+      "removed": "Clipart/Mop/00004.jpg",
+      "retained": "Clipart/Bucket/00007.jpg"
+    },
+    {
+      "removed": "Clipart/Mop/00015.jpg",
+      "retained": "Clipart/Bucket/00068.jpg"
+    },
+    {
+      "removed": "Clipart/Mop/00016.jpg",
+      "retained": "Clipart/Bucket/00069.jpg"
+    },
+    {
+      "removed": "Clipart/Mop/00020.jpg",
+      "retained": "Clipart/Bucket/00070.jpg"
+    },
+    {
+      "removed": "Clipart/Mouse/00014.jpg",
+      "retained": "Clipart/Mouse/00004.jpg"
+    },
+    {
+      "removed": "Clipart/Mouse/00063.jpg",
+      "retained": "Clipart/Keyboard/00096.jpg"
+    },
+    {
+      "removed": "Clipart/Mouse/00076.jpg",
+      "retained": "Clipart/Mouse/00054.jpg"
+    },
+    {
+      "removed": "Clipart/Mug/00005.jpg",
+      "retained": "Clipart/Glasses/00001.jpg"
+    },
+    {
+      "removed": "Clipart/Notebook/00001.jpg",
+      "retained": "Clipart/Folder/00010.jpg"
+    },
+    {
+      "removed": "Clipart/Oven/00016.jpg",
+      "retained": "Clipart/Oven/00006.jpg"
+    },
+    {
+      "removed": "Clipart/Pen/00035.jpg",
+      "retained": "Clipart/Marker/00005.jpg"
+    },
+    {
+      "removed": "Clipart/Pen/00049.jpg",
+      "retained": "Clipart/Pen/00048.jpg"
+    },
+    {
+      "removed": "Clipart/Pencil/00066.jpg",
+      "retained": "Clipart/Pencil/00065.jpg"
+    },
+    {
+      "removed": "Clipart/Pencil/00069.jpg",
+      "retained": "Clipart/Pen/00040.jpg"
+    },
+    {
+      "removed": "Clipart/Postit_Notes/00001.jpg",
+      "retained": "Clipart/Pencil/00013.jpg"
+    },
+    {
+      "removed": "Clipart/Printer/00041.jpg",
+      "retained": "Clipart/Printer/00036.jpg"
+    },
+    {
+      "removed": "Clipart/Printer/00042.jpg",
+      "retained": "Clipart/Printer/00030.jpg"
+    },
+    {
+      "removed": "Clipart/Printer/00076.jpg",
+      "retained": "Clipart/Printer/00074.jpg"
+    },
+    {
+      "removed": "Clipart/Refrigerator/00010.jpg",
+      "retained": "Clipart/Refrigerator/00007.jpg"
+    },
+    {
+      "removed": "Clipart/Scissors/00021.jpg",
+      "retained": "Clipart/Scissors/00013.jpg"
+    },
+    {
+      "removed": "Clipart/Scissors/00039.jpg",
+      "retained": "Clipart/Scissors/00004.jpg"
+    },
+    {
+      "removed": "Clipart/Scissors/00050.jpg",
+      "retained": "Clipart/Scissors/00002.jpg"
+    },
+    {
+      "removed": "Clipart/Scissors/00058.jpg",
+      "retained": "Clipart/Scissors/00056.jpg"
+    },
+    {
+      "removed": "Clipart/Scissors/00063.jpg",
+      "retained": "Clipart/Scissors/00001.jpg"
+    },
+    {
+      "removed": "Clipart/Screwdriver/00053.jpg",
+      "retained": "Clipart/Screwdriver/00030.jpg"
+    },
+    {
+      "removed": "Clipart/Screwdriver/00054.jpg",
+      "retained": "Clipart/Screwdriver/00031.jpg"
+    },
+    {
+      "removed": "Clipart/Screwdriver/00056.jpg",
+      "retained": "Clipart/Screwdriver/00050.jpg"
+    },
+    {
+      "removed": "Clipart/Screwdriver/00057.jpg",
+      "retained": "Clipart/Screwdriver/00032.jpg"
+    },
+    {
+      "removed": "Clipart/Shelf/00002.jpg",
+      "retained": "Clipart/Alarm_Clock/00002.jpg"
+    },
+    {
+      "removed": "Clipart/Sink/00007.jpg",
+      "retained": "Clipart/Sink/00005.jpg"
+    },
+    {
+      "removed": "Clipart/Sink/00008.jpg",
+      "retained": "Clipart/Sink/00006.jpg"
+    },
+    {
+      "removed": "Clipart/Soda/00006.jpg",
+      "retained": "Clipart/Bottle/00018.jpg"
+    },
+    {
+      "removed": "Clipart/Soda/00008.jpg",
+      "retained": "Clipart/Bottle/00028.jpg"
+    },
+    {
+      "removed": "Clipart/Soda/00015.jpg",
+      "retained": "Clipart/Bottle/00088.jpg"
+    },
+    {
+      "removed": "Clipart/Soda/00021.jpg",
+      "retained": "Clipart/Soda/00019.jpg"
+    },
+    {
+      "removed": "Clipart/Spoon/00004.jpg",
+      "retained": "Clipart/Fork/00007.jpg"
+    },
+    {
+      "removed": "Clipart/Spoon/00043.jpg",
+      "retained": "Clipart/Spoon/00007.jpg"
+    },
+    {
+      "removed": "Clipart/Spoon/00048.jpg",
+      "retained": "Clipart/Fork/00044.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00004.jpg",
+      "retained": "Clipart/Monitor/00013.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00008.jpg",
+      "retained": "Clipart/Monitor/00016.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00017.jpg",
+      "retained": "Clipart/Monitor/00028.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00019.jpg",
+      "retained": "Clipart/Monitor/00029.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00021.jpg",
+      "retained": "Clipart/TV/00010.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00022.jpg",
+      "retained": "Clipart/Monitor/00040.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00031.jpg",
+      "retained": "Clipart/Monitor/00052.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00036.jpg",
+      "retained": "Clipart/Monitor/00065.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00046.jpg",
+      "retained": "Clipart/Monitor/00077.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00050.jpg",
+      "retained": "Clipart/Monitor/00080.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00051.jpg",
+      "retained": "Clipart/Monitor/00081.jpg"
+    },
+    {
+      "removed": "Clipart/TV/00063.jpg",
+      "retained": "Clipart/Monitor/00088.jpg"
+    },
+    {
+      "removed": "Clipart/Table/00077.jpg",
+      "retained": "Clipart/Table/00070.jpg"
+    },
+    {
+      "removed": "Clipart/Toys/00040.jpg",
+      "retained": "Clipart/Toys/00019.jpg"
+    },
+    {
+      "removed": "Art/Alarm_Clock/00007.jpg",
+      "retained": "Art/Alarm_Clock/00006.jpg"
+    },
+    {
+      "removed": "Art/Alarm_Clock/00012.jpg",
+      "retained": "Real_World/Alarm_Clock/00005.jpg"
+    },
+    {
+      "removed": "Art/Alarm_Clock/00013.jpg",
+      "retained": "Real_World/Alarm_Clock/00005.jpg"
+    },
+    {
+      "removed": "Art/Alarm_Clock/00016.jpg",
+      "retained": "Art/Alarm_Clock/00015.jpg"
+    },
+    {
+      "removed": "Art/Alarm_Clock/00022.jpg",
+      "retained": "Art/Alarm_Clock/00021.jpg"
+    },
+    {
+      "removed": "Art/Alarm_Clock/00034.jpg",
+      "retained": "Art/Alarm_Clock/00033.jpg"
+    },
+    {
+      "removed": "Art/Alarm_Clock/00057.jpg",
+      "retained": "Art/Alarm_Clock/00056.jpg"
+    },
+    {
+      "removed": "Art/Batteries/00025.jpg",
+      "retained": "Art/Batteries/00006.jpg"
+    },
+    {
+      "removed": "Art/Bed/00022.jpg",
+      "retained": "Real_World/Bed/00007.jpg"
+    },
+    {
+      "removed": "Art/Bed/00029.jpg",
+      "retained": "Art/Bed/00024.jpg"
+    },
+    {
+      "removed": "Art/Bed/00040.jpg",
+      "retained": "Art/Bed/00023.jpg"
+    },
+    {
+      "removed": "Art/Bottle/00029.jpg",
+      "retained": "Art/Bottle/00028.jpg"
+    },
+    {
+      "removed": "Art/Bottle/00078.jpg",
+      "retained": "Art/Bottle/00077.jpg"
+    },
+    {
+      "removed": "Art/Candles/00014.jpg",
+      "retained": "Art/Candles/00013.jpg"
+    },
+    {
+      "removed": "Art/Chair/00023.jpg",
+      "retained": "Art/Chair/00022.jpg"
+    },
+    {
+      "removed": "Art/Chair/00066.jpg",
+      "retained": "Art/Chair/00064.jpg"
+    },
+    {
+      "removed": "Art/Chair/00067.jpg",
+      "retained": "Art/Chair/00065.jpg"
+    },
+    {
+      "removed": "Art/Computer/00011.jpg",
+      "retained": "Art/Computer/00002.jpg"
+    },
+    {
+      "removed": "Art/Computer/00029.jpg",
+      "retained": "Art/Computer/00010.jpg"
+    },
+    {
+      "removed": "Art/Computer/00039.jpg",
+      "retained": "Art/Computer/00001.jpg"
+    },
+    {
+      "removed": "Art/Computer/00043.jpg",
+      "retained": "Art/Computer/00008.jpg"
+    },
+    {
+      "removed": "Art/Curtains/00001.jpg",
+      "retained": "Real_World/Curtains/00030.jpg"
+    },
+    {
+      "removed": "Art/Curtains/00030.jpg",
+      "retained": "Art/Curtains/00003.jpg"
+    },
+    {
+      "removed": "Art/Curtains/00031.jpg",
+      "retained": "Real_World/Curtains/00030.jpg"
+    },
+    {
+      "removed": "Art/Curtains/00036.jpg",
+      "retained": "Art/Curtains/00009.jpg"
+    },
+    {
+      "removed": "Art/Drill/00012.jpg",
+      "retained": "Real_World/Drill/00040.jpg"
+    },
+    {
+      "removed": "Art/Drill/00015.jpg",
+      "retained": "Art/Drill/00001.jpg"
+    },
+    {
+      "removed": "Art/Flowers/00082.jpg",
+      "retained": "Art/Flowers/00081.jpg"
+    },
+    {
+      "removed": "Art/Fork/00024.jpg",
+      "retained": "Art/Fork/00001.jpg"
+    },
+    {
+      "removed": "Art/Fork/00029.jpg",
+      "retained": "Art/Fork/00009.jpg"
+    },
+    {
+      "removed": "Art/Fork/00033.jpg",
+      "retained": "Art/Fork/00006.jpg"
+    },
+    {
+      "removed": "Art/Fork/00037.jpg",
+      "retained": "Art/Fork/00003.jpg"
+    },
+    {
+      "removed": "Art/Fork/00038.jpg",
+      "retained": "Art/Fork/00014.jpg"
+    },
+    {
+      "removed": "Art/Fork/00039.jpg",
+      "retained": "Art/Fork/00004.jpg"
+    },
+    {
+      "removed": "Art/Fork/00040.jpg",
+      "retained": "Art/Fork/00013.jpg"
+    },
+    {
+      "removed": "Art/Fork/00042.jpg",
+      "retained": "Art/Fork/00005.jpg"
+    },
+    {
+      "removed": "Art/Fork/00043.jpg",
+      "retained": "Art/Fork/00011.jpg"
+    },
+    {
+      "removed": "Art/Kettle/00011.jpg",
+      "retained": "Art/Kettle/00010.jpg"
+    },
+    {
+      "removed": "Art/Knives/00047.jpg",
+      "retained": "Art/Knives/00044.jpg"
+    },
+    {
+      "removed": "Art/Knives/00048.jpg",
+      "retained": "Art/Knives/00045.jpg"
+    },
+    {
+      "removed": "Art/Knives/00062.jpg",
+      "retained": "Art/Knives/00061.jpg"
+    },
+    {
+      "removed": "Art/Lamp_Shade/00031.jpg",
+      "retained": "Art/Lamp_Shade/00017.jpg"
+    },
+    {
+      "removed": "Art/Lamp_Shade/00043.jpg",
+      "retained": "Art/Desk_Lamp/00008.jpg"
+    },
+    {
+      "removed": "Art/Laptop/00017.jpg",
+      "retained": "Art/Laptop/00004.jpg"
+    },
+    {
+      "removed": "Art/Laptop/00023.jpg",
+      "retained": "Art/Keyboard/00010.jpg"
+    },
+    {
+      "removed": "Art/Laptop/00043.jpg",
+      "retained": "Art/Laptop/00010.jpg"
+    },
+    {
+      "removed": "Art/Laptop/00046.jpg",
+      "retained": "Art/Laptop/00009.jpg"
+    },
+    {
+      "removed": "Art/Monitor/00010.jpg",
+      "retained": "Art/Computer/00004.jpg"
+    },
+    {
+      "removed": "Art/Monitor/00011.jpg",
+      "retained": "Art/Computer/00002.jpg"
+    },
+    {
+      "removed": "Art/Monitor/00024.jpg",
+      "retained": "Art/Computer/00013.jpg"
+    },
+    {
+      "removed": "Art/Monitor/00038.jpg",
+      "retained": "Real_World/Monitor/00070.jpg"
+    },
+    {
+      "removed": "Art/Mop/00026.jpg",
+      "retained": "Art/Mop/00010.jpg"
+    },
+    {
+      "removed": "Art/Mop/00028.jpg",
+      "retained": "Art/Mop/00007.jpg"
+    },
+    {
+      "removed": "Art/Mop/00031.jpg",
+      "retained": "Art/Mop/00006.jpg"
+    },
+    {
+      "removed": "Art/Pencil/00004.jpg",
+      "retained": "Art/Eraser/00009.jpg"
+    },
+    {
+      "removed": "Art/Postit_Notes/00013.jpg",
+      "retained": "Art/Paper_Clip/00016.jpg"
+    },
+    {
+      "removed": "Art/Push_Pin/00007.jpg",
+      "retained": "Real_World/Push_Pin/00023.jpg"
+    },
+    {
+      "removed": "Art/Radio/00020.jpg",
+      "retained": "Art/Radio/00015.jpg"
+    },
+    {
+      "removed": "Art/Radio/00021.jpg",
+      "retained": "Art/Radio/00004.jpg"
+    },
+    {
+      "removed": "Art/Radio/00024.jpg",
+      "retained": "Art/Radio/00011.jpg"
+    },
+    {
+      "removed": "Art/Radio/00025.jpg",
+      "retained": "Art/Radio/00006.jpg"
+    },
+    {
+      "removed": "Art/Radio/00033.jpg",
+      "retained": "Art/Radio/00002.jpg"
+    },
+    {
+      "removed": "Art/Radio/00034.jpg",
+      "retained": "Art/Radio/00014.jpg"
+    },
+    {
+      "removed": "Art/Radio/00036.jpg",
+      "retained": "Art/Radio/00001.jpg"
+    },
+    {
+      "removed": "Art/Radio/00037.jpg",
+      "retained": "Art/Radio/00013.jpg"
+    },
+    {
+      "removed": "Art/Radio/00038.jpg",
+      "retained": "Art/Radio/00007.jpg"
+    },
+    {
+      "removed": "Art/Radio/00040.jpg",
+      "retained": "Art/Radio/00008.jpg"
+    },
+    {
+      "removed": "Art/Radio/00045.jpg",
+      "retained": "Art/Radio/00009.jpg"
+    },
+    {
+      "removed": "Art/Radio/00046.jpg",
+      "retained": "Art/Radio/00012.jpg"
+    },
+    {
+      "removed": "Art/Refrigerator/00030.jpg",
+      "retained": "Art/Refrigerator/00009.jpg"
+    },
+    {
+      "removed": "Art/Refrigerator/00032.jpg",
+      "retained": "Art/Refrigerator/00016.jpg"
+    },
+    {
+      "removed": "Art/Refrigerator/00033.jpg",
+      "retained": "Art/Refrigerator/00012.jpg"
+    },
+    {
+      "removed": "Art/Refrigerator/00042.jpg",
+      "retained": "Art/Refrigerator/00008.jpg"
+    },
+    {
+      "removed": "Art/Refrigerator/00043.jpg",
+      "retained": "Art/Refrigerator/00005.jpg"
+    },
+    {
+      "removed": "Art/Refrigerator/00046.jpg",
+      "retained": "Art/Refrigerator/00018.jpg"
+    },
+    {
+      "removed": "Art/Refrigerator/00047.jpg",
+      "retained": "Art/Refrigerator/00019.jpg"
+    },
+    {
+      "removed": "Art/Screwdriver/00001.jpg",
+      "retained": "Real_World/Screwdriver/00040.jpg"
+    },
+    {
+      "removed": "Art/Screwdriver/00020.jpg",
+      "retained": "Art/Screwdriver/00002.jpg"
+    },
+    {
+      "removed": "Art/Screwdriver/00022.jpg",
+      "retained": "Art/Screwdriver/00007.jpg"
+    },
+    {
+      "removed": "Art/Screwdriver/00023.jpg",
+      "retained": "Real_World/Screwdriver/00040.jpg"
+    },
+    {
+      "removed": "Art/Shelf/00028.jpg",
+      "retained": "Art/Shelf/00001.jpg"
+    },
+    {
+      "removed": "Art/Shelf/00029.jpg",
+      "retained": "Art/Shelf/00004.jpg"
+    },
+    {
+      "removed": "Art/Shelf/00034.jpg",
+      "retained": "Art/Shelf/00002.jpg"
+    },
+    {
+      "removed": "Art/Shelf/00037.jpg",
+      "retained": "Art/Shelf/00003.jpg"
+    },
+    {
+      "removed": "Art/Shelf/00038.jpg",
+      "retained": "Art/Shelf/00007.jpg"
+    },
+    {
+      "removed": "Art/Shelf/00039.jpg",
+      "retained": "Art/Shelf/00024.jpg"
+    },
+    {
+      "removed": "Art/Shelf/00041.jpg",
+      "retained": "Art/Shelf/00008.jpg"
+    },
+    {
+      "removed": "Art/Sneakers/00015.jpg",
+      "retained": "Real_World/Sneakers/00047.jpg"
+    },
+    {
+      "removed": "Art/Sneakers/00019.jpg",
+      "retained": "Art/Sneakers/00018.jpg"
+    },
+    {
+      "removed": "Art/Soda/00018.jpg",
+      "retained": "Art/Soda/00010.jpg"
+    },
+    {
+      "removed": "Art/Soda/00024.jpg",
+      "retained": "Art/Soda/00002.jpg"
+    },
+    {
+      "removed": "Art/Soda/00026.jpg",
+      "retained": "Art/Soda/00001.jpg"
+    },
+    {
+      "removed": "Art/Soda/00027.jpg",
+      "retained": "Art/Soda/00004.jpg"
+    },
+    {
+      "removed": "Art/Soda/00032.jpg",
+      "retained": "Art/Soda/00006.jpg"
+    },
+    {
+      "removed": "Art/Soda/00034.jpg",
+      "retained": "Art/Soda/00008.jpg"
+    },
+    {
+      "removed": "Art/Soda/00036.jpg",
+      "retained": "Art/Soda/00005.jpg"
+    },
+    {
+      "removed": "Art/Soda/00038.jpg",
+      "retained": "Art/Soda/00014.jpg"
+    },
+    {
+      "removed": "Art/Spoon/00001.jpg",
+      "retained": "Art/Fork/00002.jpg"
+    },
+    {
+      "removed": "Art/Spoon/00029.jpg",
+      "retained": "Art/Spoon/00016.jpg"
+    },
+    {
+      "removed": "Art/Spoon/00031.jpg",
+      "retained": "Art/Spoon/00012.jpg"
+    },
+    {
+      "removed": "Art/Spoon/00035.jpg",
+      "retained": "Art/Spoon/00011.jpg"
+    },
+    {
+      "removed": "Art/Spoon/00038.jpg",
+      "retained": "Art/Spoon/00021.jpg"
+    },
+    {
+      "removed": "Art/Spoon/00039.jpg",
+      "retained": "Art/Spoon/00022.jpg"
+    },
+    {
+      "removed": "Art/Spoon/00040.jpg",
+      "retained": "Art/Spoon/00002.jpg"
+    },
+    {
+      "removed": "Art/Spoon/00042.jpg",
+      "retained": "Art/Spoon/00005.jpg"
+    },
+    {
+      "removed": "Art/TV/00005.jpg",
+      "retained": "Art/TV/00003.jpg"
+    },
+    {
+      "removed": "Art/TV/00040.jpg",
+      "retained": "Art/Monitor/00040.jpg"
+    },
+    {
+      "removed": "Art/Telephone/00016.jpg",
+      "retained": "Art/Telephone/00007.jpg"
+    },
+    {
+      "removed": "Art/Telephone/00018.jpg",
+      "retained": "Art/Telephone/00009.jpg"
+    },
+    {
+      "removed": "Art/Telephone/00023.jpg",
+      "retained": "Art/Telephone/00004.jpg"
+    },
+    {
+      "removed": "Art/Telephone/00026.jpg",
+      "retained": "Art/Telephone/00005.jpg"
+    },
+    {
+      "removed": "Art/Telephone/00032.jpg",
+      "retained": "Art/Telephone/00001.jpg"
+    },
+    {
+      "removed": "Art/Telephone/00035.jpg",
+      "retained": "Art/Telephone/00002.jpg"
+    },
+    {
+      "removed": "Art/Telephone/00043.jpg",
+      "retained": "Art/Telephone/00006.jpg"
+    },
+    {
+      "removed": "Art/ToothBrush/00033.jpg",
+      "retained": "Art/ToothBrush/00028.jpg"
+    },
+    {
+      "removed": "Art/ToothBrush/00035.jpg",
+      "retained": "Art/ToothBrush/00001.jpg"
+    },
+    {
+      "removed": "Art/ToothBrush/00037.jpg",
+      "retained": "Art/ToothBrush/00003.jpg"
+    },
+    {
+      "removed": "Art/ToothBrush/00040.jpg",
+      "retained": "Art/ToothBrush/00013.jpg"
+    },
+    {
+      "removed": "Art/ToothBrush/00041.jpg",
+      "retained": "Art/ToothBrush/00015.jpg"
+    },
+    {
+      "removed": "Art/ToothBrush/00042.jpg",
+      "retained": "Art/ToothBrush/00005.jpg"
+    },
+    {
+      "removed": "Art/Trash_Can/00012.jpg",
+      "retained": "Real_World/Trash_Can/00062.jpg"
+    }
+  ],
+  "clean_counts": {
+    "Product": 4277,
+    "Real": 4341,
+    "Clipart": 4252,
+    "Art": 2306
+  },
+  "split_seed": 20261129,
+  "deduplication": "Exact-byte SHA256, priority Product, Real, Clipart, Art."
+}

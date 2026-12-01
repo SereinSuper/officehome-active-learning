@@ -1,0 +1,13 @@
+{
+  "model": "torchvision.resnet18",
+  "weights": "ResNet18_Weights.IMAGENET1K_V1",
+  "dimensions": 512,
+  "normalization": "L2",
+  "preprocessing": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+  "device": "cuda",
+  "seconds": 198.93276849994436,
+  "peak_cuda_allocated_mib": 471.5615234375,
+  "torch": "2.10.0+cu128",
+  "image_count": 15176,
+  "manifest_sha256": "30b00b504c533ed3ceaef325d9cd3eaec76099c5e0c92c3c104e6733ff95b27e"
+}
