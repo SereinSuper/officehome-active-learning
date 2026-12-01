@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "validation_points_recomputed": 216,
+  "legacy_replays": [
+    {
+      "domain": "Real",
+      "legacy_baseline_parameters_exact": true
+    },
+    {
+      "domain": "Clipart",
+      "legacy_baseline_parameters_exact": true
+    },
+    {
+      "domain": "Art",
+      "legacy_baseline_parameters_exact": true
+    }
+  ],
+  "test_evaluated": false,
+  "auditor_sha256": "5396761eb3296b59a1d9ce3a5ecf57e7f979ee12707c8c634df738dd266ab91b"
+}

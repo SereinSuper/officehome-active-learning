@@ -8,6 +8,8 @@
 
 **第六阶段已完成：** 固定CLIP与LoRA，研究可靠性选样与伪标签训练的作用。完成12条小试和108条完整对照轨迹；联合方法相对匹配组合基线的平均预算曲线面积提高1.03个百分点（16/18组配对提高），终点准确率提高0.58个百分点，但未超过半监督BADGE参考的总体表现。详见[结果与结论](experiments/06_reliable_active_learning/RESULTS.md)、[六页报告](experiments/06_reliable_active_learning/full_results/report/report.pdf)和[第六阶段复现命令](docs/stage06_reproduction.md)。前五阶段作为选题与方法迭代背景保留。
 
+**后续模型容量筛选已完成：** [训练充分性与微调范围小试](studies/07_training_capacity/results/report/report.md)共进行了63次训练、216个验证配置记录。小试最佳“2层LoRA＋12epoch”提高3.10个百分点，但锁定候选在两个新随机种子上的确认提升仅0.85个百分点，未通过预设1个百分点门槛。因此没有继续测试集筛选或扩展完整主动学习，也没有替换第六阶段结果。该筛选单独存放在`studies/`，可运行`python studies/07_training_capacity/verify_archive.py`核验归档；训练复现见[预注册说明](studies/07_training_capacity/README.md)。
+
 ## 已归档阶段
 
 | 阶段 | 研究内容 | 完整学习轨迹数 |

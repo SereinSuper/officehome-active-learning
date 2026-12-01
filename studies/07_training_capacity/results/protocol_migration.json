@@ -1,0 +1,6 @@
+{
+  "reason": "Base manifest lacks Art split; import original split from archived stage04 protocol. Product/Real/Clipart maps verified exactly equal. No recipe, labels or thresholds changed.",
+  "previous_code_sha256": "82e12a0ea02840891cb9d31afb94b14d6874e57c486893df416d8af88e75aa30",
+  "current_code_sha256": "1818bf0d364b5ef27399ffb1941f0a76bc67ad3909e8eabeac33c7fca1f2b8ba",
+  "retained_complete_fits": 18
+}

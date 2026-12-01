@@ -1,0 +1,62 @@
+{
+  "registration_commit": "de36c8d",
+  "split_fix_commit": "43c25e6",
+  "files": [
+    {
+      "path": "audit.py",
+      "sha256": "5396761eb3296b59a1d9ce3a5ecf57e7f979ee12707c8c634df738dd266ab91b"
+    },
+    {
+      "path": "evaluate_locked.py",
+      "sha256": "ada3dc29c794da94e8318b2120d3cb11ffe22b0e554131ae01f9ec350e91593d"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0022572d58403069c02dd9cd97791ffb16121676480a7cad00e16083f4bc1298"
+    },
+    {
+      "path": "report.py",
+      "sha256": "03bc87d32f2c8c665d3805dafe12249863889234214baaf6f83a465e35d20546"
+    },
+    {
+      "path": "results/audit.json",
+      "sha256": "46ffe6ba731f4b45be36aec4a3a128310e06e26dd93a4691c7425a56a81b39bc"
+    },
+    {
+      "path": "results/cache.json",
+      "sha256": "cf6349d4243c702c4882d3ffc66919f4d681a55f6d740e3f704376be1b055cf9"
+    },
+    {
+      "path": "results/confirm_summary.json",
+      "sha256": "4325ec639b71dc1a9a06ec2a1cc092a55bedeb642074fbdf14550bfd9d65dae1"
+    },
+    {
+      "path": "results/pilot_summary.json",
+      "sha256": "3f3ed043e8f946fb1a2fe842c2cf3e6b8aaec47af2a654d595665cb8414e5f04"
+    },
+    {
+      "path": "results/protocol.json",
+      "sha256": "6101501f52a314cf8f60b77e4e189a940ecf2fa037324e8fa02d9360b62a844b"
+    },
+    {
+      "path": "results/protocol_before_art_fix.json",
+      "sha256": "215ba1d48412e1811e42ac70662b7cf1f2c74c7bf53de48c9a3b2e12a599c07c"
+    },
+    {
+      "path": "results/protocol_migration.json",
+      "sha256": "d2f9c66b47918dc828be03d5ecf6a78108027c0073f6b1cee9537ddaae455656"
+    },
+    {
+      "path": "results/report/report.md",
+      "sha256": "ccc0610e521cf64683996ab902abd9e03b4e8e463b8721e8eb0907e17f7b925f"
+    },
+    {
+      "path": "run.py",
+      "sha256": "1818bf0d364b5ef27399ffb1941f0a76bc67ad3909e8eabeac33c7fca1f2b8ba"
+    },
+    {
+      "path": "verify_archive.py",
+      "sha256": "e3bdec0b1d393fa52ac55d531255abab06b8233f2f75e6b6709611da9f946eb4"
+    }
+  ]
+}

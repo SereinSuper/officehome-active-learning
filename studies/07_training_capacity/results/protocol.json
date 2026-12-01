@@ -1,0 +1,23 @@
+{
+  "code_sha256": "1818bf0d364b5ef27399ffb1941f0a76bc67ad3909e8eabeac33c7fca1f2b8ba",
+  "registration_sha256": "0022572d58403069c02dd9cd97791ffb16121676480a7cad00e16083f4bc1298",
+  "manifest_sha256": "30b00b504c533ed3ceaef325d9cd3eaec76099c5e0c92c3c104e6733ff95b27e",
+  "weights_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "budgets": [
+    130,
+    260,
+    520
+  ],
+  "depths": [
+    1,
+    2,
+    3
+  ],
+  "epochs": [
+    3,
+    6,
+    12
+  ],
+  "validation_fraction": 0.2,
+  "test_evaluation": false
+}
