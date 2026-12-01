@@ -32,6 +32,30 @@ python scripts/run_experiment.py 05_lora_active_learning --use-local --execute
 
 其他阶段替换为01_baseline、02_resnet_finetuning、03_frozen_clip或04_semantic_exploration。可以使用`--artifact-root`将新运行输出放到其他目录。相同输出目录允许原代码中断续跑；修改算法或协议应选择新的artifact-root。
 
+### 本机资源配置格式
+
+新克隆的仓库默认没有`local_paths.json`。只有已经拥有完整资源时，才在仓库根目录创建它；以下为结构示例，必须替换成真实目录。已有原机器配置无需覆盖。
+
+```json
+{
+  "inputs": {
+    "data": "D:/officehome-artifacts/data",
+    "base_cache": "D:/officehome-artifacts/cache/base",
+    "enhanced_cache": "D:/officehome-artifacts/cache/enhanced",
+    "clip_cache": "D:/officehome-artifacts/cache/clip",
+    "coupled_cache": "D:/officehome-artifacts/cache/coupled",
+    "baseline_results": "D:/officehome-artifacts/replays/01_baseline/results",
+    "enhanced_results": "D:/officehome-artifacts/replays/02_resnet_finetuning/results",
+    "clip_prior": "D:/officehome-artifacts/replays/03_frozen_clip",
+    "adaptive_prior": "D:/officehome-artifacts/replays/04_semantic_exploration"
+  }
+}
+```
+
+`data`包含`images/`；`base_cache`包含`manifest.json`与基础特征；`clip_cache`包含CLIP特征、文本特征和`ViT-B-32.pt`；`coupled_cache`包含前缀激活、冻结尾部特征及元数据。`clip_prior`下面应有`clip_results/`，`adaptive_prior`下面应有`adaptive_results/`。这些是完整运行资源目录，不能仅把仓库中的精简JSON结果目录当作包含预测与检查点的完整前阶段结果。
+
+如果资源按默认`artifacts/`布局生成，通常直接使用`--artifact-root`即可，无需额外配置`local_paths.json`。路径配置不自动下载或补齐文件，命令预览也不验证输入完整性。
+
 ## 3. 新电脑从头准备
 
 不使用`--use-local`。默认全部资源在被Git忽略的`artifacts/`下，按阶段执行：

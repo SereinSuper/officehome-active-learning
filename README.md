@@ -22,7 +22,11 @@
 
 ## 本地与Git的边界
 
-原图、预训练权重、激活/特征缓存、逐图预测数组、检查点和Python环境不进入Git。已有完整实验档案继续保留；本仓库没有配置远程地址，没有上传GitHub。
+仓库已发布到[GitHub](https://github.com/SereinSuper/officehome-active-learning)。代码、实验协议、逐轮选样与指标、研究图表、最终报告和PPT均随仓库提供。
+
+原图、预训练权重、激活/特征缓存、逐图预测数组、检查点和Python环境不进入Git。准备与训练脚本会下载或生成这些资源；完整实验档案另行保留。`local_paths.json`是被Git忽略的本机资源配置，新克隆的仓库没有这个文件。
+
+因此，克隆后可以直接阅读结果和报告；运行模型前需要准备依赖和数据。报告/PPT成品在`reports/`，其原排版生成器未纳入这个精简仓库，详见[复现说明](docs/reproduction.md)。
 
 代码和材料由AI代理协助完成。成员姓名与实际贡献应如实填写。提交记录表示整理动作，不表示四名成员各自完成了这些代码。
 
@@ -54,18 +58,104 @@
 - [PPT预览PDF](reports/final_presentation.pdf)
 - [逐页讲稿](reports/speaker_notes.md)
 
-只检查仓库证据、不训练模型：
+## 快速开始：克隆与检查
+
+以下命令在 **Windows PowerShell** 中运行。先安装Git和Python 3.13。后续命令均在仓库根目录执行。
 
 ```powershell
+git clone https://github.com/SereinSuper/officehome-active-learning.git
+cd officehome-active-learning
+python --version
 python scripts/verify_repository.py
 ```
 
-先打印复跑命令（不会启动训练）：
+最后一条只使用Python标准库，检查归档文件哈希、协议中的代码哈希、Python语法及选样记录，不下载数据、不训练模型。输出中`"passed": true`表示这些检查通过；它不等于全流程训练复现成功。
+
+## 安装训练环境
+
+历史环境为Python 3.13、PyTorch 2.10.0+cu128、RTX 3060 Laptop 6GB。完整五阶段训练需要可用的NVIDIA CUDA GPU；下面使用对应CUDA 12.8版PyTorch。不同设备或软件版本可能影响数值和耗时。
 
 ```powershell
-python scripts/run_experiment.py 05_lora_active_learning --use-local
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print('CUDA available:', torch.cuda.is_available())"
 ```
 
-确认输入已准备后，加`--execute`运行。`--use-local`读取被Git忽略的`local_paths.json`，只适用于本机已有实验资源；其他电脑按复现文档从数据准备开始。
+确认`CUDA available: True`后再运行完整实验。这里直接调用虚拟环境中的Python，无需激活脚本。requirements固定了官方CLIP代码版本；安装时需要访问PyTorch软件源、PyPI和GitHub。
 
-最新正式实验耗时27分41秒；这是冻结前缀缓存下的最后模块LoRA适配成本，不是全CLIP微调成本，也不等于人工工作量。
+## 新电脑：从原始数据开始复现
+
+**第一次克隆时不要加`--use-local`。** 按以下顺序逐条执行，确认前一步成功后再运行下一步：
+
+```powershell
+# 01：下载数据、提取ResNet特征、运行冻结基线及分析
+.\.venv\Scripts\python.exe scripts/run_experiment.py 01_baseline --prepare --execute
+
+# 02：准备图像缓存，运行ResNet微调、容量对照和诊断
+.\.venv\Scripts\python.exe scripts/run_experiment.py 02_resnet_finetuning --prepare --execute
+
+# 03：下载CLIP权重、提取特征、运行匹配冻结对照
+.\.venv\Scripts\python.exe scripts/run_experiment.py 03_frozen_clip --prepare --execute
+
+# 04：运行语义分歧、多划分、BADGE与消融
+.\.venv\Scripts\python.exe scripts/run_experiment.py 04_semantic_exploration --execute
+
+# 05：生成冻结前缀缓存，运行LoRA与主动选样及同标签对照
+.\.venv\Scripts\python.exe scripts/run_experiment.py 05_lora_active_learning --prepare --execute
+```
+
+后续阶段会读取前阶段的协议、源域配置、选样记录或预测，不能在输入未准备时直接跳到第五阶段。只想查看将执行哪些命令，可以去掉`--execute`；命令预览不会下载或训练，也不会检查所有输入文件是否存在。
+
+原图下载约1.13 GB，CLIP权重约354 MB，另需下载ResNet权重。缓存和完整检查点会占用额外磁盘空间，历史ResNet完整轨迹超过10 GB，请预留数十GB空间。历史ResNet正式实验约2小时16分；第五阶段在缓存就绪后约27分41秒。**这些是原机器的分阶段实测，不是从零安装、下载和跑完全套的总时间。**
+
+## 已有资源：复用本机缓存
+
+仅当仓库根目录已有有效的`local_paths.json`，并且它指向的原图、缓存、权重和前阶段记录仍然存在时使用。原实验机器已配置此文件；新克隆不会带上它。配置格式见[本机资源配置说明](docs/reproduction.md#本机资源配置格式)。
+
+```powershell
+# 先预览命令，不训练
+.\.venv\Scripts\python.exe scripts/run_experiment.py 05_lora_active_learning --use-local
+
+# 确认输入就绪后执行，输出仍写入本仓库artifacts
+.\.venv\Scripts\python.exe scripts/run_experiment.py 05_lora_active_learning --use-local --execute
+```
+
+如果使用其他已经安装依赖的Python环境，可将`.\.venv\Scripts\python.exe`替换为该环境的解释器路径。本轮LoRA只训练最后视觉模块的低秩参数，冻结前11层的激活可复用；上述耗时不代表全CLIP微调成本。
+
+## 输出位置与参数
+
+| 路径 | 内容 |
+|---|---|
+| `experiments/<阶段>/` | 随Git提供的原始代码与历史结果，复跑不覆盖这里 |
+| `artifacts/data/` | 从头复现时下载和解压的原图 |
+| `artifacts/cache/` | 特征、中间激活和预训练权重 |
+| `artifacts/replays/<阶段>/` | 新运行的协议、逐轮记录、预测、统计和图表 |
+| `artifacts/checkpoints/<阶段>/` | 使用独立检查点目录的阶段模型；第一阶段模型随其运行结果保存 |
+
+第三、四、五阶段的结果子目录分别为`clip_results`、`adaptive_results`、`coupled_results`，前两阶段为`results`。分析脚本完成后，在其中查看`summary.json`、`budget_metrics.csv`和`figures/`。
+
+| 参数 | 作用 |
+|---|---|
+| `--execute` | 真正执行；省略时只打印计划 |
+| `--prepare` | 将该阶段的数据下载或缓存准备加入执行计划，随后仍会训练和分析 |
+| `--use-local` | 从本机配置读取已有输入资源；不会自动创建缺失的配置 |
+| `--artifact-root 路径` | 指定资源与新输出的根目录；从头运行各阶段时保持同一路径 |
+
+如需使用其他磁盘，例如第一阶段可以这样运行；后续阶段也应附加同一个`--artifact-root`：
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_experiment.py 01_baseline --prepare --execute --artifact-root "D:\officehome-artifacts"
+```
+
+同一协议的中断运行可使用相同命令和输出目录继续；修改算法或实验协议时应使用新的输出根目录。`artifacts/`默认被Git忽略，避免提交大量生成文件。
+
+## 常见问题与验证范围
+
+- **找不到`local_paths.json`：** 新克隆没有本机配置，请按从头复现步骤运行，或按详细文档配置已有资源。
+- **找不到缓存、源域模型或上一阶段协议：** 检查前阶段是否成功完成，且使用同一个`--artifact-root`。仅预览命令不会生成这些文件。
+- **CUDA不可用：** 检查是否调用了刚安装CUDA版PyTorch的解释器，以及GPU和驱动是否可用；当前完整流程不是纯CPU运行入口。
+- **下载失败：** 检查数据镜像、GitHub和模型下载站点的网络访问，恢复后重试相同命令。
+- **哈希不匹配：** 不要关闭校验。检查是否混用了不同版本的代码、数据或缓存；需要时在新的资源目录按顺序重建。
+
+已验证远程克隆后的归档哈希、计算入口、命令预览、文档链接和下载入口可访问性。**尚未在全新环境中从零安装并端到端重跑五个阶段**，不把静态检查或命令预览当作完整训练验证。详细范围见[复现文档](docs/reproduction.md)。
