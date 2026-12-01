@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "entrypoint_help_checks": [
+    "experiments\\01_baseline\\src\\download_data.py",
+    "experiments\\01_baseline\\src\\prepare.py",
+    "experiments\\01_baseline\\src\\experiment.py",
+    "experiments\\01_baseline\\src\\analyze.py",
+    "experiments\\01_baseline\\src\\diagnose.py",
+    "experiments\\02_resnet_finetuning\\src\\finetune.py",
+    "experiments\\02_resnet_finetuning\\src\\epoch_diagnostics.py",
+    "experiments\\02_resnet_finetuning\\src\\train_enhanced.py",
+    "experiments\\02_resnet_finetuning\\src\\audit_cache.py",
+    "experiments\\02_resnet_finetuning\\src\\analyze_enhanced.py",
+    "experiments\\03_frozen_clip\\src\\download_clip.py",
+    "experiments\\03_frozen_clip\\src\\prepare_clip.py",
+    "experiments\\03_frozen_clip\\src\\run_clip_comparison.py",
+    "experiments\\03_frozen_clip\\src\\analyze_clip.py",
+    "experiments\\04_semantic_exploration\\src\\run_adaptive.py",
+    "experiments\\04_semantic_exploration\\src\\analyze_adaptive.py",
+    "experiments\\05_lora_active_learning\\src\\prepare_coupled.py",
+    "experiments\\05_lora_active_learning\\src\\run_coupled.py",
+    "experiments\\05_lora_active_learning\\src\\analyze_coupled.py"
+  ],
+  "dry_run_scenarios": 10,
+  "planned_commands": 20,
+  "relative_links_checked": 55,
+  "large_runtime_files_tracked": false,
+  "remote_configured": false,
+  "credential_pattern_matches": [],
+  "scope": "Argument/help/import checks and dry runs only. No model training and no fresh network installation."
+}

@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "source_files_hash_verified": 726,
+  "stages": [
+    {
+      "stage": "01_baseline",
+      "runs": 36,
+      "budget_points": 324
+    },
+    {
+      "stage": "02_resnet_finetuning",
+      "runs": 84,
+      "budget_points": 756
+    },
+    {
+      "stage": "03_frozen_clip",
+      "runs": 54,
+      "budget_points": 486
+    },
+    {
+      "stage": "04_semantic_exploration",
+      "runs": 315,
+      "budget_points": 2835
+    },
+    {
+      "stage": "05_lora_active_learning",
+      "runs": 54,
+      "budget_points": 486
+    }
+  ],
+  "scope": "Archive fidelity, Python syntax, locked code hashes and acquisition-record invariants; does not rerun training or recompute predictions omitted from Git."
+}

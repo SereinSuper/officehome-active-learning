@@ -25,3 +25,47 @@
 原图、预训练权重、激活/特征缓存、逐图预测数组、检查点和Python环境不进入Git。已有完整实验档案继续保留；本仓库没有配置远程地址，没有上传GitHub。
 
 代码和材料由AI代理协助完成。成员姓名与实际贡献应如实填写。提交记录表示整理动作，不表示四名成员各自完成了这些代码。
+
+## 最新结果
+
+520张标签、三个配对种子均值。下表单位为百分点，目标域按实拍图、剪贴画、艺术图排列。
+
+| 比较 | 实拍图 | 剪贴画 | 艺术图 |
+|---|---:|---:|---:|
+| 同随机标注，LoRA相对本轮匹配冻结训练 | +2.88 | +5.25 | +8.66 |
+| LoRA内，分歧相对组合的最终准确率 | +1.00 | −0.16 | −0.22 |
+| LoRA内，分歧相对组合的归一化预算曲线面积 | +0.34 | +0.55 | +0.82 |
+
+![编码器适配与选样收益](experiments/05_lora_active_learning/coupled_results/figures/effects.png)
+
+编码器适配有明确的匹配对照收益，探索终点仍未跨域稳定超过组合。九组配对的曲线面积均提高，是同一历史划分上的描述性结果。
+
+历史强基线也必须保留：旧完整批次CLIP组合为88.65/71.21/76.62%，本轮LoRA组合为88.42/72.19/83.33%。两阶段训练规则不同，不能将本轮较弱冻结对照的提升宣传为全面刷新历史表现。
+
+## 阅读与运行
+
+- [五阶段迭代过程](docs/experiment_timeline.md)
+- [复现步骤与数据准备](docs/reproduction.md)
+- [结果边界与失败分析](docs/limitations.md)
+- [四人建议分工与AI协助说明](docs/contributions.md)
+- [答辩概念与复核清单](docs/defense_notes.md)
+- [完整报告（PDF，36页）](reports/final_report.pdf)
+- [汇报PPT（12页主讲＋24页备份）](reports/final_presentation.pptx)
+- [PPT预览PDF](reports/final_presentation.pdf)
+- [逐页讲稿](reports/speaker_notes.md)
+
+只检查仓库证据、不训练模型：
+
+```powershell
+python scripts/verify_repository.py
+```
+
+先打印复跑命令（不会启动训练）：
+
+```powershell
+python scripts/run_experiment.py 05_lora_active_learning --use-local
+```
+
+确认输入已准备后，加`--execute`运行。`--use-local`读取被Git忽略的`local_paths.json`，只适用于本机已有实验资源；其他电脑按复现文档从数据准备开始。
+
+最新正式实验耗时27分41秒；这是冻结前缀缓存下的最后模块LoRA适配成本，不是全CLIP微调成本，也不等于人工工作量。
