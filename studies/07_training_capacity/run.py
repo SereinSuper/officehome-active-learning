@@ -60,6 +60,9 @@ def main():
     paths=dict(base_cache=args.artifact_root/'cache/base',clip_cache=args.artifact_root/'cache/clip',coupled_cache=args.artifact_root/'cache/coupled',data=args.artifact_root/'data')
     if args.use_local:paths.update({k:Path(v) for k,v in read(ROOT/'local_paths.json')['inputs'].items()})
     manifest=read(paths['base_cache']/'manifest.json');old=read(paths['coupled_cache']/'cache_complete.json')
+    prior=read(paths.get('adaptive_prior',args.artifact_root/'replays/04_semantic_exploration')/'adaptive_results/protocol.json')['splits']['original']
+    assert all(manifest['splits'][d]==prior[d] for d in manifest['splits'])
+    manifest['splits']=prior
     assert old['manifest_sha256']==sha(paths['base_cache']/'manifest.json')
     weights=paths['clip_cache']/'ViT-B-32.pt';assert sha(weights)==old['weights_sha256']
     for name,key in [('prefix_tokens.npy','prefix_sha256'),('frozen_features.npy','features_sha256')]:assert sha(paths['coupled_cache']/name)==old[key]
