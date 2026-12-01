@@ -78,6 +78,8 @@ conda run --prefix .\.conda-env --no-capture-output python scripts/run_experimen
 
 这些命令会下载Office-Home图片和预训练权重、生成缓存、运行正式矩阵并分析结果。后续阶段使用前阶段生成的协议、源域配置、选样记录或预测；不能跳过其输入准备。完整ResNet检查点需要额外磁盘空间，历史完整轨迹超过十GB。
 
+第四阶段入口会先执行测速，生成分析必需的`benchmark.json`，随后运行正式实验和分析；无需另加`--prepare`。旧入口曾漏掉这一步，导致新目录在分析时报文件缺失。更新仓库后重跑同一命令即可生成测速文件，并继续使用本次已完成的训练记录。
+
 独立重新下载、不同解码库或设备产生的缓存若与上游协议SHA256不一致，程序会拒绝混用。应在同一组新artifact-root中顺序重建各阶段，不要关闭校验。
 
 ## 4. 检查范围
@@ -86,8 +88,18 @@ conda run --prefix .\.conda-env --no-capture-output python scripts/run_experimen
 
 完整的预测复算、检查点重载和部分重新训练，由每阶段analyze脚本完成；需要已有完整资源或重新运行产生的文件。新入口默认打印计划，避免误启动长实验。
 
+复跑完成后，使用以下命令核对新生成的543条学习轨迹、4,887个预算点。可加`--stage 01_baseline`先检查第一阶段，再开始较长的后续训练。
+
+```powershell
+conda run --prefix .\.conda-env --no-capture-output python scripts/compare_replay.py --require-exact --output artifacts/replay_comparison.json
+```
+
+使用自定义输出目录时，也应给比较脚本传入相同的`--artifact-root`。该脚本检查运行文件是否齐全、轮次预算、重复选样和指标范围，并比较新旧准确率、宏平均召回率、选样顺序及选中标签。`--require-exact`在这些内容有差异时返回非零退出码；不带该参数仍报告差异，但只要求结构检查通过。它不声称运行时间或模型文件字节一致，也不从归档JSON重造预测。
+
+历史计算代码中部分协议或下载来源记录含固定的原始日期，它们不代表新运行的执行时间。复跑时应另外保存真实起止时间和命令日志；不能用这些固定日期推断本次何时执行。
+
 ## 5. 图表与报告
 
 每阶段analyze脚本重新生成其统计和研究图表。reports中的PDF/PPT是已完成的最终材料原样副本，PPT含可编辑图表。原报告/PPT生成器及本机PowerPoint视觉检查脚本仍在完整实验档案；本精简仓库不保证在无Codex运行时和无PowerPoint的电脑上重新排版生成同一PPT。
 
-本次迁移验证了归档哈希、计算入口和输出隔离，没有重新训练全套实验，也没有在全新机器联网安装依赖。检查结果见docs/repository_checks.json。
+最初迁移时只做了归档与入口检查，历史检查记录保留在`docs/repository_checks.json`。2026-12-01另行从GitHub克隆并创建新隔离环境，完成全部五阶段训练与分析；543条轨迹、4,887个预算点及24组额外对照指标与历史一致。期间发现并修复二进制构建差异和第四阶段缺失测速文件的问题。完整过程、失败与续跑状态、实测耗时见[全新环境验证报告](clean_environment_validation.md)。本次验证的是原Windows电脑上的全新环境，其他机器和操作系统未实测。

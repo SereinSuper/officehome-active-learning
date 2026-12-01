@@ -50,6 +50,7 @@
 
 - [五阶段迭代过程](docs/experiment_timeline.md)
 - [复现步骤与数据准备](docs/reproduction.md)
+- [全新环境实跑验证与耗时](docs/clean_environment_validation.md)
 - [结果边界与失败分析](docs/limitations.md)
 - [四人建议分工与AI协助说明](docs/contributions.md)
 - [答辩概念与复核清单](docs/defense_notes.md)
@@ -92,6 +93,8 @@ conda run --prefix .\.conda-env --no-capture-output python -m pip check
 
 上述Windows CUDA版PyTorch安装包约2.87 GB，此外还有约294 MB的Conda包和其他依赖。pip默认可以复用软件安装包缓存；这不等于复用旧Python环境或实验结果。创建新环境通常不需要额外加`--no-cache-dir`，否则可能增加大量重复下载时间。
 
+如果已经按旧版README在pip环境中生成过实验缓存，切换环境后请使用新的`--artifact-root`，例如给所有阶段和比较命令都加`--artifact-root artifacts/locked`。更换环境不会自动重建已经存在的特征或训练结果。
+
 ## 新电脑：从原始数据开始复现
 
 **第一次克隆时不要加`--use-local`。** 按以下顺序逐条执行，确认前一步成功后再运行下一步：
@@ -100,13 +103,16 @@ conda run --prefix .\.conda-env --no-capture-output python -m pip check
 # 01：下载数据、提取ResNet特征、运行冻结基线及分析
 conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 01_baseline --prepare --execute
 
+# 先核对第一阶段，再继续耗时更长的实验
+conda run --prefix .\.conda-env --no-capture-output python scripts/compare_replay.py --stage 01_baseline --require-exact
+
 # 02：准备图像缓存，运行ResNet微调、容量对照和诊断
 conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 02_resnet_finetuning --prepare --execute
 
 # 03：下载CLIP权重、提取特征、运行匹配冻结对照
 conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 03_frozen_clip --prepare --execute
 
-# 04：运行语义分歧、多划分、BADGE与消融
+# 04：先测速，再运行语义分歧、多划分、BADGE与消融及分析
 conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 04_semantic_exploration --execute
 
 # 05：生成冻结前缀缓存，运行LoRA与主动选样及同标签对照
@@ -115,7 +121,15 @@ conda run --prefix .\.conda-env --no-capture-output python scripts/run_experimen
 
 后续阶段会读取前阶段的协议、源域配置、选样记录或预测，不能在输入未准备时直接跳到第五阶段。只想查看将执行哪些命令，可以去掉`--execute`；命令预览不会下载或训练，也不会检查所有输入文件是否存在。
 
-原图下载约1.13 GB，CLIP权重约354 MB，另需下载ResNet权重。缓存和完整检查点会占用额外磁盘空间，历史ResNet完整轨迹超过10 GB，请预留数十GB空间。历史ResNet正式实验约2小时16分；第五阶段在缓存就绪后约27分41秒。**这些是原机器的分阶段实测，不是从零安装、下载和跑完全套的总时间。**
+五阶段完成后，检查新运行记录并与历史结果比较：
+
+```powershell
+conda run --prefix .\.conda-env --no-capture-output python scripts/compare_replay.py --require-exact --output artifacts/replay_comparison.json
+```
+
+完整协议包含543条学习轨迹、4,887个预算点。`--require-exact`要求准确率、宏平均召回率、选样顺序和选中标签均与历史记录一致；不同则返回非零退出码。它检查的是本次新生成的结果，`verify_repository.py`检查的是随Git提供的历史档案。时间记录、文件路径和模型文件字节不在这里的精确比较范围内；预测复算和检查点重载由各阶段分析脚本执行。
+
+原图下载约1.13 GB，CLIP权重约354 MB，另需下载ResNet权重。缓存和完整检查点会占用额外磁盘空间，历史ResNet完整轨迹超过10 GB，请预留数十GB空间。本次全新环境的五阶段命令合计约3小时35分钟，含阶段准备和分析；另有约57分钟的首次原图下载、校验和解压，以及环境安装时间。第四阶段计入修复前失败与续跑耗时，初始pip诊断和排查时间不计入该合计。详见[实测时间表](docs/clean_environment_validation.md)，这些不是其他机器或网络条件下的耗时保证。
 
 ## 已有资源：复用本机缓存
 
@@ -166,4 +180,4 @@ conda run --prefix .\.conda-env --no-capture-output python scripts/run_experimen
 - **下载失败：** 检查数据镜像、GitHub和模型下载站点的网络访问，恢复后重试相同命令。
 - **哈希不匹配：** 不要关闭校验。检查是否混用了不同版本的代码、数据或缓存；需要时在新的资源目录按顺序重建。
 
-已验证远程克隆后的归档哈希、计算入口、命令预览、文档链接和下载入口可访问性。**尚未在全新环境中从零安装并端到端重跑五个阶段**，不把静态检查或命令预览当作完整训练验证。详细范围见[复现文档](docs/reproduction.md)。
+**2026-12-01已完成全新环境实跑验证。** 从GitHub独立克隆、新建隔离环境、下载原图与权重，五阶段共543条轨迹、4,887个预算点的准确率、宏平均召回率、选样顺序和标签均与历史一致，24组额外对照指标也一致。修复了Python包二进制构建差异，以及第四阶段入口漏生成测速文件的问题。验证使用原Windows电脑的RTX 3060 Laptop 6GB；其他硬件和操作系统未实测。完整经过、失败与续跑记录、分阶段耗时见[验证报告](docs/clean_environment_validation.md)。

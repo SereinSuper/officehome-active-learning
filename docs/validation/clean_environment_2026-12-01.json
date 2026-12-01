@@ -1,0 +1,512 @@
+{
+  "completed_utc": "2026-12-01T08:57:15.726573+00:00",
+  "source_repository": "https://github.com/SereinSuper/officehome-active-learning",
+  "clone_base_commit": "95580c418ab47cdaec16e0c77c4b1294871f26d6",
+  "environment_fix_commit": "c959f0ea5460b8d1a98b5d5bd619d99fa691e86e",
+  "launcher_fix_commit": "24189bc1159e5048963ddeb836e6b315a0ce6c64",
+  "full_pipeline_passed": true,
+  "scope": "Independent Git clone and new isolated environment on the original Windows hardware. Dataset downloaded during this validation; only that newly downloaded raw dataset was copied into the locked replay root. No historical feature cache, trained checkpoint or prediction was used as a replay input. Installer package caches were allowed. Historical features were read only for diagnosis. Other hardware and operating systems were not validated.",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "versions": {
+      "pillow": "11.1.0",
+      "numpy": "2.1.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.6.1",
+      "matplotlib": "3.10.0",
+      "threadpoolctl": "3.5.0"
+    },
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "jpeg": {
+      "version": "9.0",
+      "libjpeg_turbo": null
+    },
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "user_site_enabled": false,
+    "locked_conda_packages_checked": 77,
+    "numpy_blas": {
+      "name": "mkl-sdl",
+      "version": "2023.1"
+    },
+    "gpu_memory_mib": 6144,
+    "driver": "610.60",
+    "runtime_libraries": [
+      {
+        "api": "mkl",
+        "version": "2023.1-Product",
+        "path_within_environment": "Library/bin/mkl_rt.2.dll"
+      },
+      {
+        "api": "openmp",
+        "version": null,
+        "path_within_environment": "Library/bin/libiomp5md.dll"
+      }
+    ]
+  },
+  "conda_lock_sha256": "d1418fd58314675baa0a78bfcf860fb647eaed8a47b438e5ebb29769cb582296",
+  "comparison_script_sha256": "8199d5f271ad6d5fd385f5ede71ba1a9c14b4162b64d545f6e18c0fb6ac82d00",
+  "dataset": {
+    "url": "https://huggingface.co/datasets/Kellter/OfficeHomeDataset/resolve/main/Office-Home.zip",
+    "archive_bytes": 1132584657,
+    "sha256": "e0166b22856395fb17a55fbe88e566291382c4590644a83558e4ad3221962a3f",
+    "matches_historical_archive": true
+  },
+  "locked_environment_download_probe": {
+    "source_url": "https://huggingface.co/datasets/Kellter/OfficeHomeDataset/resolve/main/Office-Home.zip",
+    "status_code": 206,
+    "bytes_read": 1024,
+    "zip_header_verified": true,
+    "requests": "2.32.3",
+    "certifi": "2025.04.26",
+    "ssl": "OpenSSL 3.0.16 11 Feb 2025"
+  },
+  "historical_feature_hashes_match": {
+    "resnet18": "2fa63bec5977788e84c93905255f8f569647aee704f94f1bd4a4ee8bc45b3b28",
+    "clip_vit_b32": "e1f24b07d779f20c3c3e4d5eb8156611d0ad1602ddd8442ccda119e44d4122b0"
+  },
+  "historical_coupled_cache_hashes_match": {
+    "prefix_sha256": "9e542b47e6f4e32967dc38a68b758bde489b7cd4280c7dd34d41c77f6b223953",
+    "features_sha256": "889fa1ab51cd4f890109152b290c68edce000c18c82235368eb6024849c1ac9b",
+    "manifest_sha256": "30b00b504c533ed3ceaef325d9cd3eaec76099c5e0c92c3c104e6733ff95b27e",
+    "weights_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+  },
+  "clip_source_and_weights": {
+    "repository": "https://github.com/openai/CLIP",
+    "commit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+    "code_archive_url": "https://codeload.github.com/openai/CLIP/zip/d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+    "code_archive_sha256": "c665a33987c7365078c9988fdae5699026ec75cc4424bc0d59ab2599df22229a",
+    "weight_url": "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt",
+    "weight_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "weight_bytes": 353976522
+  },
+  "original_archive_integrity": {
+    "passed": true,
+    "source_files_hash_verified": 726,
+    "stages": [
+      {
+        "stage": "01_baseline",
+        "runs": 36,
+        "budget_points": 324
+      },
+      {
+        "stage": "02_resnet_finetuning",
+        "runs": 84,
+        "budget_points": 756
+      },
+      {
+        "stage": "03_frozen_clip",
+        "runs": 54,
+        "budget_points": 486
+      },
+      {
+        "stage": "04_semantic_exploration",
+        "runs": 315,
+        "budget_points": 2835
+      },
+      {
+        "stage": "05_lora_active_learning",
+        "runs": 54,
+        "budget_points": 486
+      }
+    ],
+    "scope": "Archive fidelity, Python syntax, locked code hashes and acquisition-record invariants; does not rerun training or recompute predictions omitted from Git."
+  },
+  "initial_pypi_diagnosis": {
+    "comparison": {
+      "passed": false,
+      "all_compared_points_exact": false,
+      "total_runs": 36,
+      "total_budget_points": 324,
+      "stages": [
+        {
+          "stage": "01_baseline",
+          "runs": 36,
+          "budget_points": 324,
+          "exact": false,
+          "identical_accuracy_points": 39,
+          "identical_macro_recall_points": 0,
+          "identical_selection_order_points": 84,
+          "identical_selected_label_points": 84,
+          "max_accuracy_difference_pp": 3.4077555816686256,
+          "max_macro_recall_difference_pp": 3.630987479880071,
+          "execution": {
+            "seconds_this_invocation": 106.97138659999837,
+            "pilot": false,
+            "device": "cuda",
+            "peak_cuda_allocated_mib": 106.29833984375
+          },
+          "analysis_verification": {
+            "rounds_checked": 324,
+            "runs_checked": 36,
+            "metrics_recomputed_from_saved_predictions": true
+          }
+        }
+      ],
+      "scope": "Checks regenerated records and completed analysis summaries. Exact means accuracy, macro recall, selection order and selected labels match; it does not mean timing or checkpoint bytes match. Prediction recomputation and checkpoint reload checks are performed by each stage analysis."
+    },
+    "jpeg_builds": {
+      "pypi": {
+        "pillow": "11.1.0",
+        "jpeg": "8.0",
+        "jpeg_turbo": "3.1.0"
+      },
+      "historical": {
+        "pillow": "11.1.0",
+        "jpeg": "9.0",
+        "jpeg_turbo": null
+      }
+    },
+    "resnet_feature_difference": {
+      "max_abs": 0.06897996366024017,
+      "mean_abs": 0.000496340449899435,
+      "changed_rows": 13813,
+      "total_rows": 15176,
+      "comparison_only": "The historical array was read only for diagnosis, never used as a replay input."
+    },
+    "note": "The pip-only stage02 attempt was intentionally stopped; it is not counted as a completed replay."
+  },
+  "comparison_tool_positive_and_negative_checks": {
+    "passed": true,
+    "checks": [
+      {
+        "case": "locked",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "exact": true,
+        "points": 324
+      },
+      {
+        "case": "pypi",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "exact": false,
+        "points": 324
+      }
+    ]
+  },
+  "replay_comparison": {
+    "passed": true,
+    "all_compared_points_exact": true,
+    "total_runs": 543,
+    "total_budget_points": 4887,
+    "stages": [
+      {
+        "stage": "01_baseline",
+        "runs": 36,
+        "budget_points": 324,
+        "exact": true,
+        "identical_accuracy_points": 324,
+        "identical_macro_recall_points": 324,
+        "identical_selection_order_points": 324,
+        "identical_selected_label_points": 324,
+        "max_accuracy_difference_pp": 0.0,
+        "max_macro_recall_difference_pp": 0.0,
+        "execution": {
+          "seconds_this_invocation": 105.82587930000045,
+          "pilot": false,
+          "device": "cuda",
+          "peak_cuda_allocated_mib": 106.29833984375
+        },
+        "analysis_verification": {
+          "rounds_checked": 324,
+          "runs_checked": 36,
+          "metrics_recomputed_from_saved_predictions": true
+        }
+      },
+      {
+        "stage": "02_resnet_finetuning",
+        "runs": 84,
+        "budget_points": 756,
+        "exact": true,
+        "identical_accuracy_points": 756,
+        "identical_macro_recall_points": 756,
+        "identical_selection_order_points": 756,
+        "identical_selected_label_points": 756,
+        "max_accuracy_difference_pp": 0.0,
+        "max_macro_recall_difference_pp": 0.0,
+        "execution": {
+          "wall_seconds": 7896.917659999999,
+          "peak_cuda_allocated_mib": 1049.119140625,
+          "active_runs": 84,
+          "active_budget_points": 756,
+          "full_anchors": 15
+        },
+        "analysis_verification": {
+          "active_runs": 84,
+          "active_budget_points": 756,
+          "full_network_anchors": 15,
+          "identical_random_acquisition_budget_points": 81,
+          "exact_epoch_replays": 18,
+          "diagnostic_epoch_points": 72,
+          "metric_recomputation_passed": true,
+          "nonzero_backbone_updates_verified": true
+        }
+      },
+      {
+        "stage": "03_frozen_clip",
+        "runs": 54,
+        "budget_points": 486,
+        "exact": true,
+        "identical_accuracy_points": 486,
+        "identical_macro_recall_points": 486,
+        "identical_selection_order_points": 486,
+        "identical_selected_label_points": 486,
+        "max_accuracy_difference_pp": 0.0,
+        "max_macro_recall_difference_pp": 0.0,
+        "execution": {
+          "wall_seconds": 135.37503280000237,
+          "active_runs": 54,
+          "budget_points": 486,
+          "clip_runs": 27,
+          "matched_resnet_runs": 27,
+          "zero_shot_domains": 3,
+          "peak_cuda_allocated_mib": 106.55322265625
+        },
+        "analysis_verification": {
+          "runs": 54,
+          "budget_points": 486,
+          "zero_shot_domains": 3,
+          "identical_random_budget_points": 81,
+          "independent_metric_recomputation": true,
+          "representative_refit_and_checkpoint_reload": [
+            {
+              "backbone": "resnet18",
+              "domain": "Real",
+              "refit_and_reload_max_difference": 0.0
+            },
+            {
+              "backbone": "resnet18",
+              "domain": "Clipart",
+              "refit_and_reload_max_difference": 0.0
+            },
+            {
+              "backbone": "resnet18",
+              "domain": "Art",
+              "refit_and_reload_max_difference": 0.0
+            },
+            {
+              "backbone": "clip_vit_b32",
+              "domain": "Real",
+              "refit_and_reload_max_difference": 0.0
+            },
+            {
+              "backbone": "clip_vit_b32",
+              "domain": "Clipart",
+              "refit_and_reload_max_difference": 0.0
+            },
+            {
+              "backbone": "clip_vit_b32",
+              "domain": "Art",
+              "refit_and_reload_max_difference": 0.0
+            }
+          ],
+          "frozen_feature_hashes_unchanged": true,
+          "official_weight_file_sha256_verified": true
+        }
+      },
+      {
+        "stage": "04_semantic_exploration",
+        "runs": 315,
+        "budget_points": 2835,
+        "exact": true,
+        "identical_accuracy_points": 2835,
+        "identical_macro_recall_points": 2835,
+        "identical_selection_order_points": 2835,
+        "identical_selected_label_points": 2835,
+        "max_accuracy_difference_pp": 0.0,
+        "max_macro_recall_difference_pp": 0.0,
+        "execution": {
+          "wall_seconds": 815.052384300001,
+          "runs": 315,
+          "budget_points": 2835,
+          "peak_cuda_mib": 107.57275390625
+        },
+        "analysis_verification": {
+          "runs": 315,
+          "budget_points": 2835,
+          "original_baseline_points_exact": 243,
+          "final_checkpoint_reloads": 315,
+          "adaptive_full_trajectory_replays": [
+            {
+              "domain": "Real",
+              "seed": 11,
+              "rounds": 9,
+              "max_probability_difference": 0.0
+            },
+            {
+              "domain": "Clipart",
+              "seed": 11,
+              "rounds": 9,
+              "max_probability_difference": 0.0
+            },
+            {
+              "domain": "Art",
+              "seed": 11,
+              "rounds": 9,
+              "max_probability_difference": 0.0
+            }
+          ],
+          "feature_hashes_unchanged": true,
+          "pool_test_neighbor_isolation": true
+        }
+      },
+      {
+        "stage": "05_lora_active_learning",
+        "runs": 54,
+        "budget_points": 486,
+        "exact": true,
+        "identical_accuracy_points": 486,
+        "identical_macro_recall_points": 486,
+        "identical_selection_order_points": 486,
+        "identical_selected_label_points": 486,
+        "max_accuracy_difference_pp": 0.0,
+        "max_macro_recall_difference_pp": 0.0,
+        "execution": {
+          "wall_seconds": 1494.6314134999993,
+          "runs": 54,
+          "budget_points": 486,
+          "matched_label_anchors": 9,
+          "peak_cuda_mib": 374.3505859375,
+          "frozen_base_parameters_unchanged": true
+        },
+        "analysis_verification": {
+          "runs": 54,
+          "budget_points": 486,
+          "matched_label_anchors": 9,
+          "checkpoint_reloads": 63,
+          "selection_batches_replayed": 264,
+          "fresh_training_replays": [
+            {
+              "domain": "Real",
+              "budget": 65,
+              "head_and_adapter_exact": true,
+              "seconds": 5.62528779999775
+            },
+            {
+              "domain": "Clipart",
+              "budget": 260,
+              "head_and_adapter_exact": true,
+              "seconds": 5.253854999999021
+            },
+            {
+              "domain": "Art",
+              "budget": 520,
+              "head_and_adapter_exact": true,
+              "seconds": 5.389295299999503
+            }
+          ],
+          "random_queries_match_across_modes": true,
+          "source_and_test_isolation": true,
+          "cache_and_code_hashes_match": true,
+          "seconds": 76.22853000000032
+        }
+      }
+    ],
+    "scope": "Checks regenerated records and completed analysis summaries. Exact means accuracy, macro recall, selection order and selected labels match; it does not mean timing or checkpoint bytes match. Prediction recomputation and checkpoint reload checks are performed by each stage analysis."
+  },
+  "additional_anchor_comparison": [
+    {
+      "stage": "02_resnet_finetuning",
+      "count": 15,
+      "accuracy_and_macro_recall_exact": true
+    },
+    {
+      "stage": "05_lora_active_learning",
+      "count": 9,
+      "accuracy_and_macro_recall_exact": true
+    }
+  ],
+  "resnet_cache_audit_matches_historical": true,
+  "resnet_cache_audit_note": "The historical audit includes nonzero numerical differences at batch size 32. The full audit matches the historical audit; it does not assert every tested batch size has zero error.",
+  "command_timings": [
+    {
+      "label": "create_locked_environment",
+      "started_utc": "2026-12-01T05:05:04.901562+00:00",
+      "completed_utc": "2026-12-01T05:18:58.977920+00:00",
+      "wall_seconds": 834.0763354999999,
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "locked_install_torch",
+      "started_utc": "2026-12-01T05:19:20.370822+00:00",
+      "completed_utc": "2026-12-01T05:20:49.491726+00:00",
+      "wall_seconds": 89.12088340000082,
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "locked_install_requirements",
+      "started_utc": "2026-12-01T05:20:49.613979+00:00",
+      "completed_utc": "2026-12-01T05:21:00.255334+00:00",
+      "wall_seconds": 10.641333899999154,
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "locked_stage01",
+      "started_utc": "2026-12-01T05:21:23.874068+00:00",
+      "completed_utc": "2026-12-01T05:31:56.875407+00:00",
+      "wall_seconds": 633.0013184,
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "locked_stage02",
+      "started_utc": "2026-12-01T05:31:56.978465+00:00",
+      "completed_utc": "2026-12-01T07:50:46.134874+00:00",
+      "wall_seconds": 8329.156386999999,
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "locked_stage03",
+      "started_utc": "2026-12-01T07:50:46.267328+00:00",
+      "completed_utc": "2026-12-01T08:12:08.291333+00:00",
+      "wall_seconds": 1282.0239804999983,
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "locked_stage04",
+      "started_utc": "2026-12-01T08:12:08.426445+00:00",
+      "completed_utc": "2026-12-01T08:27:08.757248+00:00",
+      "wall_seconds": 899.3196407999967,
+      "exit_code": 1,
+      "status": "failed"
+    },
+    {
+      "label": "locked_stage04_retry1",
+      "started_utc": "2026-12-01T08:27:48.197032+00:00",
+      "completed_utc": "2026-12-01T08:28:30.422829+00:00",
+      "wall_seconds": 42.22572980000041,
+      "exit_code": 0,
+      "status": "passed"
+    },
+    {
+      "label": "locked_stage05_retry1",
+      "started_utc": "2026-12-01T08:28:30.529103+00:00",
+      "completed_utc": "2026-12-01T08:56:38.426959+00:00",
+      "wall_seconds": 1687.8978325999997,
+      "exit_code": 0,
+      "status": "passed"
+    }
+  ],
+  "stage_command_seconds_including_stage04_failed_analysis_and_resume": [
+    633.0013184,
+    8329.156386999999,
+    1282.0239804999983,
+    941.5453705999971,
+    1687.8978325999997
+  ],
+  "stage04_launcher_issue": {
+    "initial_failure": "Analysis required benchmark.json but the launcher omitted run_adaptive.py --benchmark.",
+    "fix": "Run the benchmark before formal execution and analysis, including when --prepare is absent.",
+    "validation": "The first attempt generated all 315 trajectories. After the launcher fix, the same README command generated a new benchmark, retained those newly trained trajectories, and reran analysis successfully. No historical benchmark or training output was copied."
+  },
+  "initial_data_download_validation_and_extraction_seconds_approx": 3394.758262,
+  "timing_scope": "Locked stage01 reused only raw data newly downloaded in this same validation. Its command time excludes the preceding one-time dataset download/extraction. Timings include preparation and analysis; installer caches were used for PyTorch. Stage04 includes the initial missing-benchmark analysis failure plus its successful resume. The initial pip diagnosis and audit-logger interruption are excluded from stage totals."
+}
