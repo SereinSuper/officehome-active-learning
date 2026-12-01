@@ -1,4 +1,4 @@
-# Office-Home：跨域图像识别、模型微调与主动学习
+# Office-Home：有限标注下的可靠性选样与伪标签训练
 
 研究问题：已有商品图标签时，如何在有限的目标域标注预算下提高实拍图、剪贴画和艺术图识别效果？分别检查预训练表示、模型微调和主动选样的贡献。
 
@@ -6,7 +6,7 @@
 
 源域为Product；每轮查询65张目标图，8轮至520张。不同阶段的模型、训练规则和划分范围不同，比较时必须使用各自匹配基线。
 
-**新增第六阶段正在进行：** [可靠伪标签与主动选样](experiments/06_reliable_active_learning/README.md)固定CLIP和LoRA，只研究人工查询与自动学习的分工。预注册小试已完成12条轨迹并达到扩展门槛，[小试报告](experiments/06_reliable_active_learning/pilot_results/report/report.md)同时保留收益和负结果；两套划分的完整对照尚在运行，小试不能作为稳定提升的结论。
+**第六阶段已完成：** 固定CLIP与LoRA，研究可靠性选样与伪标签训练的作用。完成12条小试和108条完整对照轨迹；联合方法相对匹配组合基线的平均预算曲线面积提高1.03个百分点（16/18组配对提高），终点准确率提高0.58个百分点，但未超过半监督BADGE参考的总体表现。详见[结果与结论](experiments/06_reliable_active_learning/RESULTS.md)、[六页报告](experiments/06_reliable_active_learning/full_results/report/report.pdf)和[第六阶段复现命令](docs/stage06_reproduction.md)。前五阶段作为选题与方法迭代背景保留。
 
 ## 已归档阶段
 
@@ -17,6 +17,7 @@
 | 03 | [冻结CLIP与匹配ResNet对照](experiments/03_frozen_clip/README.md) | 54 |
 | 04 | [语义分歧、多划分与消融](experiments/04_semantic_exploration/README.md) | 315 |
 | 05 | [CLIP LoRA与主动选样结合](experiments/05_lora_active_learning/README.md) | 54 |
+| 06 | [可靠性选样与伪标签训练](experiments/06_reliable_active_learning/RESULTS.md) | 108（另有12条小试） |
 
 阶段目录中，`src/`保存当时的计算代码，结果目录保存协议、逐轮选样ID、标签、指标、损失与时间记录，以及汇总CSV/JSON和图表。`provenance.json`记录从原项目复制的文件来源与SHA256。
 
@@ -28,11 +29,11 @@
 
 原图、预训练权重、激活/特征缓存、逐图预测数组、检查点和Python环境不进入Git。准备与训练脚本会下载或生成这些资源；完整实验档案另行保留。`local_paths.json`是被Git忽略的本机资源配置，新克隆的仓库没有这个文件。
 
-因此，克隆后可以直接阅读结果和报告；运行模型前需要准备依赖和数据。报告/PPT成品在`reports/`，其原排版生成器未纳入这个精简仓库，详见[复现说明](docs/reproduction.md)。
+因此，克隆后可以直接阅读结果和报告；运行模型前需要准备依赖和数据。前五阶段报告/PPT成品在`reports/`，其原排版生成器未纳入这个精简仓库，详见[复现说明](docs/reproduction.md)。第六阶段六页报告及生成器随该阶段提供；原PPT保留为历史版本，未包含第六阶段结果。
 
 代码和材料由AI代理协助完成。成员姓名与实际贡献应如实填写。提交记录表示整理动作，不表示四名成员各自完成了这些代码。
 
-## 最新结果
+## 历史第五阶段结果
 
 520张标签、三个配对种子均值。下表单位为百分点，目标域按实拍图、剪贴画、艺术图排列。
 
@@ -56,8 +57,8 @@
 - [结果边界与失败分析](docs/limitations.md)
 - [四人建议分工与AI协助说明](docs/contributions.md)
 - [答辩概念与复核清单](docs/defense_notes.md)
-- [完整报告（PDF，36页）](reports/final_report.pdf)
-- [汇报PPT（12页主讲＋24页备份）](reports/final_presentation.pptx)
+- [历史五阶段报告（PDF，36页）](reports/final_report.pdf)
+- [历史五阶段PPT（12页主讲＋24页备份）](reports/final_presentation.pptx)
 - [PPT预览PDF](reports/final_presentation.pdf)
 - [逐页讲稿](reports/speaker_notes.md)
 

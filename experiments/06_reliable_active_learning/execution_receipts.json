@@ -10,7 +10,23 @@
   {
     "label": "full",
     "started_utc": "2026-12-01T10:38:44.722693+00:00",
-    "status": "running"
+    "status": "interrupted_by_user"
+  },
+  {
+    "label": "full_analysis",
+    "started_utc": "2026-12-01T13:58:32.549144+00:00",
+    "completed_utc": "2026-12-01T14:01:08.362428+00:00",
+    "status": "passed",
+    "exit_code": 0,
+    "wall_seconds": 155.8127500000046
+  },
+  {
+    "label": "full_resume_01",
+    "started_utc": "2026-12-01T13:12:59.940480+00:00",
+    "completed_utc": "2026-12-01T13:58:32.265358+00:00",
+    "status": "passed",
+    "exit_code": 0,
+    "wall_seconds": 2732.3238545999993
   },
   {
     "label": "pilot",

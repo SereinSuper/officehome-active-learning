@@ -70,7 +70,7 @@ def main():
     lines = [f'# 可靠伪标签与主动选样：{"小规模试验" if phase=="pilot" else "完整对照"}报告','',
              '问题：在有限标注预算下，哪些目标图像应人工查询，哪些可以可靠地自动学习？','',
              f'本阶段固定Office-Home、CLIP ViT-B/32与最后一个视觉模块的LoRA，只有可靠性查询和伪标签损失两个可消融组成部分。完成{summary["execution"]["runs"]}条轨迹、{summary["execution"]["budget_points"]}个预算点。',
-             '', '源域为商品图Product，目标域为实拍图Real、剪贴画Clipart与艺术图Art，共65类。每个目标域分别运行主动学习；每轮购买65个真实标签，测试集不参与选样或训练。',
+             '', '源域为商品图Product，目标域为实拍图Real、剪贴画Clipart与艺术图Art，共65类。每个目标域分别运行离线主动学习模拟：先隐藏训练池已有的真标签，每轮在选样后揭示65个标签，计为人工标注预算；没有实际组织人工标注。测试集不参与选样或训练。',
              '', '固定基线使用CLIP ViT-B/32图像表示，在最后视觉模块的Q/V投影加入rank=4的LoRA。源域分类头初始化训练200步；每个非零预算点重置同一初始模型、训练3个epoch。组合选样先取预测熵最高的325张，再用最远点覆盖选出65张；A组精确对齐此前的LoRA组合基线。',
              '', '## 方法与对照','',
              '| 组别 | 训练方式 | 查询方式 |','|---|---|---|','| A | 监督LoRA | 组合 |','| B | 监督LoRA | 可靠性 |',
@@ -86,6 +86,11 @@ def main():
             pairs=contrasts[contrast]['pairs']
             values=[np.mean([p['auc_pp'] for p in pairs if p['split']==split and p['domain']==domain]) for domain in DOMAINS]
             lines.append('| '+split+' | '+contrast+' | '+' | '.join(f'{v:+.2f}' for v in values)+' |')
+    lines += ['', '各域、划分、种子等权汇总如下；这是本次实验的描述性平均，不是总体效应估计。','']
+    for contrast in ['B-A','C-A','D-A','D-C']:
+        entry=summary['comparisons'][contrast]
+        wins=sum(pair['auc_pp']>1e-10 for pair in entry['pairs'])
+        lines.append(f'- {contrast}：平均AUC差值{entry["mean_auc_pp"]:+.2f}个百分点，平均终点准确率差值{entry["mean_accuracy_pp"]:+.2f}个百分点；AUC在{wins}/{len(entry["pairs"])}组配对中提高。')
     lines += ['', '单位：百分点；AUC为预算区间内的归一化准确率曲线面积。', '',
               '| 比较 | AUC胜/平/负 | 终点准确率胜/平/负 |','|---|---:|---:|']
     for contrast,entry in contrasts.items():
@@ -143,8 +148,17 @@ def main():
         lines += ['', '## 预注册扩展决定','',f'扩展条件：{"全部通过，可以继续完整对照" if summary["expand"] else "未全部通过，停止当前配方"}。', '',
                   *[f'- {key}: {"通过" if value else "未通过"}' for key,value in summary['gate'].items()],
                   '', '这个决定只用于分配后续实验资源，不把一个种子的小试当作稳定提升的证明。']
+    timing_path=args.results/'execution_segments.json'
+    prior_seconds=read(timing_path)['prior_recorded_loop_seconds'] if timing_path.exists() else 0
+    total_seconds=summary['execution']['wall_seconds']+prior_seconds
+    timing_note='本次曾按用户要求暂停；合计暂停前最后保存的计时与恢复段，未计入未保存轮次的中断损耗，也不包含暂停期间，因此为记录到的耗时下界。' if prior_seconds else ''
     lines += ['', '## 运行成本','',
-              f'本阶段训练、选样和保存结果的主循环耗时{summary["execution"]["wall_seconds"]/60:.1f}分钟，进程记录的峰值CUDA已分配显存为{summary["execution"]["peak_cuda_mib"]:.1f} MiB。这里不包括依赖安装、旧缓存准备、启动检查、源域初始化和后续独立核验；也不等于整台电脑的总显存占用。',
+              f'本阶段训练、选样和保存结果的主循环记录耗时{total_seconds/60:.1f}分钟。{timing_note}最终执行段进程记录的峰值CUDA已分配显存为{summary["execution"]["peak_cuda_mib"]:.1f} MiB。这里不包括依赖安装、旧缓存准备、启动检查、源域初始化和后续独立核验；也不等于整台电脑的总显存占用。',
+              '', '| 组别 | 每条轨迹累计训练时间（秒） |','|---|---:|']
+    for arm in protocol['arms']:
+        seconds=[r['training_seconds'] for r in summary['rows'] if r['arm']==arm]
+        lines.append(f'| {arm[0]} | {np.mean(seconds):.1f} |')
+    lines += ['', '上表对本阶段各域、划分、种子取平均，累计所有非零预算点的训练时间；不包含选样、特征刷新和保存。伪标签组具有额外前向与反向计算，不能视为免费提升。',
               '', '## 相关方法','',
               '- [FixMatch](https://arxiv.org/abs/2001.07685)：伪标签与一致性训练的相关工作，本阶段没有复现其完整算法。',
               '- [Active Learning for Vision Language Models, WACV 2025](https://openaccess.thecvf.com/content/WACV2025/html/Safaei_Active_Learning_for_Vision_Language_Models_WACV_2025_paper.html)：校准不确定性、邻域信息与多样性选样的相关研究。',

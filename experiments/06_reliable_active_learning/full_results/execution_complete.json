@@ -1,0 +1,8 @@
+{
+  "completed_utc": "2026-12-01T13:58:30.722369+00:00",
+  "runs": 108,
+  "budget_points": 972,
+  "wall_seconds": 2700.190098699997,
+  "peak_cuda_mib": 374.3505859375,
+  "frozen_parameters_unchanged": true
+}

@@ -1,0 +1,7 @@
+{
+  "prior_recorded_loop_seconds": 4544.8710347000015,
+  "prior_complete_runs": 66,
+  "prior_saved_budget_points": 602,
+  "reason": "User-requested pause to take the laptop; resume unchanged protocol.",
+  "scope": "Add prior recorded loop seconds to execution_complete.json wall_seconds. Lower bound excluding unsaved interruption work, startup, analysis and pause duration. Original protocol/code and raw execution receipt remain unchanged."
+}

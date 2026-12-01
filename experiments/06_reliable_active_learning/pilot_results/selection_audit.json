@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "acquisition_batches": 18,
+  "pseudo_batches": 12,
+  "pilot_prefix_exact_points": 0,
+  "records": [
+    {
+      "split": "original",
+      "domain": "Real",
+      "arm": "B_supervised_reliable",
+      "seed": 11,
+      "budget": 65,
+      "acquisition_exact": true,
+      "pseudo_replayed": false
+    },
+    {
+      "split": "original",
+      "domain": "Real",
+      "arm": "B_supervised_reliable",
+      "seed": 11,
+      "budget": 260,
+      "acquisition_exact": true,
+      "pseudo_replayed": false
+    },
+    {
+      "split": "original",
+      "domain": "Real",
+      "arm": "C_ssl_combined",
+      "seed": 11,
+      "budget": 65,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Real",
+      "arm": "C_ssl_combined",
+      "seed": 11,
+      "budget": 260,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Real",
+      "arm": "D_ssl_reliable",
+      "seed": 11,
+      "budget": 65,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Real",
+      "arm": "D_ssl_reliable",
+      "seed": 11,
+      "budget": 260,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Clipart",
+      "arm": "B_supervised_reliable",
+      "seed": 11,
+      "budget": 65,
+      "acquisition_exact": true,
+      "pseudo_replayed": false
+    },
+    {
+      "split": "original",
+      "domain": "Clipart",
+      "arm": "B_supervised_reliable",
+      "seed": 11,
+      "budget": 260,
+      "acquisition_exact": true,
+      "pseudo_replayed": false
+    },
+    {
+      "split": "original",
+      "domain": "Clipart",
+      "arm": "C_ssl_combined",
+      "seed": 11,
+      "budget": 65,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Clipart",
+      "arm": "C_ssl_combined",
+      "seed": 11,
+      "budget": 260,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Clipart",
+      "arm": "D_ssl_reliable",
+      "seed": 11,
+      "budget": 65,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Clipart",
+      "arm": "D_ssl_reliable",
+      "seed": 11,
+      "budget": 260,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Art",
+      "arm": "B_supervised_reliable",
+      "seed": 11,
+      "budget": 65,
+      "acquisition_exact": true,
+      "pseudo_replayed": false
+    },
+    {
+      "split": "original",
+      "domain": "Art",
+      "arm": "B_supervised_reliable",
+      "seed": 11,
+      "budget": 260,
+      "acquisition_exact": true,
+      "pseudo_replayed": false
+    },
+    {
+      "split": "original",
+      "domain": "Art",
+      "arm": "C_ssl_combined",
+      "seed": 11,
+      "budget": 65,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Art",
+      "arm": "C_ssl_combined",
+      "seed": 11,
+      "budget": 260,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Art",
+      "arm": "D_ssl_reliable",
+      "seed": 11,
+      "budget": 65,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    },
+    {
+      "split": "original",
+      "domain": "Art",
+      "arm": "D_ssl_reliable",
+      "seed": 11,
+      "budget": 260,
+      "acquisition_exact": true,
+      "pseudo_replayed": true
+    }
+  ],
+  "seconds": 8.979969700005313,
+  "auditor_sha256": "b882486b90e48272b83a230f5712bee2abd93e28679404863fdeb504332d3518",
+  "scope": "Representative first and last query rounds in B/C/D, seed 11, every domain/split. Reconstructed from preceding checkpoints and revealed labels; not a replay of every acquisition batch."
+}
