@@ -1,0 +1,19 @@
+# Large runtime assets remain outside version control.
+artifacts/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.npy
+*.npz
+*.zip
+*.partial*
+*.lock
+local_paths.json
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

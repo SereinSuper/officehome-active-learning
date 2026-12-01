@@ -1,0 +1,6 @@
+# Preserve original bytes: historical protocols lock source SHA256.
+* -text
+*.py diff=python
+*.png binary
+*.pdf binary
+*.pptx binary
