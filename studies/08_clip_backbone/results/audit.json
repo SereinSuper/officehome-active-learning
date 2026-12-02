@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "exact_prediction_matches": 54,
+  "pairwise_scores_checked": 27,
+  "test_evaluated": false,
+  "seconds": 64.1341919000115,
+  "method": "Refit all classifiers from verified cached features; recompute validation metrics."
+}

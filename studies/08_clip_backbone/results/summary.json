@@ -1,0 +1,337 @@
+{
+  "rows": [
+    {
+      "domain": "Real",
+      "seed": 41,
+      "budget": 130,
+      "accuracy": {
+        "B32": 0.8461538461538461,
+        "B16": 0.8846153846153846
+      },
+      "delta_pp": 3.8461538461538436
+    },
+    {
+      "domain": "Real",
+      "seed": 41,
+      "budget": 260,
+      "accuracy": {
+        "B32": 0.8269230769230769,
+        "B16": 0.8076923076923077
+      },
+      "delta_pp": -1.9230769230769162
+    },
+    {
+      "domain": "Real",
+      "seed": 41,
+      "budget": 520,
+      "accuracy": {
+        "B32": 0.8653846153846154,
+        "B16": 0.9230769230769231
+      },
+      "delta_pp": 5.769230769230771
+    },
+    {
+      "domain": "Real",
+      "seed": 52,
+      "budget": 130,
+      "accuracy": {
+        "B32": 0.6923076923076923,
+        "B16": 0.8076923076923077
+      },
+      "delta_pp": 11.538461538461542
+    },
+    {
+      "domain": "Real",
+      "seed": 52,
+      "budget": 260,
+      "accuracy": {
+        "B32": 0.8461538461538461,
+        "B16": 0.9230769230769231
+      },
+      "delta_pp": 7.692307692307699
+    },
+    {
+      "domain": "Real",
+      "seed": 52,
+      "budget": 520,
+      "accuracy": {
+        "B32": 0.7884615384615384,
+        "B16": 0.8557692307692307
+      },
+      "delta_pp": 6.730769230769229
+    },
+    {
+      "domain": "Real",
+      "seed": 63,
+      "budget": 130,
+      "accuracy": {
+        "B32": 0.9230769230769231,
+        "B16": 0.8461538461538461
+      },
+      "delta_pp": -7.692307692307699
+    },
+    {
+      "domain": "Real",
+      "seed": 63,
+      "budget": 260,
+      "accuracy": {
+        "B32": 0.9230769230769231,
+        "B16": 0.8653846153846154
+      },
+      "delta_pp": -5.769230769230771
+    },
+    {
+      "domain": "Real",
+      "seed": 63,
+      "budget": 520,
+      "accuracy": {
+        "B32": 0.8557692307692307,
+        "B16": 0.8942307692307693
+      },
+      "delta_pp": 3.8461538461538547
+    },
+    {
+      "domain": "Clipart",
+      "seed": 41,
+      "budget": 130,
+      "accuracy": {
+        "B32": 0.6538461538461539,
+        "B16": 0.5769230769230769
+      },
+      "delta_pp": -7.692307692307699
+    },
+    {
+      "domain": "Clipart",
+      "seed": 41,
+      "budget": 260,
+      "accuracy": {
+        "B32": 0.6923076923076923,
+        "B16": 0.6923076923076923
+      },
+      "delta_pp": 0.0
+    },
+    {
+      "domain": "Clipart",
+      "seed": 41,
+      "budget": 520,
+      "accuracy": {
+        "B32": 0.6634615384615384,
+        "B16": 0.6923076923076923
+      },
+      "delta_pp": 2.8846153846153855
+    },
+    {
+      "domain": "Clipart",
+      "seed": 52,
+      "budget": 130,
+      "accuracy": {
+        "B32": 0.5384615384615384,
+        "B16": 0.6153846153846154
+      },
+      "delta_pp": 7.692307692307699
+    },
+    {
+      "domain": "Clipart",
+      "seed": 52,
+      "budget": 260,
+      "accuracy": {
+        "B32": 0.6538461538461539,
+        "B16": 0.75
+      },
+      "delta_pp": 9.615384615384615
+    },
+    {
+      "domain": "Clipart",
+      "seed": 52,
+      "budget": 520,
+      "accuracy": {
+        "B32": 0.625,
+        "B16": 0.7211538461538461
+      },
+      "delta_pp": 9.615384615384615
+    },
+    {
+      "domain": "Clipart",
+      "seed": 63,
+      "budget": 130,
+      "accuracy": {
+        "B32": 0.6153846153846154,
+        "B16": 0.6923076923076923
+      },
+      "delta_pp": 7.692307692307687
+    },
+    {
+      "domain": "Clipart",
+      "seed": 63,
+      "budget": 260,
+      "accuracy": {
+        "B32": 0.5576923076923077,
+        "B16": 0.5769230769230769
+      },
+      "delta_pp": 1.9230769230769162
+    },
+    {
+      "domain": "Clipart",
+      "seed": 63,
+      "budget": 520,
+      "accuracy": {
+        "B32": 0.6538461538461539,
+        "B16": 0.7403846153846154
+      },
+      "delta_pp": 8.653846153846157
+    },
+    {
+      "domain": "Art",
+      "seed": 41,
+      "budget": 130,
+      "accuracy": {
+        "B32": 0.8076923076923077,
+        "B16": 0.7307692307692307
+      },
+      "delta_pp": -7.692307692307699
+    },
+    {
+      "domain": "Art",
+      "seed": 41,
+      "budget": 260,
+      "accuracy": {
+        "B32": 0.7115384615384616,
+        "B16": 0.7307692307692307
+      },
+      "delta_pp": 1.9230769230769162
+    },
+    {
+      "domain": "Art",
+      "seed": 41,
+      "budget": 520,
+      "accuracy": {
+        "B32": 0.8365384615384616,
+        "B16": 0.8365384615384616
+      },
+      "delta_pp": 0.0
+    },
+    {
+      "domain": "Art",
+      "seed": 52,
+      "budget": 130,
+      "accuracy": {
+        "B32": 0.5769230769230769,
+        "B16": 0.6153846153846154
+      },
+      "delta_pp": 3.8461538461538547
+    },
+    {
+      "domain": "Art",
+      "seed": 52,
+      "budget": 260,
+      "accuracy": {
+        "B32": 0.7692307692307693,
+        "B16": 0.8076923076923077
+      },
+      "delta_pp": 3.8461538461538436
+    },
+    {
+      "domain": "Art",
+      "seed": 52,
+      "budget": 520,
+      "accuracy": {
+        "B32": 0.6923076923076923,
+        "B16": 0.7692307692307693
+      },
+      "delta_pp": 7.692307692307699
+    },
+    {
+      "domain": "Art",
+      "seed": 63,
+      "budget": 130,
+      "accuracy": {
+        "B32": 0.5769230769230769,
+        "B16": 0.7307692307692307
+      },
+      "delta_pp": 15.384615384615385
+    },
+    {
+      "domain": "Art",
+      "seed": 63,
+      "budget": 260,
+      "accuracy": {
+        "B32": 0.6923076923076923,
+        "B16": 0.75
+      },
+      "delta_pp": 5.769230769230771
+    },
+    {
+      "domain": "Art",
+      "seed": 63,
+      "budget": 520,
+      "accuracy": {
+        "B32": 0.7596153846153846,
+        "B16": 0.8461538461538461
+      },
+      "delta_pp": 8.653846153846157
+    }
+  ],
+  "domain_delta_pp": {
+    "Real": 2.670940170940172,
+    "Clipart": 4.4871794871794854,
+    "Art": 4.380341880341882
+  },
+  "budget_delta_pp": {
+    "130": 2.9914529914529906,
+    "260": 2.564102564102564,
+    "520": 5.982905982905986
+  },
+  "mean_delta_pp": 3.846153846153847,
+  "mean_accuracy": {
+    "B32": 0.7275641025641024,
+    "B16": 0.766025641025641
+  },
+  "win_tie_loss": [
+    20,
+    2,
+    5
+  ],
+  "expand": true,
+  "test_evaluated": false,
+  "encoding": {
+    "B32": {
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "torch": "2.10.0+cu128",
+      "model": "ViT-B/32",
+      "precision": "torch.float16",
+      "num_images": 7627,
+      "benchmark": {
+        "seconds": 0.6531399999948917,
+        "images": 256,
+        "images_per_second": 391.9527207061307,
+        "peak_allocated_mib": 440.93896484375
+      },
+      "batch_size": 32,
+      "extraction_seconds": 39.042337599996245,
+      "preprocessing": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    <function _convert_image_to_rgb at 0x0000024E33E299E0>\n    ToTensor()\n    Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)",
+      "peak_allocated_mib": 440.93896484375,
+      "feature_sha256": "39adb86d169645c43128d636509acf4ae87c0086a5a80730806030e39df98615",
+      "protocol_sha256": "a9225388b7d4d07563524ae94dacbd0008eb50c11f4e1a36d26e410cdad4aad3"
+    },
+    "B16": {
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "torch": "2.10.0+cu128",
+      "model": "ViT-B/16",
+      "precision": "torch.float16",
+      "num_images": 7627,
+      "benchmark": {
+        "seconds": 1.1054983000067296,
+        "images": 256,
+        "images_per_second": 231.56978169793805,
+        "peak_allocated_mib": 550.16650390625
+      },
+      "batch_size": 32,
+      "extraction_seconds": 49.36512669999502,
+      "preprocessing": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    <function _convert_image_to_rgb at 0x000001EAADCC99E0>\n    ToTensor()\n    Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)",
+      "peak_allocated_mib": 550.16650390625,
+      "feature_sha256": "90d52deeb601db7e22abc8316281a55708ab5f2d1744bc103a3e533cc7ac4e16",
+      "protocol_sha256": "a9225388b7d4d07563524ae94dacbd0008eb50c11f4e1a36d26e410cdad4aad3"
+    }
+  },
+  "wall_seconds": 118.81387139999424
+}

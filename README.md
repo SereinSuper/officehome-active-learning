@@ -10,6 +10,8 @@
 
 **后续模型容量筛选已完成：** [训练充分性与微调范围小试](studies/07_training_capacity/results/report/report.md)共进行了63次训练、216个验证配置记录。小试最佳“2层LoRA＋12epoch”提高3.10个百分点，但锁定候选在两个新随机种子上的确认提升仅0.85个百分点，未通过预设1个百分点门槛。因此没有继续测试集筛选或扩展完整主动学习，也没有替换第六阶段结果。该筛选单独存放在`studies/`，可运行`python studies/07_training_capacity/verify_archive.py`核验归档；训练复现见[预注册说明](studies/07_training_capacity/README.md)。
 
+**冻结 CLIP 骨干对照已完成。** [B/32 与 B/16 配对结果](studies/08_clip_backbone/results/REPORT.md)覆盖 27 组相同标注条件。B/16 的平均验证准确率差值为 +3.85 个百分点。达到预设扩展门槛。B/16 值得作为下一轮主动学习的候选骨干。
+
 ## 已归档阶段
 
 | 阶段 | 研究内容 | 完整学习轨迹数 |

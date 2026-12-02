@@ -1,0 +1,10 @@
+{
+  "README.md": "6355565bd9a9bdbe58a3b458314fc09cfff91bfed3aced2b34822a6c64821dd6",
+  "results/audit.json": "9bb581c9ce5480445ccf1d3575d0942ade226050563085ab331147434e70999e",
+  "results/B16_predictions.json": "fb77dbbfa21311e9d3c2a22ef1180f37fc649a62d3d5b76b488111ad22b66a17",
+  "results/B32_predictions.json": "44026c0e8591386dd3a8d11d6a2fd27a011f6f65be603d7033150054ad6c2c31",
+  "results/protocol.json": "a9225388b7d4d07563524ae94dacbd0008eb50c11f4e1a36d26e410cdad4aad3",
+  "results/REPORT.md": "6f3f7062b5564643f62ac3f42035a919afaf2d4f558385b66656532e015b106f",
+  "results/summary.json": "a9cc06328ac181ab13c056e86f65462b778d9e069547bed23b26fb947ead2691",
+  "run.py": "41035364b4f8b31b3f58412a2399a3f3ce821fed2fb2a5ec00266e9f43499279"
+}
