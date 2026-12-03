@@ -1,0 +1,11 @@
+{
+  "README.md": "487d1d91758f8be3cbd8250d027cd6e0699a05145665e103eca9e39945d43805",
+  "report.py": "8094ab319fe3435ac7de2a018b82dbadf223945d27a8e6d4b57b934d1bb19154",
+  "results/audit_cpu.json": "f15f0aac4fe9e7b396f825075e5ab4d9162f40b9048195369e9b2fd19f55035f",
+  "results/cluster.json": "4fe31f83bc2d935c16ac180ee5358d0872b8bd82bb476d54a4f0ebba2f2fe361",
+  "results/effects.png": "ba7e198a74e657003e23c74938dfb15878ed8ed5d0a0276858326c77de028c37",
+  "results/propagation.json": "1728f2ec1eff67097aa8841944c3eae17f79442efa0a5fef118fcbca7e326ecf",
+  "results/protocol.json": "ba6ab732f2bf25962d3f1dff5278a77ce39f4e44af1398e68612f7a88b239a23",
+  "results/REPORT.md": "5cdb089e23f94c42645ff195d07983dfe2f833a2fa2bc038757da7767911425f",
+  "run.py": "03c0d11290d39a3e95908349cb347a9d248adf867683ed2ed12b564d27e9738a"
+}
