@@ -6,6 +6,14 @@
 
 源域为Product；每轮查询65张目标图，8轮至520张。不同阶段的模型、训练规则和划分范围不同，比较时必须使用各自匹配基线。
 
+## 相对初版的累计提升
+
+在相同的 Office-Home 原始划分上，实拍图和剪贴画各使用 520 张目标域标注。两域平均测试准确率从冻结 ResNet-18＋组合选样的 **63.43%** 提高到冻结 SigLIP 2＋可靠性选样＋渐进权重的 **94.85%**，累计提升 **31.42 个百分点**。
+
+分步比较中，保持组合选样换成 SigLIP 2 方案带来 **+31.18** 个百分点（跨版本差值，包含训练设置变化），随后改用可靠性选样带来 **+0.08**，加入渐进权重带来 **+0.16**。渐进权重主要改善低预算表现，同一批 65 张标注下的两域平均提升 **4.11 个百分点**。详见[累计提升与分项贡献](docs/cumulative_accuracy_summary.md)。
+
+## 后续实验
+
 **第六阶段已完成：** 固定CLIP与LoRA，研究可靠性选样与伪标签训练的作用。完成12条小试和108条完整对照轨迹；联合方法相对匹配组合基线的平均预算曲线面积提高1.03个百分点（16/18组配对提高），终点准确率提高0.58个百分点，但未超过半监督BADGE参考的总体表现。详见[结果与结论](experiments/06_reliable_active_learning/RESULTS.md)、[六页报告](experiments/06_reliable_active_learning/full_results/report/report.pdf)和[第六阶段复现命令](docs/stage06_reproduction.md)。前五阶段作为选题与方法迭代背景保留。
 
 **后续模型容量筛选已完成：** [训练充分性与微调范围小试](studies/07_training_capacity/results/report/report.md)共进行了63次训练、216个验证配置记录。小试最佳“2层LoRA＋12epoch”提高3.10个百分点，但锁定候选在两个新随机种子上的确认提升仅0.85个百分点，未通过预设1个百分点门槛。因此没有继续测试集筛选或扩展完整主动学习，也没有替换第六阶段结果。该筛选单独存放在`studies/`，可运行`python studies/07_training_capacity/verify_archive.py`核验归档；训练复现见[预注册说明](studies/07_training_capacity/README.md)。
