@@ -1,11 +1,17 @@
 {
-  "README.md": "487d1d91758f8be3cbd8250d027cd6e0699a05145665e103eca9e39945d43805",
-  "report.py": "8094ab319fe3435ac7de2a018b82dbadf223945d27a8e6d4b57b934d1bb19154",
+  "convert_so400m.py": "274ed0799dfe27923e194023de701ebb94db4dff1dcd26ec041cb1a387415b9d",
+  "README.md": "ccf38e8efb328ada29693378d943375db8e4b0c31b827e100a19c1ced0d6bcdf",
+  "report.py": "0ab8f74d6a3b068e373ff81fcaf892d9f21b3cdacc9cfb169b6afc59f728ae12",
+  "results/audit.json": "b0c2871df61c88fc2ead8e9c91bc7e0cec7bf76d8fa2db298dfe97862244df1d",
   "results/audit_cpu.json": "f15f0aac4fe9e7b396f825075e5ab4d9162f40b9048195369e9b2fd19f55035f",
+  "results/backbone.json": "1b9951e899881e161143e08285300fb1fcc1bb667f0b01030a9e5be2d9dc1536",
   "results/cluster.json": "4fe31f83bc2d935c16ac180ee5358d0872b8bd82bb476d54a4f0ebba2f2fe361",
-  "results/effects.png": "ba7e198a74e657003e23c74938dfb15878ed8ed5d0a0276858326c77de028c37",
+  "results/effects.png": "dd33bba6b4290d5bed14fb244641217465fe38c6fc50d8d2244406cb36e771eb",
   "results/propagation.json": "1728f2ec1eff67097aa8841944c3eae17f79442efa0a5fef118fcbca7e326ecf",
-  "results/protocol.json": "ba6ab732f2bf25962d3f1dff5278a77ce39f4e44af1398e68612f7a88b239a23",
-  "results/REPORT.md": "5cdb089e23f94c42645ff195d07983dfe2f833a2fa2bc038757da7767911425f",
-  "run.py": "03c0d11290d39a3e95908349cb347a9d248adf867683ed2ed12b564d27e9738a"
+  "results/protocol.json": "7d40cdd6b4eb80084a1d2da5dc186cc09b1b134dcc933611b0930caf5d5058f5",
+  "results/protocol_prior_transport.json": "ba6ab732f2bf25962d3f1dff5278a77ce39f4e44af1398e68612f7a88b239a23",
+  "results/REPORT.md": "f9f3e2159db7156dcbcfa4a7581b9ebb613e1456232c7677063be43cbb0b701c",
+  "results/so400m_conversion_audit.json": "df61b56ace3b34f103d35964685ca6222fa94b93cf7bb88e015f450cd4b0a260",
+  "results/so400m_encoder.json": "b10321f2a976782425eec83b124ba8fa1bb0a7a349ac246f7d0610990f832aa0",
+  "run.py": "028b9ae3df3f3e18f9b44a70340b267acddd4203456192c616b2236f2ae94de5"
 }

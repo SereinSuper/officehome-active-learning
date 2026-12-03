@@ -5,8 +5,9 @@
   "text_features_sha256": "918a92264e21f8ea9a5a687bf837843f3a66217e776ebca47184bd09fdb97991",
   "weights_sha256": "810ddc85ac019e6b2738b9130ae3602e41eb093a848a297a0ad296ca1f39dc67",
   "revision": "e8708ab72d125807e45b36fb7d4e0aacbb59f379",
-  "code_sha256": "03c0d11290d39a3e95908349cb347a9d248adf867683ed2ed12b564d27e9738a",
-  "protocol_md_sha256": "487d1d91758f8be3cbd8250d027cd6e0699a05145665e103eca9e39945d43805",
+  "code_sha256": "028b9ae3df3f3e18f9b44a70340b267acddd4203456192c616b2236f2ae94de5",
+  "protocol_md_sha256": "ccf38e8efb328ada29693378d943375db8e4b0c31b827e100a19c1ced0d6bcdf",
+  "conversion_code_sha256": "274ed0799dfe27923e194023de701ebb94db4dff1dcd26ec041cb1a387415b9d",
   "budgets": {
     "cluster": [
       65,

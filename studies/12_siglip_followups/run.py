@@ -47,6 +47,7 @@ def context(args):
                   text_features_sha256=read(STAGE11/'results/text_encoder.json')['features_sha256'],
                   weights_sha256=WEIGHT_SHA,revision='e8708ab72d125807e45b36fb7d4e0aacbb59f379',
                   code_sha256=sha(Path(__file__)),protocol_md_sha256=sha(Path(__file__).with_name('README.md')),
+                  conversion_code_sha256=sha(Path(__file__).with_name('convert_so400m.py')),
                   budgets={k:list(v) for k,v in BUDGETS.items()},batch=BATCH)
     source=history['splits']['original']['Product']
     return manifest,features,conditions,protocol,np.asarray(source['train']),np.asarray(source['test'])
@@ -148,7 +149,7 @@ def fixed_label_run(phase,features,teacher,source,oracle,condition,graph):
     return dict(pseudo=pseudo_records),np.asarray(predictions,dtype=np.int16)
 
 
-def encode(model_dir,manifest,source,conditions,protocol,out,paths):
+def encode(model_dir,manifest,source,conditions,protocol,out,paths,vision_archive=None):
     file=out/'so400m_features.npy'
     marker=out/'so400m_encoder.json'
     if marker.exists():
@@ -156,8 +157,6 @@ def encode(model_dir,manifest,source,conditions,protocol,out,paths):
         assert meta['feature_sha256']==sha(file) and meta['protocol_sha256']==sha(out/'protocol.json')
         return np.load(file).astype(np.float64)
     assert model_dir is not None
-    weights=model_dir/'model.safetensors'
-    assert sha(weights)==WEIGHT_SHA
     for name,expected in CONFIG_BLOBS.items():
         raw=(model_dir/name).read_bytes()
         assert hashlib.sha1(f'blob {len(raw)}\0'.encode()+raw).hexdigest()==expected
@@ -171,8 +170,19 @@ def encode(model_dir,manifest,source,conditions,protocol,out,paths):
     torch.backends.cuda.matmul.allow_tf32=False
     config=SiglipVisionConfig.from_dict(read(model_dir/'config.json')['vision_config'])
     model=SiglipVisionModel(config)
-    with safe_open(weights,framework='pt',device='cpu') as handle:
-        model.load_state_dict({k:handle.get_tensor(k) for k in handle.keys() if k.startswith('vision_model.')},strict=True)
+    if vision_archive is None:
+        weights=model_dir/'model.safetensors'
+        assert sha(weights)==WEIGHT_SHA
+        with safe_open(weights,framework='pt',device='cpu') as handle:
+            model.load_state_dict({k:handle.get_tensor(k) for k in handle.keys() if k.startswith('vision_model.')},strict=True)
+        weight_source=dict(format='official_huggingface_safetensors',sha256=WEIGHT_SHA)
+    else:
+        from convert_so400m import VISION_MANIFEST_SHA256,convert
+        tensors={key:torch.from_numpy(value) for key,value in convert(vision_archive).items()}
+        model.load_state_dict(tensors,strict=True)
+        del tensors
+        weight_source=dict(format='official_google_big_vision_npz',sha256=sha(vision_archive),
+                           visual_manifest_sha256=VISION_MANIFEST_SHA256,generation='1739813386935103')
     model.eval().requires_grad_(False).to(device='cuda',dtype=torch.float16)
     processor=SiglipImageProcessor.from_pretrained(model_dir,local_files_only=True)
     records=manifest['records']
@@ -211,7 +221,8 @@ def encode(model_dir,manifest,source,conditions,protocol,out,paths):
     write(marker,dict(feature_sha256=sha(file),protocol_sha256=sha(out/'protocol.json'),
                       images=len(needed),dimensions=config.hidden_size,extraction_seconds=seconds,
                       benchmark_seconds=benchmark,peak_cuda_allocated_mib=memory,
-                      batch=BATCH,device=torch.cuda.get_device_name(),transformers=transformers.__version__))
+                      batch=BATCH,device=torch.cuda.get_device_name(),transformers=transformers.__version__,
+                      weight_source=weight_source))
     return features.astype(np.float64)
 
 
@@ -285,6 +296,7 @@ def main():
     parser.add_argument('phase',choices=['cpu','backbone','audit'])
     parser.add_argument('--artifact-root',type=Path,default=ROOT/'artifacts')
     parser.add_argument('--model-dir',type=Path)
+    parser.add_argument('--vision-archive',type=Path,help='Official Google Big Vision NPZ or its verified visual subset')
     parser.add_argument('--use-local',action='store_true')
     args=parser.parse_args()
     out=args.artifact_root/'study12';out.mkdir(parents=True,exist_ok=True)
@@ -315,7 +327,7 @@ def main():
                 if args.phase=='audit':
                     assert (out/'so400m_encoder.json').exists()
                 paths=legacy.inputs(ROOT,args.artifact_root,args.use_local)
-                x=encode(args.model_dir,manifest,source,conditions,protocol,out,paths)
+                x=encode(args.model_dir,manifest,source,conditions,protocol,out,paths,args.vision_archive)
             audit=args.phase=='audit'
             total+=run_cases(phase,x,teacher,conditions,source,source_val,oracle,out,audit)
             results=measure(phase,conditions,oracle,out)

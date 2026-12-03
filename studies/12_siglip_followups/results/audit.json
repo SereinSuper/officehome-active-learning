@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "representative_conditions": 18,
+  "accuracy_points": 180,
+  "curve_areas": 18,
+  "cpu_audit_seconds": 103.87977230001707,
+  "backbone_audit_seconds": 20.62417950000963
+}

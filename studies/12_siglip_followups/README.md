@@ -16,11 +16,15 @@
 
 三个实验只按以上预设运行。测试集的标签在生成预测后只用于评估，测试图像也不参与选样或近邻传播。资料与依赖按第十和第十一阶段说明准备。So400m 模型目录需包含 `config.json`、`preprocessor_config.json` 与 `model.safetensors`。
 
+也可以保留同一版本的两个 Hugging Face 配置文件，通过 `--vision-archive` 使用 [Google Big Vision 原始检查点](https://storage.googleapis.com/big_vision/siglip2/siglip2_so400m16_256.npz)。转换校验视觉区 36 个条目的路径、长度、ZIP CRC 清单，然后重排为 Transformers 的参数布局。该途径与原方案使用同一视觉塔和预处理。增加该读取途径时保留了两项 Base 实验的初始预注册记录。
+
 ```powershell
 python studies/12_siglip_followups/run.py cpu --use-local
 python studies/12_siglip_followups/run.py backbone --use-local --model-dir D:\weights\siglip2-so400m
 python studies/12_siglip_followups/run.py audit --use-local
 python studies/12_siglip_followups/report.py artifacts/study12
 ```
+
+使用 Big Vision 归档时，在 `backbone` 命令末尾加上 `--vision-archive D:\weights\siglip2_so400m16_256.npz`。
 
 新机器按前置阶段生成 Base 图像和文本缓存后可省略 `--use-local`。本阶段缓存与预测位于 `artifacts/study12`，按条件保存支持续跑。核验包括从预测复算全部指标，并对代表性条件重新训练和选样。

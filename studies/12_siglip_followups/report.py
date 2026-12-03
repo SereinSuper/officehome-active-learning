@@ -47,7 +47,7 @@ def table(rows,budgets):
 
 
 def plot(data,path):
-    fig,grid=plt.subplots(1,len(data),figsize=(4.2*len(data),4.1),layout='constrained',squeeze=False)
+    fig,grid=plt.subplots(1,len(data),figsize=(4.2*len(data),4.1),layout='constrained',squeeze=False,sharey=True)
     axes=grid[0]
     for axis,phase in zip(axes,data):
         _,title,budgets=PHASES[phase]
@@ -86,11 +86,14 @@ def main():
     if args.cpu_only:
         backbone_summary='So400m 的同标签对照等待官方预训练权重，表中汇总已核验的两项 Base 实验。'
     else:
+        bone260=stats(data['backbone'],260)
         bone520=stats(data['backbone'],520)
         clip520=stats(data['backbone'],520,'Clipart')
         art520=stats(data['backbone'],520,'Art')
         encoder=read(root/'so400m_encoder.json')
-        backbone_summary=(f'冻结 So400m 在 520 张时的三域平均从 **{bone520[0]:.2f}%** 变为 **{bone520[1]:.2f}%**'
+        backbone_summary=(f'冻结 So400m 在 260 张时的三域平均为 **{bone260[1]:.2f}%**，'
+                          f'同预算变化 **{bone260[2]:+.2f} 个百分点**，相对 Base 520 张的变化为 '
+                          f'**{bone260[1]-bone520[0]:+.2f} 个百分点**。520 张时三域平均从 **{bone520[0]:.2f}%** 变为 **{bone520[1]:.2f}%**'
                           f'（{bone520[2]:+.2f} 个百分点）。剪贴画差值为 **{clip520[2]:+.2f}**，'
                           f'艺术图为 **{art520[2]:+.2f}** 个百分点。')
     lines=[
@@ -111,9 +114,20 @@ def main():
         lines.append(f'| {budget} | {mean(row["pseudo_count"] for row in group(data["propagation"],budget)):.1f} |')
     backbone_link=''
     if not args.cpu_only:
+        conversion_link=''
+        if encoder.get('weight_source',{}).get('format')=='official_google_big_vision_npz':
+            conversion=read(root/'so400m_conversion_audit.json')
+            assert conversion['expected_visual_tensor_shapes']==448 and len(conversion['samples'])==8
+            conversion_line=(f'使用 Google Big Vision 原始检查点，经视觉塔转换后核对了 {conversion["expected_visual_tensor_shapes"]} 个参数形状，'
+                             f'抽查的 {len(conversion["samples"])} 段、共 {conversion["compared_bytes"]:,} 字节均与官方 Hugging Face 张量一致。')
+            conversion_link=' · [权重转换核验](so400m_conversion_audit.json)'
+        else:
+            conversion_line='使用完整 SHA256 校验通过的 Google Hugging Face 权重。'
         lines+=['','## 冻结 So400m 同标签对照','',*table(data['backbone'],PHASES['backbone'][2]),'',
-                f'批量为 {encoder["batch"]}，128 张源域测速用时 {encoder["benchmark_seconds"]:.2f} 秒，峰值 CUDA 已分配显存 {encoder["peak_cuda_allocated_mib"]:.0f} MiB。实际提取 {encoder["images"]:,} 张图用时 {encoder["extraction_seconds"]:.1f} 秒。']
-        backbone_link=' · [骨干结果](backbone.json)'
+                f'{encoder["device"]} 上批量为 {encoder["batch"]}，128 张源域测速用时 {encoder["benchmark_seconds"]:.2f} 秒，'
+                f'峰值 CUDA 已分配显存 {encoder["peak_cuda_allocated_mib"]:.0f} MiB。实际提取 {encoder["images"]:,} 张图用时 {encoder["extraction_seconds"]:.1f} 秒。','',
+                conversion_line]
+        backbone_link=' · [骨干结果](backbone.json)'+conversion_link
     lines+=['','![各预算下的准确率差值](effects.png)', '',
             f'从保存的逐图预测重新计算了 {audit["accuracy_points"]} 个预算点和 {audit["curve_areas"]} 个预算曲线面积。独立重跑 {audit["representative_conditions"]} 个代表条件，查询 ID、伪标签和预测一致。', '',
             f'[实验协议与复现命令](../README.md) · [聚类结果](cluster.json) · [传播结果](propagation.json){backbone_link} · [核验记录]({audit_name})', '']

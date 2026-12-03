@@ -1,0 +1,29 @@
+{
+  "baseline_sha256": "a7e558de6a3733f4c713fc02d7e1e4a6e426cbdec150ad0125efcbbf5952221a",
+  "manifest_sha256": "30b00b504c533ed3ceaef325d9cd3eaec76099c5e0c92c3c104e6733ff95b27e",
+  "image_features_sha256": "955a818f4cb70e0813375667275950278223e99ca740cdb0e8a252b3e9139396",
+  "text_features_sha256": "918a92264e21f8ea9a5a687bf837843f3a66217e776ebca47184bd09fdb97991",
+  "weights_sha256": "810ddc85ac019e6b2738b9130ae3602e41eb093a848a297a0ad296ca1f39dc67",
+  "revision": "e8708ab72d125807e45b36fb7d4e0aacbb59f379",
+  "code_sha256": "03c0d11290d39a3e95908349cb347a9d248adf867683ed2ed12b564d27e9738a",
+  "protocol_md_sha256": "487d1d91758f8be3cbd8250d027cd6e0699a05145665e103eca9e39945d43805",
+  "budgets": {
+    "cluster": [
+      65,
+      130,
+      195,
+      260
+    ],
+    "propagation": [
+      130,
+      260,
+      390,
+      520
+    ],
+    "backbone": [
+      260,
+      520
+    ]
+  },
+  "batch": 8
+}
