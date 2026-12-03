@@ -1,0 +1,12 @@
+{
+  "README.md": "b86b564b19449ec6b7f1986dbe8c0c716f51b1feb2bfee283bb32fe64244a90b",
+  "report.py": "edc4916eb65a1e07cd45b4c88400b80ed50604b4143dc0e499f563dafc269ef6",
+  "results/audit.json": "1d6b2e2be26bd87d9b260bced1a18b65f999204c0dcd2c078dc8b6864666d430",
+  "results/backbone.json": "6e1211af68d409e4c3159c21759edbb0c28be307fa8514e55bdf785ad4af1a56",
+  "results/effects.png": "68eebe213eecd90b3876fa09e806afef3b236c642e4ad50432216ee73c853868",
+  "results/encoder.json": "50597db333dabbd562b952d8f8311d9aad38d81cfc426fc5727a314f8f51ccf5",
+  "results/protocol.json": "028f51853e44575949f2d817bc84620fc6fd7a8321a3fad63a03c29b6554e60a",
+  "results/REPORT.md": "583615f32dd446561242ac2c63e8afc1c3f00ab0e917018da0c2ba95b3808a8c",
+  "results/weights.json": "51d524a40bb21d2ab83e17591025f752ced78f93c1c570505688a59053ee8c3f",
+  "run.py": "3c5ed4b6ed327e4cd2603607a8f4d15791c23f5075ed776c5588dd3f649f6983"
+}

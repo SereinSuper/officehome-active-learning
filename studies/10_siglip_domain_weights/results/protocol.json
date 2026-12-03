@@ -1,0 +1,28 @@
+{
+  "model": "google/siglip2-base-patch16-224",
+  "revision": "75de2d55ec2d0b4efc50b3e9ad70dba96a7b2fa2",
+  "weight_sha256": "612923381c76ec5a9bed335d1c48827e3f2e506ac31b044b63b2031fadee6a0b",
+  "config_git_blobs": {
+    "config.json": "c8cd2a20e58a738f44f267ae19f9568ff1095698",
+    "preprocessor_config.json": "2e52d8e8492b5c496ae04c37bfa09760469fb18b"
+  },
+  "backbone_budgets": [
+    65,
+    130,
+    260,
+    520
+  ],
+  "weight_schedule": {
+    "65": 0.125,
+    "130": 0.25,
+    "195": 0.375
+  },
+  "feature_batch": 16,
+  "comparison_manifest_sha256": "30b00b504c533ed3ceaef325d9cd3eaec76099c5e0c92c3c104e6733ff95b27e",
+  "clip_features_sha256": "fd6b22743127ffe9b5acc699e350c7dce8ab803aba103770734b9d97d10cbc0a",
+  "selection_protocol_sha256": "fe36c11ca0a230c5f6f8e65e269417e51898ea38e56e6dd21d8fd6f92a99f49c",
+  "selection_results_sha256": "aaee88109e13ab070e00f48e2722ae9724fbaf1a80b40107e495d8249ac73a50",
+  "code_sha256": "3c5ed4b6ed327e4cd2603607a8f4d15791c23f5075ed776c5588dd3f649f6983",
+  "registration_sha256": "b86b564b19449ec6b7f1986dbe8c0c716f51b1feb2bfee283bb32fe64244a90b",
+  "condition_count": 18
+}

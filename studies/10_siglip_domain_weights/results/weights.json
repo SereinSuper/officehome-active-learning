@@ -1,0 +1,1051 @@
+{
+  "results": {
+    "rows": [
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 41,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.8296892980437284,
+          "macro_recall": 0.8113107747746947
+        },
+        "candidate": {
+          "accuracy": 0.8308400460299195,
+          "macro_recall": 0.8159782227113734
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 41,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.85385500575374,
+          "macro_recall": 0.8342191057599488
+        },
+        "candidate": {
+          "accuracy": 0.8688147295742232,
+          "macro_recall": 0.8517490607220305
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 41,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.8768699654775605,
+          "macro_recall": 0.8610739238930475
+        },
+        "candidate": {
+          "accuracy": 0.8803222094361335,
+          "macro_recall": 0.8660763573570195
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 41,
+        "budget": "auc_0_260",
+        "delta": 0.0048906789413118434
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 52,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.8285385500575374,
+          "macro_recall": 0.8113432012009054
+        },
+        "candidate": {
+          "accuracy": 0.8492520138089759,
+          "macro_recall": 0.8352887412526613
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 52,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.8699654775604143,
+          "macro_recall": 0.8545550170371555
+        },
+        "candidate": {
+          "accuracy": 0.8780207134637514,
+          "macro_recall": 0.8626566573988579
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 52,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.8768699654775605,
+          "macro_recall": 0.8641062501178005
+        },
+        "candidate": {
+          "accuracy": 0.8814729574223246,
+          "macro_recall": 0.8667907585917827
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 52,
+        "budget": "auc_0_260",
+        "delta": 0.00834292289988492
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 63,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.8193325661680092,
+          "macro_recall": 0.8043953281509842
+        },
+        "candidate": {
+          "accuracy": 0.8411967779056386,
+          "macro_recall": 0.8258123692084159
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 63,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.859608745684695,
+          "macro_recall": 0.838617390984026
+        },
+        "candidate": {
+          "accuracy": 0.8653624856156502,
+          "macro_recall": 0.847278452145087
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 63,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.8757192174913694,
+          "macro_recall": 0.8598942212427567
+        },
+        "candidate": {
+          "accuracy": 0.8768699654775605,
+          "macro_recall": 0.862072967584399
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Real",
+        "seed": 63,
+        "budget": "auc_0_260",
+        "delta": 0.007192174913693922
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 41,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.6028202115158637,
+          "macro_recall": 0.5620484438030282
+        },
+        "candidate": {
+          "accuracy": 0.6509988249118684,
+          "macro_recall": 0.6151427123325194
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 41,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.6603995299647474,
+          "macro_recall": 0.6304701136893325
+        },
+        "candidate": {
+          "accuracy": 0.6768507638072856,
+          "macro_recall": 0.6489790462772125
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 41,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.6827262044653349,
+          "macro_recall": 0.6539338887409857
+        },
+        "candidate": {
+          "accuracy": 0.6956521739130435,
+          "macro_recall": 0.6661993133748314
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 41,
+        "budget": "auc_0_260",
+        "delta": 0.01938895417156286
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 52,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.6286721504112809,
+          "macro_recall": 0.5984355467506217
+        },
+        "candidate": {
+          "accuracy": 0.6709753231492362,
+          "macro_recall": 0.6423277312774812
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 52,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.6956521739130435,
+          "macro_recall": 0.6726832185834329
+        },
+        "candidate": {
+          "accuracy": 0.7109283196239718,
+          "macro_recall": 0.6847179623054831
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 52,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.7050528789659224,
+          "macro_recall": 0.6892168408184126
+        },
+        "candidate": {
+          "accuracy": 0.7191539365452408,
+          "macro_recall": 0.6994120650723413
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 52,
+        "budget": "auc_0_260",
+        "delta": 0.017920094007050552
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 63,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.5605170387779084,
+          "macro_recall": 0.5324853450246401
+        },
+        "candidate": {
+          "accuracy": 0.6086956521739131,
+          "macro_recall": 0.5803556730771543
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 63,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.6263219741480611,
+          "macro_recall": 0.6047605058935137
+        },
+        "candidate": {
+          "accuracy": 0.6509988249118684,
+          "macro_recall": 0.6287347536430651
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 63,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.6768507638072856,
+          "macro_recall": 0.6657457210963998
+        },
+        "candidate": {
+          "accuracy": 0.6768507638072856,
+          "macro_recall": 0.6644262706545393
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Clipart",
+        "seed": 63,
+        "budget": "auc_0_260",
+        "delta": 0.01821386603995301
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 41,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.6601731601731602,
+          "macro_recall": 0.6115004226542688
+        },
+        "candidate": {
+          "accuracy": 0.6926406926406926,
+          "macro_recall": 0.6479707898938668
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 41,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.7056277056277056,
+          "macro_recall": 0.6347586174509251
+        },
+        "candidate": {
+          "accuracy": 0.7186147186147186,
+          "macro_recall": 0.6534460411383488
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 41,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.7748917748917749,
+          "macro_recall": 0.7225842960458344
+        },
+        "candidate": {
+          "accuracy": 0.7792207792207793,
+          "macro_recall": 0.7255330139945525
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 41,
+        "budget": "auc_0_260",
+        "delta": 0.012445887445887455
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 52,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.6536796536796536,
+          "macro_recall": 0.5804536489151874
+        },
+        "candidate": {
+          "accuracy": 0.696969696969697,
+          "macro_recall": 0.6410336244951629
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 52,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.7229437229437229,
+          "macro_recall": 0.6687259321874706
+        },
+        "candidate": {
+          "accuracy": 0.7510822510822511,
+          "macro_recall": 0.70800554146708
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 52,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.7619047619047619,
+          "macro_recall": 0.7149835634451019
+        },
+        "candidate": {
+          "accuracy": 0.7619047619047619,
+          "macro_recall": 0.7130604865220249
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 52,
+        "budget": "auc_0_260",
+        "delta": 0.017857142857142905
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 63,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.6818181818181818,
+          "macro_recall": 0.6207586644125105
+        },
+        "candidate": {
+          "accuracy": 0.7121212121212122,
+          "macro_recall": 0.669014745937823
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 63,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.7251082251082251,
+          "macro_recall": 0.669234526157603
+        },
+        "candidate": {
+          "accuracy": 0.7294372294372294,
+          "macro_recall": 0.6733981403212171
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 63,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.7575757575757576,
+          "macro_recall": 0.7031407908330986
+        },
+        "candidate": {
+          "accuracy": 0.7640692640692641,
+          "macro_recall": 0.7061190945806329
+        }
+      },
+      {
+        "split": "original",
+        "domain": "Art",
+        "seed": 63,
+        "budget": "auc_0_260",
+        "delta": 0.010281385281385308
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 41,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.8446490218642118,
+          "macro_recall": 0.8257136406368367
+        },
+        "candidate": {
+          "accuracy": 0.856156501726122,
+          "macro_recall": 0.8372085070072686
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 41,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.8642117376294591,
+          "macro_recall": 0.8441843391188474
+        },
+        "candidate": {
+          "accuracy": 0.8722669735327964,
+          "macro_recall": 0.8536249625979324
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 41,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.8895281933256617,
+          "macro_recall": 0.8711470763102105
+        },
+        "candidate": {
+          "accuracy": 0.8941311852704258,
+          "macro_recall": 0.873641390363229
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 41,
+        "budget": "auc_0_260",
+        "delta": 0.0060414269275028964
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 52,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.8193325661680092,
+          "macro_recall": 0.7940159152852652
+        },
+        "candidate": {
+          "accuracy": 0.8481012658227848,
+          "macro_recall": 0.8275254977088746
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 52,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.8584579976985041,
+          "macro_recall": 0.8316096639197379
+        },
+        "candidate": {
+          "accuracy": 0.8768699654775605,
+          "macro_recall": 0.8551898017306447
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 52,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.8676639815880323,
+          "macro_recall": 0.8506204181227996
+        },
+        "candidate": {
+          "accuracy": 0.8734177215189873,
+          "macro_recall": 0.856722249925989
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 52,
+        "budget": "auc_0_260",
+        "delta": 0.013233601841196763
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 63,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.8296892980437284,
+          "macro_recall": 0.8133127948762625
+        },
+        "candidate": {
+          "accuracy": 0.8400460299194477,
+          "macro_recall": 0.823366621140496
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 63,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.8492520138089759,
+          "macro_recall": 0.8216074828428961
+        },
+        "candidate": {
+          "accuracy": 0.8527042577675489,
+          "macro_recall": 0.8291540878216277
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 63,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.8780207134637514,
+          "macro_recall": 0.853401135394467
+        },
+        "candidate": {
+          "accuracy": 0.8757192174913694,
+          "macro_recall": 0.8546921093777488
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Real",
+        "seed": 63,
+        "budget": "auc_0_260",
+        "delta": 0.002876869965477563
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 41,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.6028202115158637,
+          "macro_recall": 0.5676675680039577
+        },
+        "candidate": {
+          "accuracy": 0.6439482961222092,
+          "macro_recall": 0.6221957101404589
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 41,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.6333725029377203,
+          "macro_recall": 0.6101344679506147
+        },
+        "candidate": {
+          "accuracy": 0.6592244418331374,
+          "macro_recall": 0.6449344392211742
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 41,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.6686251468860165,
+          "macro_recall": 0.66076292789796
+        },
+        "candidate": {
+          "accuracy": 0.6827262044653349,
+          "macro_recall": 0.677318258532238
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 41,
+        "budget": "auc_0_260",
+        "delta": 0.020270270270270258
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 52,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.5875440658049353,
+          "macro_recall": 0.5704419944983175
+        },
+        "candidate": {
+          "accuracy": 0.6392479435957696,
+          "macro_recall": 0.6304178571289789
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 52,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.6568742655699178,
+          "macro_recall": 0.640137699351798
+        },
+        "candidate": {
+          "accuracy": 0.6721504112808461,
+          "macro_recall": 0.6559053183856709
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 52,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.6968272620446534,
+          "macro_recall": 0.6864956108430745
+        },
+        "candidate": {
+          "accuracy": 0.7074030552291422,
+          "macro_recall": 0.6986375770639881
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 52,
+        "budget": "auc_0_260",
+        "delta": 0.019388954171562833
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 63,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.5652173913043478,
+          "macro_recall": 0.5497226112116562
+        },
+        "candidate": {
+          "accuracy": 0.6051703877790834,
+          "macro_recall": 0.5950326677767735
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 63,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.63572267920094,
+          "macro_recall": 0.6224038058736797
+        },
+        "candidate": {
+          "accuracy": 0.6498237367802585,
+          "macro_recall": 0.6438335996516517
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 63,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.6674500587544065,
+          "macro_recall": 0.6613867905532587
+        },
+        "candidate": {
+          "accuracy": 0.6698002350176263,
+          "macro_recall": 0.6626518851078269
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Clipart",
+        "seed": 63,
+        "budget": "auc_0_260",
+        "delta": 0.014101057579318454
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 41,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.6774891774891775,
+          "macro_recall": 0.6242406311637081
+        },
+        "candidate": {
+          "accuracy": 0.7294372294372294,
+          "macro_recall": 0.6860519395134781
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 41,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.7445887445887446,
+          "macro_recall": 0.6965248426786887
+        },
+        "candidate": {
+          "accuracy": 0.7662337662337663,
+          "macro_recall": 0.7213041232272002
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 41,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.79004329004329,
+          "macro_recall": 0.7462656147271532
+        },
+        "candidate": {
+          "accuracy": 0.7857142857142857,
+          "macro_recall": 0.7426941861557247
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 41,
+        "budget": "auc_0_260",
+        "delta": 0.01731601731601734
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 52,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.658008658008658,
+          "macro_recall": 0.5981947966563351
+        },
+        "candidate": {
+          "accuracy": 0.6883116883116883,
+          "macro_recall": 0.644031182492721
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 52,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.7402597402597403,
+          "macro_recall": 0.691119094580633
+        },
+        "candidate": {
+          "accuracy": 0.7748917748917749,
+          "macro_recall": 0.7400140884756269
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 52,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.7705627705627706,
+          "macro_recall": 0.7348440875363952
+        },
+        "candidate": {
+          "accuracy": 0.7727272727272727,
+          "macro_recall": 0.7369615854231238
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 52,
+        "budget": "auc_0_260",
+        "delta": 0.016774891774891748
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 63,
+        "budget": 65,
+        "clip": {
+          "accuracy": 0.6558441558441559,
+          "macro_recall": 0.6061439842209073
+        },
+        "candidate": {
+          "accuracy": 0.7012987012987013,
+          "macro_recall": 0.6560841081994928
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 63,
+        "budget": 130,
+        "clip": {
+          "accuracy": 0.7272727272727273,
+          "macro_recall": 0.678353057199211
+        },
+        "candidate": {
+          "accuracy": 0.7402597402597403,
+          "macro_recall": 0.7012275758429605
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 63,
+        "budget": 195,
+        "clip": {
+          "accuracy": 0.7792207792207793,
+          "macro_recall": 0.7433716070254532
+        },
+        "candidate": {
+          "accuracy": 0.7857142857142857,
+          "macro_recall": 0.750708885131962
+        }
+      },
+      {
+        "split": "20261217",
+        "domain": "Art",
+        "seed": 63,
+        "budget": "auc_0_260",
+        "delta": 0.01623376623376621
+      }
+    ],
+    "tallies": [
+      {
+        "budget": 65,
+        "domain": "Real",
+        "base_pct": 82.85385500575374,
+        "candidate_pct": 84.4265439202148,
+        "delta_pp": 1.5726889144610678,
+        "wins": 6,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": 65,
+        "domain": "Clipart",
+        "base_pct": 59.12651782217,
+        "candidate_pct": 63.650607128867996,
+        "delta_pp": 4.524089306698002,
+        "wins": 6,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": 65,
+        "domain": "Art",
+        "base_pct": 66.45021645021644,
+        "candidate_pct": 70.34632034632034,
+        "delta_pp": 3.8961038961038974,
+        "wins": 6,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": 65,
+        "domain": "All",
+        "base_pct": 69.47686309271339,
+        "candidate_pct": 72.80782379846772,
+        "delta_pp": 3.3309607057543222,
+        "wins": 18,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": 130,
+        "domain": "Real",
+        "base_pct": 85.92251630226315,
+        "candidate_pct": 86.90065209052551,
+        "delta_pp": 0.9781357882623706,
+        "wins": 6,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": 130,
+        "domain": "Clipart",
+        "base_pct": 65.13905209557383,
+        "candidate_pct": 66.99960830395612,
+        "delta_pp": 1.8605562083822968,
+        "wins": 6,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": 130,
+        "domain": "Art",
+        "base_pct": 72.76334776334777,
+        "candidate_pct": 74.67532467532467,
+        "delta_pp": 1.911976911976913,
+        "wins": 6,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": 130,
+        "domain": "All",
+        "base_pct": 74.60830538706158,
+        "candidate_pct": 76.19186168993544,
+        "delta_pp": 1.5835563028738602,
+        "wins": 18,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": 195,
+        "domain": "Real",
+        "base_pct": 87.74453394706559,
+        "candidate_pct": 88.03222094361335,
+        "delta_pp": 0.28768699654775537,
+        "wins": 5,
+        "ties": 0,
+        "losses": 1
+      },
+      {
+        "budget": 195,
+        "domain": "Clipart",
+        "base_pct": 68.29220524872699,
+        "candidate_pct": 69.1931061496279,
+        "delta_pp": 0.9009009009008991,
+        "wins": 5,
+        "ties": 1,
+        "losses": 0
+      },
+      {
+        "budget": 195,
+        "domain": "Art",
+        "base_pct": 77.23665223665223,
+        "candidate_pct": 77.48917748917748,
+        "delta_pp": 0.25252525252525415,
+        "wins": 4,
+        "ties": 1,
+        "losses": 1
+      },
+      {
+        "budget": 195,
+        "domain": "All",
+        "base_pct": 77.75779714414827,
+        "candidate_pct": 78.23816819413958,
+        "delta_pp": 0.48037104999130287,
+        "wins": 14,
+        "ties": 2,
+        "losses": 2
+      },
+      {
+        "budget": "auc_0_260",
+        "domain": "Real",
+        "base_pct": null,
+        "candidate_pct": null,
+        "delta_pp": 0.7096279248177985,
+        "wins": 6,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": "auc_0_260",
+        "domain": "Clipart",
+        "base_pct": null,
+        "candidate_pct": null,
+        "delta_pp": 1.8213866039952995,
+        "wins": 6,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": "auc_0_260",
+        "domain": "Art",
+        "base_pct": null,
+        "candidate_pct": null,
+        "delta_pp": 1.5151515151515162,
+        "wins": 6,
+        "ties": 0,
+        "losses": 0
+      },
+      {
+        "budget": "auc_0_260",
+        "domain": "All",
+        "base_pct": null,
+        "candidate_pct": null,
+        "delta_pp": 1.3487220146548713,
+        "wins": 18,
+        "ties": 0,
+        "losses": 0
+      }
+    ]
+  },
+  "seconds": 115.35414859998855
+}
