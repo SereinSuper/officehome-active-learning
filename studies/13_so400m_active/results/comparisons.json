@@ -1,0 +1,818 @@
+[
+  {
+    "baseline": "fixed",
+    "candidate": "propagation",
+    "budget": 130,
+    "domain": "All",
+    "base": 92.08881543774224,
+    "new": 93.17562511013254,
+    "delta": 1.0868096723902994,
+    "wins": 18,
+    "ties": 0,
+    "losses": 0,
+    "splits": {
+      "20261217": 1.319832937884671,
+      "original": 0.8537864068959277
+    },
+    "stable": true
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "propagation",
+    "budget": 130,
+    "domain": "Clipart",
+    "base": 90.46220133176655,
+    "new": 92.40109674892284,
+    "delta": 1.938895417156287,
+    "wins": 6,
+    "ties": 0,
+    "losses": 0,
+    "splits": {
+      "20261217": 2.3110066588327483,
+      "original": 1.5667841754798257
+    },
+    "stable": true
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "propagation",
+    "budget": 130,
+    "domain": "Art",
+    "base": 90.65656565656566,
+    "new": 91.59451659451659,
+    "delta": 0.9379509379509358,
+    "wins": 6,
+    "ties": 0,
+    "losses": 0,
+    "splits": {
+      "20261217": 1.226551226551224,
+      "original": 0.6493506493506477
+    },
+    "stable": true
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "propagation",
+    "budget": 130,
+    "domain": "Real",
+    "base": 95.14767932489451,
+    "new": 95.53126198695819,
+    "delta": 0.3835826620636751,
+    "wins": 6,
+    "ties": 0,
+    "losses": 0,
+    "splits": {
+      "20261217": 0.42194092827004076,
+      "original": 0.3452243958573094
+    },
+    "stable": true
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "propagation",
+    "budget": 260,
+    "domain": "All",
+    "base": 94.20750847553269,
+    "new": 94.66771913112034,
+    "delta": 0.4602106555876506,
+    "wins": 15,
+    "ties": 1,
+    "losses": 2,
+    "splits": {
+      "20261217": 0.602530569509104,
+      "original": 0.3178907416661973
+    },
+    "stable": true
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "propagation",
+    "budget": 260,
+    "domain": "Clipart",
+    "base": 92.7340383862123,
+    "new": 93.71327849588718,
+    "delta": 0.9792401096748893,
+    "wins": 6,
+    "ties": 0,
+    "losses": 0,
+    "splits": {
+      "20261217": 1.331766549157846,
+      "original": 0.6267136701919326
+    },
+    "stable": true
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "propagation",
+    "budget": 260,
+    "domain": "Art",
+    "base": 93.3982683982684,
+    "new": 93.72294372294373,
+    "delta": 0.32467532467532384,
+    "wins": 5,
+    "ties": 1,
+    "losses": 0,
+    "splits": {
+      "20261217": 0.3607503607503615,
+      "original": 0.28860028860028625
+    },
+    "stable": true
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "propagation",
+    "budget": 260,
+    "domain": "Real",
+    "base": 96.49021864211737,
+    "new": 96.56693517453012,
+    "delta": 0.07671653241273872,
+    "wins": 4,
+    "ties": 0,
+    "losses": 2,
+    "splits": {
+      "20261217": 0.11507479861910437,
+      "original": 0.03835826620637306
+    },
+    "stable": true
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "combined",
+    "budget": 130,
+    "domain": "All",
+    "base": 92.08881543774224,
+    "new": 91.96447321103346,
+    "delta": -0.12434222670876546,
+    "wins": 7,
+    "ties": 2,
+    "losses": 9,
+    "splits": {
+      "20261217": 0.17328759761340912,
+      "original": -0.42197205103094004
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "combined",
+    "budget": 130,
+    "domain": "Clipart",
+    "base": 90.46220133176655,
+    "new": 90.26635330983157,
+    "delta": -0.19584802193497822,
+    "wins": 4,
+    "ties": 0,
+    "losses": 2,
+    "splits": {
+      "20261217": 0.2741872307089703,
+      "original": -0.6658832745789267
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "combined",
+    "budget": 130,
+    "domain": "Art",
+    "base": 90.65656565656566,
+    "new": 90.72871572871573,
+    "delta": 0.0721500721500697,
+    "wins": 2,
+    "ties": 0,
+    "losses": 4,
+    "splits": {
+      "20261217": 0.36075036075035777,
+      "original": -0.21645021645021836
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "combined",
+    "budget": 130,
+    "domain": "Real",
+    "base": 95.14767932489451,
+    "new": 94.89835059455312,
+    "delta": -0.2493287303413879,
+    "wins": 1,
+    "ties": 2,
+    "losses": 3,
+    "splits": {
+      "20261217": -0.11507479861910068,
+      "original": -0.3835826620636751
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "combined",
+    "budget": 260,
+    "domain": "All",
+    "base": 94.20750847553269,
+    "new": 94.43659113444474,
+    "delta": 0.22908265891204796,
+    "wins": 8,
+    "ties": 4,
+    "losses": 6,
+    "splits": {
+      "20261217": 0.6892267761832974,
+      "original": -0.23106145835920153
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "combined",
+    "budget": 260,
+    "domain": "Clipart",
+    "base": 92.7340383862123,
+    "new": 93.08656482569526,
+    "delta": 0.3525264394829604,
+    "wins": 4,
+    "ties": 1,
+    "losses": 1,
+    "splits": {
+      "20261217": 1.0575793184488795,
+      "original": -0.3525264394829586
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "combined",
+    "budget": 260,
+    "domain": "Art",
+    "base": 93.3982683982684,
+    "new": 93.86724386724387,
+    "delta": 0.468975468975467,
+    "wins": 3,
+    "ties": 2,
+    "losses": 1,
+    "splits": {
+      "20261217": 1.0101010101010093,
+      "original": -0.07215007215007525
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "combined",
+    "budget": 260,
+    "domain": "Real",
+    "base": 96.49021864211737,
+    "new": 96.35596471039509,
+    "delta": -0.1342539317222835,
+    "wins": 1,
+    "ties": 1,
+    "losses": 4,
+    "splits": {
+      "20261217": 3.700743415417189e-15,
+      "original": -0.2685078634445707
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "reliable",
+    "budget": 130,
+    "domain": "All",
+    "base": 92.08881543774224,
+    "new": 91.89333910027361,
+    "delta": -0.19547633746863266,
+    "wins": 6,
+    "ties": 2,
+    "losses": 10,
+    "splits": {
+      "20261217": 0.009641258953312852,
+      "original": -0.4005939338905782
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "reliable",
+    "budget": 130,
+    "domain": "Clipart",
+    "base": 90.46220133176655,
+    "new": 89.9725812769291,
+    "delta": -0.4896200548374456,
+    "wins": 2,
+    "ties": 0,
+    "losses": 4,
+    "splits": {
+      "20261217": -0.2350176263219724,
+      "original": -0.7442224833529187
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "reliable",
+    "budget": 130,
+    "domain": "Art",
+    "base": 90.65656565656566,
+    "new": 90.36796536796537,
+    "delta": -0.2886002886002899,
+    "wins": 1,
+    "ties": 1,
+    "losses": 4,
+    "splits": {
+      "20261217": 0.07215007215007156,
+      "original": -0.6493506493506515
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "reliable",
+    "budget": 130,
+    "domain": "Real",
+    "base": 95.14767932489451,
+    "new": 95.33947065592635,
+    "delta": 0.19179133103183754,
+    "wins": 3,
+    "ties": 1,
+    "losses": 2,
+    "splits": {
+      "20261217": 0.1917913310318394,
+      "original": 0.19179133103183568
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "reliable",
+    "budget": 260,
+    "domain": "All",
+    "base": 94.20750847553269,
+    "new": 94.0628869082364,
+    "delta": -0.14462156729630657,
+    "wins": 9,
+    "ties": 0,
+    "losses": 9,
+    "splits": {
+      "20261217": 0.09247752781049229,
+      "original": -0.3817206624031054
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "reliable",
+    "budget": 260,
+    "domain": "Clipart",
+    "base": 92.7340383862123,
+    "new": 92.7536231884058,
+    "delta": 0.019584802193495232,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": 0.4308656482569469,
+      "original": -0.39169604386995643
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "reliable",
+    "budget": 260,
+    "domain": "Art",
+    "base": 93.3982683982684,
+    "new": 93.29004329004329,
+    "delta": -0.10822510822510918,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": 0.0,
+      "original": -0.21645021645021836
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "reliable",
+    "budget": 260,
+    "domain": "Real",
+    "base": 96.49021864211737,
+    "new": 96.14499424626007,
+    "delta": -0.34522439585730574,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": -0.15343306482547003,
+      "original": -0.5370157268891415
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "cluster",
+    "budget": 130,
+    "domain": "All",
+    "base": 92.08881543774224,
+    "new": 92.41389857790519,
+    "delta": 0.3250831401629418,
+    "wins": 10,
+    "ties": 2,
+    "losses": 6,
+    "splits": {
+      "20261217": 0.7988586689742425,
+      "original": -0.14869238864835882
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "cluster",
+    "budget": 130,
+    "domain": "Clipart",
+    "base": 90.46220133176655,
+    "new": 89.9921660791226,
+    "delta": -0.47003525264395035,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": 0.3133568350959644,
+      "original": -1.2534273403838652
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "cluster",
+    "budget": 130,
+    "domain": "Art",
+    "base": 90.65656565656566,
+    "new": 92.06349206349206,
+    "delta": 1.4069264069264065,
+    "wins": 4,
+    "ties": 2,
+    "losses": 0,
+    "splits": {
+      "20261217": 2.2366522366522332,
+      "original": 0.5772005772005798
+    },
+    "stable": true
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "cluster",
+    "budget": 130,
+    "domain": "Real",
+    "base": 95.14767932489451,
+    "new": 95.18603759110088,
+    "delta": 0.03835826620636936,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": -0.15343306482547003,
+      "original": 0.23014959723820874
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "cluster",
+    "budget": 260,
+    "domain": "All",
+    "base": 94.20750847553269,
+    "new": 94.11080147183614,
+    "delta": -0.09670700369654821,
+    "wins": 8,
+    "ties": 0,
+    "losses": 10,
+    "splits": {
+      "20261217": 0.09000666678156873,
+      "original": -0.28342067417466515
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "cluster",
+    "budget": 260,
+    "domain": "Clipart",
+    "base": 92.7340383862123,
+    "new": 92.61652957305131,
+    "delta": -0.11750881316098989,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": 0.8225616921269033,
+      "original": -1.057579318448883
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "cluster",
+    "budget": 260,
+    "domain": "Art",
+    "base": 93.3982683982684,
+    "new": 93.3982683982684,
+    "delta": -1.8503717077085944e-15,
+    "wins": 2,
+    "ties": 0,
+    "losses": 4,
+    "splits": {
+      "20261217": -0.3607503607503615,
+      "original": 0.36075036075035777
+    },
+    "stable": false
+  },
+  {
+    "baseline": "fixed",
+    "candidate": "cluster",
+    "budget": 260,
+    "domain": "Real",
+    "base": 96.49021864211737,
+    "new": 96.31760644418873,
+    "delta": -0.17261219792865287,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": -0.19179133103183568,
+      "original": -0.15343306482547003
+    },
+    "stable": false
+  },
+  {
+    "baseline": "combined",
+    "candidate": "reliable",
+    "budget": 130,
+    "domain": "All",
+    "base": 91.96447321103346,
+    "new": 91.89333910027361,
+    "delta": -0.07113411075986718,
+    "wins": 8,
+    "ties": 1,
+    "losses": 9,
+    "splits": {
+      "20261217": -0.16364633866009626,
+      "original": 0.0213781171403619
+    },
+    "stable": false
+  },
+  {
+    "baseline": "combined",
+    "candidate": "reliable",
+    "budget": 130,
+    "domain": "Clipart",
+    "base": 90.26635330983157,
+    "new": 89.9725812769291,
+    "delta": -0.29377203290246734,
+    "wins": 2,
+    "ties": 0,
+    "losses": 4,
+    "splits": {
+      "20261217": -0.5092048570309426,
+      "original": -0.07833920877399203
+    },
+    "stable": false
+  },
+  {
+    "baseline": "combined",
+    "candidate": "reliable",
+    "budget": 130,
+    "domain": "Art",
+    "base": 90.72871572871573,
+    "new": 90.36796536796537,
+    "delta": -0.36075036075035966,
+    "wins": 2,
+    "ties": 1,
+    "losses": 3,
+    "splits": {
+      "20261217": -0.28860028860028625,
+      "original": -0.43290043290043306
+    },
+    "stable": false
+  },
+  {
+    "baseline": "combined",
+    "candidate": "reliable",
+    "budget": 130,
+    "domain": "Real",
+    "base": 94.89835059455312,
+    "new": 95.33947065592635,
+    "delta": 0.4411200613732254,
+    "wins": 4,
+    "ties": 0,
+    "losses": 2,
+    "splits": {
+      "20261217": 0.30686612965094007,
+      "original": 0.5753739930955107
+    },
+    "stable": true
+  },
+  {
+    "baseline": "combined",
+    "candidate": "reliable",
+    "budget": 260,
+    "domain": "All",
+    "base": 94.43659113444474,
+    "new": 94.0628869082364,
+    "delta": -0.37370422620835453,
+    "wins": 8,
+    "ties": 0,
+    "losses": 10,
+    "splits": {
+      "20261217": -0.5967492483728052,
+      "original": -0.1506592040439039
+    },
+    "stable": false
+  },
+  {
+    "baseline": "combined",
+    "candidate": "reliable",
+    "budget": 260,
+    "domain": "Clipart",
+    "base": 93.08656482569526,
+    "new": 92.7536231884058,
+    "delta": -0.3329416372894652,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": -0.6267136701919326,
+      "original": -0.03916960438699787
+    },
+    "stable": false
+  },
+  {
+    "baseline": "combined",
+    "candidate": "reliable",
+    "budget": 260,
+    "domain": "Art",
+    "base": 93.86724386724387,
+    "new": 93.29004329004329,
+    "delta": -0.5772005772005762,
+    "wins": 2,
+    "ties": 0,
+    "losses": 4,
+    "splits": {
+      "20261217": -1.0101010101010093,
+      "original": -0.14430014430014312
+    },
+    "stable": false
+  },
+  {
+    "baseline": "combined",
+    "candidate": "reliable",
+    "budget": 260,
+    "domain": "Real",
+    "base": 96.35596471039509,
+    "new": 96.14499424626007,
+    "delta": -0.2109704641350222,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": -0.15343306482547373,
+      "original": -0.2685078634445707
+    },
+    "stable": false
+  },
+  {
+    "baseline": "reliable",
+    "candidate": "cluster",
+    "budget": 130,
+    "domain": "All",
+    "base": 91.89333910027361,
+    "new": 92.41389857790519,
+    "delta": 0.5205594776315745,
+    "wins": 10,
+    "ties": 1,
+    "losses": 7,
+    "splits": {
+      "20261217": 0.7892174100209296,
+      "original": 0.2519015452422193
+    },
+    "stable": false
+  },
+  {
+    "baseline": "reliable",
+    "candidate": "cluster",
+    "budget": 130,
+    "domain": "Clipart",
+    "base": 89.9725812769291,
+    "new": 89.9921660791226,
+    "delta": 0.019584802193495232,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": 0.5483744614179368,
+      "original": -0.5092048570309463
+    },
+    "stable": false
+  },
+  {
+    "baseline": "reliable",
+    "candidate": "cluster",
+    "budget": 130,
+    "domain": "Art",
+    "base": 90.36796536796537,
+    "new": 92.06349206349206,
+    "delta": 1.6955266955266963,
+    "wins": 5,
+    "ties": 1,
+    "losses": 0,
+    "splits": {
+      "20261217": 2.1645021645021614,
+      "original": 1.2265512265512313
+    },
+    "stable": true
+  },
+  {
+    "baseline": "reliable",
+    "candidate": "cluster",
+    "budget": 130,
+    "domain": "Real",
+    "base": 95.33947065592635,
+    "new": 95.18603759110088,
+    "delta": -0.15343306482546817,
+    "wins": 2,
+    "ties": 0,
+    "losses": 4,
+    "splits": {
+      "20261217": -0.3452243958573094,
+      "original": 0.03835826620637306
+    },
+    "stable": false
+  },
+  {
+    "baseline": "reliable",
+    "candidate": "cluster",
+    "budget": 260,
+    "domain": "All",
+    "base": 94.0628869082364,
+    "new": 94.11080147183614,
+    "delta": 0.047914563599758354,
+    "wins": 10,
+    "ties": 1,
+    "losses": 7,
+    "splits": {
+      "20261217": -0.0024708610289235645,
+      "original": 0.09829998822844027
+    },
+    "stable": false
+  },
+  {
+    "baseline": "reliable",
+    "candidate": "cluster",
+    "budget": 260,
+    "domain": "Clipart",
+    "base": 92.7536231884058,
+    "new": 92.61652957305131,
+    "delta": -0.13709361535448514,
+    "wins": 3,
+    "ties": 0,
+    "losses": 3,
+    "splits": {
+      "20261217": 0.39169604386995643,
+      "original": -0.6658832745789267
+    },
+    "stable": false
+  },
+  {
+    "baseline": "reliable",
+    "candidate": "cluster",
+    "budget": 260,
+    "domain": "Art",
+    "base": 93.29004329004329,
+    "new": 93.3982683982684,
+    "delta": 0.10822510822510734,
+    "wins": 4,
+    "ties": 0,
+    "losses": 2,
+    "splits": {
+      "20261217": -0.3607503607503615,
+      "original": 0.5772005772005762
+    },
+    "stable": false
+  },
+  {
+    "baseline": "reliable",
+    "candidate": "cluster",
+    "budget": 260,
+    "domain": "Real",
+    "base": 96.14499424626007,
+    "new": 96.31760644418873,
+    "delta": 0.17261219792865287,
+    "wins": 3,
+    "ties": 1,
+    "losses": 2,
+    "splits": {
+      "20261217": -0.038358266206365656,
+      "original": 0.38358266206367136
+    },
+    "stable": false
+  }
+]

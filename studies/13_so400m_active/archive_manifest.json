@@ -1,0 +1,14 @@
+{
+  "README.md": "6f79096f5407c3460a1fc7960a49b790d1f40450aa8ce23c4130a7fc97c0b2a1",
+  "report.py": "261fe4274bcf06b6fe7f0a6f64ebafc3efa2740b789b58a0c3afd4e012f1dadf",
+  "results/audit.json": "c83242f9c58b86c220c7c11d7bc463c66cc7e8c27c92044f0f6f59b3ac44fd0a",
+  "results/comparisons.json": "a38f0da87ca282a451633ab3f9e07c13d93a6e8ff0fea8cee436e20aa018fa95",
+  "results/encoder.json": "fccb34bfc3ecb646c86f4df7103dda1aa65fb3fb2c360d4ffd534f536a8bbdf4",
+  "results/learning_curves.png": "a0a2190f30026210449a214e0dcf8e2a5460394ba9ba2d4ae55546d40ff837ef",
+  "results/metrics.json": "a34fa8f613a63c679591ebec006324d64a48cc2b2702ccc6b94c656c25477b9f",
+  "results/protocol.json": "f080cece1d67360488ced00266bfe1267584a4a999d7735c490a871becce506a",
+  "results/REPORT.md": "77eab1fdc305784f0f18f06d473212d8ae693abb567891732a664b832ff841fb",
+  "results/timing.json": "9b65f420d49bfa06bca9ba4bb280647ad9650d342041568193e2b2a8ed766e41",
+  "results/trajectories.json": "9d5d9bc53cc67d3588a9263836202f84adefc8f23bc67866e0efdb0e1f200f4c",
+  "run.py": "920c14eb12bc74e80cc342a65e7cdb02517375d67ff443503b3443b29f227f4b"
+}

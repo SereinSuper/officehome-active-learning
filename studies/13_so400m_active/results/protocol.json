@@ -1,0 +1,41 @@
+{
+  "previous_protocol_sha256": "7d40cdd6b4eb80084a1d2da5dc186cc09b1b134dcc933611b0930caf5d5058f5",
+  "previous_encoder_sha256": "b10321f2a976782425eec83b124ba8fa1bb0a7a349ac246f7d0610990f832aa0",
+  "previous_feature_sha256": "280d51e9e36a9248c2933118e5a5fb6e0a28c5867f8e21bf0bf7b7329fba7e0b",
+  "previous_results_sha256": "1b9951e899881e161143e08285300fb1fcc1bb667f0b01030a9e5be2d9dc1536",
+  "code_sha256": "920c14eb12bc74e80cc342a65e7cdb02517375d67ff443503b3443b29f227f4b",
+  "registration_sha256": "6f79096f5407c3460a1fc7960a49b790d1f40450aa8ce23c4130a7fc97c0b2a1",
+  "budgets": [
+    65,
+    130,
+    195,
+    260,
+    325,
+    390,
+    455,
+    520
+  ],
+  "propagation_budgets": [
+    130,
+    260,
+    390,
+    520
+  ],
+  "arms": [
+    "fixed",
+    "propagation",
+    "combined",
+    "reliable",
+    "cluster"
+  ],
+  "domains": [
+    "Real",
+    "Clipart",
+    "Art"
+  ],
+  "seeds": [
+    41,
+    52,
+    63
+  ]
+}

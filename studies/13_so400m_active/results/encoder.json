@@ -1,0 +1,21 @@
+{
+  "feature_sha256": "7313540df306e0fb4dfdea3de1ffa5795bad11d8f87787862941c4699f499771",
+  "protocol_sha256": "f080cece1d67360488ced00266bfe1267584a4a999d7735c490a871becce506a",
+  "images": 5036,
+  "dimensions": 1152,
+  "extraction_seconds": 139.08088350000253,
+  "benchmark_seconds": 2.490005099996779,
+  "peak_cuda_allocated_mib": 915.84619140625,
+  "batch": 8,
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "transformers": "4.53.3",
+  "weight_source": {
+    "format": "official_google_big_vision_npz",
+    "sha256": "0d29834b740e1af8cb8883fc4d7da17200729b0cdc84047eda24247d606a7ae8",
+    "visual_manifest_sha256": "f72922040d1e2dd2a113c5290c8b1bf7666055b45e75e15d4932a9b7c244ecf6",
+    "generation": "1739813386935103"
+  },
+  "previous_rows": 10140,
+  "new_rows": 5036,
+  "required_rows": 15176
+}
