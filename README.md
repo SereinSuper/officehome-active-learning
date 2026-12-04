@@ -11,7 +11,7 @@
 当前课程版围绕“有限标注下的跨域图像识别”组织，保留基线、迭代过程与负结果，重点呈现同标签骨干对照、低预算近邻传播和自主选样的适用边界。
 
 - [8 页课程报告（PDF）](reports/course_final/course_report.pdf) · [报告文字](reports/course_final/course_report.md)
-- [11 页、约 10 分钟答辩 PPT](reports/course_final/course_presentation.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
+- [11 页蓝白版答辩 PPT，约 10 分钟](reports/course_final/course_presentation.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
 - [答辩问题与回答边界](reports/course_final/defense_questions.md)
 - [实验复现入口、材料生成与环境说明](reports/course_final/reproduction.md) · [材料生成器](reports/course_final/source)
 

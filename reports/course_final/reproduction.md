@@ -5,7 +5,7 @@
 ## 文件
 
 - `course_report.pdf`：8 页课程报告，覆盖问题、数据、基线、改进、结果、困难、局限、分工和参考文献。
-- `course_presentation.pptx`：11 页、约 10 分钟；包含可编辑表格、原生曲线图和逐页备注。
+- `course_presentation.pptx`：11 页、约 10 分钟；参考用户提供的开题汇报采用蓝白配色、横向色带封面、章节编号和分区布局，包含可编辑表格、流程图、原生曲线图和逐页备注。
 - `course_report.md`：便于检索和修改的报告文字。
 - `speaker_notes.md`：逐页提示及建议用时，合计 600 秒。
 - `defense_questions.md`：答辩前需要掌握的问题与回答边界。
