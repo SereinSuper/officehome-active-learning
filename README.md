@@ -6,6 +6,17 @@
 
 源域为Product；每轮查询65张目标图，8轮至520张。不同阶段的模型、训练规则和划分范围不同，比较时必须使用各自匹配基线。
 
+## 第五组课程汇报材料
+
+当前课程版围绕“有限标注下的跨域图像识别”组织，保留基线、迭代过程与负结果，重点呈现同标签骨干对照、低预算近邻传播和自主选样的适用边界。
+
+- [8 页课程报告（PDF）](reports/course_final/course_report.pdf) · [报告文字](reports/course_final/course_report.md)
+- [11 页、约 10 分钟答辩 PPT](reports/course_final/course_presentation.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
+- [答辩问题与回答边界](reports/course_final/defense_questions.md)
+- [实验复现入口、材料生成与环境说明](reports/course_final/reproduction.md) · [材料生成器](reports/course_final/source)
+
+组别为第五组，成员为 A、B、C、D；分工为待成员确认的建议复核范围，AI 协助已注明。本次只整理已有实验，不增加训练或重写历史结果。旧版报告和 PPT 继续保留。
+
 ## 相对初版的累计提升
 
 在相同的 Office-Home 原始划分上，实拍图和剪贴画各使用 520 张目标域标注。两域平均测试准确率从冻结 ResNet-18＋组合选样的 **63.43%** 提高到冻结 SigLIP 2＋可靠性选样＋渐进权重的 **94.85%**，累计提升 **31.42 个百分点**。
