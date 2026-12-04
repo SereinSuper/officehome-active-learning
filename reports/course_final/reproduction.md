@@ -5,7 +5,9 @@
 ## 文件
 
 - `course_report.pdf`：8 页课程报告，覆盖问题、数据、基线、改进、结果、困难、局限、分工和参考文献。
-- `course_presentation.pptx`：11 页、约 10 分钟；参考用户提供的开题汇报采用蓝白配色、横向色带封面、章节编号和分区布局，包含可编辑表格、流程图、原生曲线图和逐页备注。
+- `course_presentation_contributions.pptx`：当前版，12 页主讲约 10 分钟，另有 4 页备份。按基线、迭代、提升、消融、工作量和创新边界展开，保留蓝白参考风格及可编辑图表。
+- `course_presentation.pptx`：上一版 11 页 PPT，保留用于对照。
+- `work_summary.md`：工作、提升、贡献及 885 条轨迹的统计口径。
 - `course_report.md`：便于检索和修改的报告文字。
 - `speaker_notes.md`：逐页提示及建议用时，合计 600 秒。
 - `defense_questions.md`：答辩前需要掌握的问题与回答边界。
@@ -39,9 +41,10 @@ PDF 生成只读取已归档的指标和图，不需要 GPU。Windows 下使用 
 python -m pip install reportlab openpyxl
 cd reports/course_final/source
 python build_report.py ../../..
+python build_evidence.py ../../..
 ```
 
-生成到 `source/output/`，包括 PDF、Markdown 和供 PPT 使用的 `deck_data.json`。PPT 生成器依赖 Codex 的 Artifact Tool 运行时和 presentations 技能辅助程序；普通 Python 环境无法单独运行它。先从 Codex 的 `load_workspace_dependencies` 获得已安装的实际目录，再设置：
+生成到 `source/output/`，包括报告 PDF、Markdown、旧报告数据 `deck_data.json`，以及当前 PPT 使用的 `presentation_evidence.json`。`build_evidence.py` 核对各阶段轨迹数量和 So400m 完整预算记录。PPT 生成器依赖 Codex 的 Artifact Tool 运行时和 presentations 技能辅助程序；普通 Python 环境无法单独运行它。先从 Codex 的 `load_workspace_dependencies` 获得已安装的实际目录，再设置：
 
 ```powershell
 $env:COURSE_RUNTIME = '<运行时 dependencies 绝对目录>'
@@ -51,4 +54,4 @@ $env:RUNTIME_NODE = Join-Path $env:COURSE_RUNTIME 'node/bin/node.exe'
 & $env:RUNTIME_NODE build_deck.mjs
 ```
 
-PPT 生成器调用运行时 Python 的 openpyxl，并使用技能中的结构、布局和原生图表验证器。输出成品到 `source/output/`，私有预览与检查中间文件到 `source/draft/`。验证器拒绝覆盖已有的最终 PPT；再次生成前，请将 `source/output/course_presentation.pptx` 移到备份位置。复查后再替换本目录的成品，避免误上传中间文件。阅读成品、运行机器学习实验均不依赖此排版运行时。
+PPT 生成器调用运行时 Python 的 openpyxl，并使用技能中的结构、布局和原生图表验证器。输出成品到 `source/output/`，私有预览与检查中间文件到 `source/draft/`。验证器拒绝覆盖已有的最终 PPT；再次生成前，请将 `source/output/course_presentation_contributions.pptx` 移到备份位置。复查后再替换本目录的成品，避免误上传中间文件。阅读成品、运行机器学习实验均不依赖此排版运行时。
