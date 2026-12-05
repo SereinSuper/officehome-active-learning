@@ -1,0 +1,166 @@
+"""Build an editable Word version of the archived complete course report."""
+import argparse
+import json
+import re
+from pathlib import Path
+from docx import Document
+from docx.shared import Mm, Pt, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+
+
+def node(tag, **attrs):
+    el=OxmlElement('w:'+tag)
+    for k,v in attrs.items():el.set(qn('w:'+k),str(v))
+    return el
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('repo',type=Path)
+    p.add_argument('--out',type=Path,default=Path('output'))
+    a=p.parse_args();repo=a.repo.resolve();a.out.mkdir(parents=True,exist_ok=True)
+    source=repo/'reports/course_final/course_report_full.md'
+    raw=source.read_text(encoding='utf-8')
+    body=raw[raw.index('# 摘要：'):]
+    doc=Document();sec=doc.sections[0]
+    sec.page_width=Mm(210);sec.page_height=Mm(297)
+    sec.top_margin=Mm(18);sec.bottom_margin=Mm(16);sec.left_margin=Mm(16);sec.right_margin=Mm(16)
+    sec.header_distance=Mm(8);sec.footer_distance=Mm(8);sec.different_first_page_header_footer=True
+    navy='16324F';blue='2479A6';ink='283748'
+    def font(style,size,color=ink,bold=False):
+        style.font.name='Microsoft YaHei';style.font.size=Pt(size);style.font.color.rgb=RGBColor.from_string(color);style.font.bold=bold;style.font.italic=False
+        rf=style.element.get_or_add_rPr().get_or_add_rFonts()
+        for k in list(rf.attrib):
+            if 'Theme' in k:del rf.attrib[k]
+        for k in ('ascii','hAnsi','eastAsia','cs'):rf.set(qn('w:'+k),'Microsoft YaHei')
+    for name in ['Normal','Title','Subtitle','Heading 1','Heading 2','Caption','Header','Footer']:
+        font(doc.styles[name],10.5)
+    normal=doc.styles['Normal'];normal.paragraph_format.line_spacing=Pt(16.3);normal.paragraph_format.space_after=Pt(8)
+    normal.paragraph_format.widow_control=True
+    for name,size in [('Heading 1',17),('Heading 2',12)]:
+        s=doc.styles[name];font(s,size,navy if name=='Heading 1' else blue,False)
+        s.paragraph_format.keep_with_next=True;s.paragraph_format.space_before=Pt(0 if name=='Heading 1' else 6)
+        s.paragraph_format.space_after=Pt(10 if name=='Heading 1' else 6);s.paragraph_format.line_spacing=Pt(24 if name=='Heading 1' else 18)
+    doc.styles['Heading 1'].paragraph_format.page_break_before=True
+    font(doc.styles['Title'],27,navy);font(doc.styles['Subtitle'],14,blue)
+    for border in doc.styles['Title'].element.xpath('./w:pPr/w:pBdr'):border.getparent().remove(border)
+    for name in ['Header','Footer','Caption']:
+        font(doc.styles[name],8,blue);doc.styles[name].paragraph_format.space_after=Pt(0)
+    for name,size in [('TOC 1',9.5),('Report Code',8.5)]:
+        if name not in doc.styles:doc.styles.add_style(name,1)
+        s=doc.styles[name];font(s,size);s.paragraph_format.space_after=Pt(0)
+        s.paragraph_format.line_spacing=Pt(20 if name=='TOC 1' else 13)
+    doc.styles['TOC 1'].paragraph_format.keep_with_next=False
+    # Native numbering on level-one headings; TOC uses real heading styles.
+    numbering=doc.part.numbering_part.element
+    abstract_id=max([int(x.get(qn('w:abstractNumId'))) for x in numbering.findall(qn('w:abstractNum'))]+[-1])+1
+    num_id=max([int(x.get(qn('w:numId'))) for x in numbering.findall(qn('w:num'))]+[0])+1
+    abstract=node('abstractNum',abstractNumId=abstract_id);abstract.append(node('multiLevelType',val='singleLevel'))
+    level=node('lvl',ilvl=0)
+    for child in [node('start',val=1),node('numFmt',val='decimalZero'),node('pStyle',val='Heading1'),node('lvlText',val='%1'),node('suff',val='space')]:level.append(child)
+    abstract.append(level);numbering.append(abstract)
+    num=node('num',numId=num_id);num.append(node('abstractNumId',val=abstract_id));numbering.append(num)
+    np=node('numPr');np.append(node('ilvl',val=0));np.append(node('numId',val=num_id));doc.styles['Heading 1'].element.get_or_add_pPr().append(np)
+    def field(par,instruction):
+        run=par.add_run();run._r.append(node('fldChar',fldCharType='begin'))
+        r=par.add_run();el=node('instrText');el.set(qn('xml:space'),'preserve');el.text=' '+instruction+' ';r._r.append(el)
+        par.add_run()._r.append(node('fldChar',fldCharType='separate'))
+        par.add_run()._r.append(node('fldChar',fldCharType='end'))
+    header=sec.header.paragraphs[0];header.text='第五组  /  Office-Home 完整迭代报告';header.style=doc.styles['Header']
+    footer=sec.footer.paragraphs[0];footer.style=doc.styles['Footer']
+    footer.text='完整迭代报告  2026-12-05'
+    footer.add_run()._r.append(node('ptab',alignment='right',relativeTo='margin',leader='none'));field(footer,'PAGE')
+    def link(par,label,url=None,anchor=None):
+        h=node('hyperlink')
+        if url:h.set(qn('r:id'),par.part.relate_to(url,RT.HYPERLINK,is_external=True))
+        if anchor:h.set(qn('w:anchor'),anchor)
+        r=node('r');rp=node('rPr');rp.append(node('color',val=blue));r.append(rp)
+        t=node('t');t.text=label;r.append(t);h.append(r);par._p.append(h)
+    pattern=re.compile(r'\[([^\]]+)\]\((https?://[^\s)]+)\)|(https?://[^\s<>，。；]+)')
+    def text(par,value):
+        pos=0
+        for m in pattern.finditer(value):
+            if m.start()>pos:par.add_run(value[pos:m.start()])
+            link(par,m[1] if m[1] else m[3],m[2] if m[2] else m[3]);pos=m.end()
+        if pos<len(value):par.add_run(value[pos:])
+    def para(value,style=None):
+        x=doc.add_paragraph(style=style);text(x,value);return x
+    def table(values):
+        n=len(values[0]);t=doc.add_table(rows=0,cols=n);t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False
+        ratios={2:[.29,.71],3:[.25,.40,.35],4:[.34,.22,.22,.22],5:[.20]*5}[n]
+        if n==3 and values[0][0]=='阶段':ratios=[.09,.43,.48] if '问题' in values[0][1] else [.12,.65,.23]
+        for col,r in zip(t.columns,ratios):col.width=Mm(178*r)
+        for index,values_row in enumerate(values):
+            row=t.add_row();trpr=row._tr.get_or_add_trPr();trpr.append(node('cantSplit'))
+            if index==0:trpr.append(node('tblHeader'))
+            for cell,value,r in zip(row.cells,values_row,ratios):
+                cell.width=Mm(178*r);cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.TOP
+                pr=cell._tc.get_or_add_tcPr();pr.append(node('shd',fill=navy if index==0 else ('EFF4F8' if index%2==0 else 'FFFFFF')))
+                margins=node('tcMar')
+                for side,w in [('top',75),('bottom',75),('left',85),('right',85)]:margins.append(node(side,w=w,type='dxa'))
+                pr.append(margins)
+                q=cell.paragraphs[0];q.paragraph_format.space_after=Pt(0);q.paragraph_format.line_spacing=Pt(13)
+                q.paragraph_format.keep_with_next=(index==0)
+                if index>0 and re.fullmatch(r'[+−\-\d.,%／/ ]+',value):q.alignment=WD_ALIGN_PARAGRAPH.RIGHT
+                text(q,value)
+                # Apply table font to regular runs and hyperlink runs equally.
+                for rnode in q._p.findall('.//'+qn('w:r')):
+                    rp=rnode.find(qn('w:rPr'))
+                    if rp is None:rp=node('rPr');rnode.insert(0,rp)
+                    rp.append(node('sz',val=18));rp.append(node('szCs',val=18))
+                    if index==0:rp.append(node('color',val='FFFFFF'))
+        doc.add_paragraph().paragraph_format.space_after=Pt(0)
+        return t
+    cover=para('有限标注下的跨域图像识别','Title');cover.paragraph_format.space_before=Pt(80)
+    para('从 ResNet-18 到 SigLIP 2 So400m 的完整迭代研究','Subtitle')
+    x=para('第五组\n成员 A、B、C、D\n完整研究报告，Word 版\n材料更新：2026-12-05');x.paragraph_format.space_before=Pt(40);x.paragraph_format.space_after=Pt(30)
+    para('13 个阶段：基线 → 微调 → 语义探索 → 可靠性 → 强表示 → 低预算权重与传播')
+    table([['证据重点','主要结果与边界'],['历史累计提升','原划分两域、每域 520 张：63.43% → 94.85%，+31.42 点；属于跨版本系统变化'],['最新低预算消融','So400m 固定标签，130 张：92.09% → 93.18%；18/18 配对提高'],['完整过程','885 条正式轨迹；保留未稳定胜出的策略、筛选失败与复现问题']])
+    para('本报告由既有实验归档整理。AI 协助情况及建议分工见正文。')
+    doc.add_page_break();x=para('目录','Title');x.paragraph_format.space_before=Pt(0)
+    para('目录链接可跳转到章节；修改正文后可在 Word 中更新目录。').paragraph_format.space_after=Pt(10)
+    field(doc.add_paragraph(),'TOC \\o "1-1" \\h \\z')
+    lines=body.splitlines();i=0;chapters=[];table_count=1;image_count=0
+    while i<len(lines):
+        s=lines[i].strip()
+        if not s:i+=1;continue
+        if s.startswith('# '):
+            chapters.append(s[2:]);q=para(s[2:],'Heading 1');idx=len(chapters)
+            start=node('bookmarkStart',id=idx,name=f'chapter{idx:02d}');end=node('bookmarkEnd',id=idx)
+            q._p.insert(1,start);q._p.append(end);i+=1
+        elif s.startswith('## '):para(s[3:],'Heading 2');i+=1
+        elif s.startswith('|'):
+            values=[]
+            while i<len(lines) and lines[i].strip().startswith('|'):
+                cells=[c.strip() for c in lines[i].strip().strip('|').split('|')]
+                if not all(re.fullmatch(r':?-+:?',c) for c in cells):values.append(cells)
+                i+=1
+            table(values);table_count+=1
+        elif s.startswith('!['):
+            m=re.fullmatch(r'!\[(.*?)\]\((.*?)\)',s);path=(source.parent/m[2]).resolve();assert path.is_file()
+            q=doc.add_paragraph();q.paragraph_format.keep_with_next=True;q.paragraph_format.line_spacing=1.0
+            pic=q.add_run().add_picture(str(path),width=Mm(178));pic._inline.docPr.set('descr',m[1])
+            para(m[1],'Caption');image_count+=1;i+=1
+        elif s.startswith('```'):
+            i+=1
+            while i<len(lines) and not lines[i].strip().startswith('```'):
+                q=para(lines[i],'Report Code');q.paragraph_format.keep_with_next=not lines[i+1].startswith('```')
+                q._p.get_or_add_pPr().append(node('shd',fill='EFF4F8'));i+=1
+            i+=1
+        else:
+            strings=[s];i+=1
+            while i<len(lines) and lines[i].strip() and not lines[i].startswith(('#','|','!','```')):strings.append(lines[i].strip());i+=1
+            para(' '.join(strings))
+    doc.core_properties.title='有限标注下的跨域图像识别：完整迭代报告'
+    doc.core_properties.subject='全部 13 个阶段，与归档完整报告同源'
+    doc.core_properties.author='第五组 A、B、C、D';doc.core_properties.last_modified_by='第五组'
+    doc.settings.element.append(node('updateFields',val='true'))
+    dest=a.out/'course_report_full.docx';doc.save(dest)
+    print(json.dumps({'docx':str(dest),'chapters':len(chapters),'tables':table_count,'figures':image_count},ensure_ascii=False))
+
+
+if __name__=='__main__':main()

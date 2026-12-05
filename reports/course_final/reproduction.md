@@ -6,6 +6,8 @@
 
 - `course_report_full.pdf`：当前 29 页完整报告，覆盖 13 阶段的动机、方案、参数、对照、结果、失败分析与下一步依据，另有贡献归因、工作量、环境复现、局限和证据索引。
 - `course_report_full.md`：与完整 PDF 同源生成的文字版。
+- `course_report_full.docx`：可编辑 Word 版；本机 Word 渲染为 29 页，含 27 个一级章节、28 个原生表格和 1 张内嵌曲线图。
+- `word_report_checks.json`：Word 内容一致性、结构、目录与渲染检查记录。
 - `full_report_manifest.json` / `full_report_checks.json`：实际页码、指标来源与文件结构检查记录。
 - `course_report.pdf`：原 8 页精简报告，保留用于历史对照。
 - `course_presentation_contributions.pptx`：当前版，12 页主讲约 10 分钟，另有 4 页备份。按基线、迭代、提升、消融、工作量和创新边界展开，保留蓝白参考风格及可编辑图表。
@@ -50,6 +52,26 @@ python verify_full_report.py output
 输出为 `source/output/course_report_full.pdf`、同名 Markdown、manifest 和 checks。修改文字后可传 `--date YYYY-MM-DD` 设置材料修订日期，它不代表实验运行日期。检查脚本核对 13 阶段、关键数字、书签页码、链接和文本边界；仍需用 Poppler 的 `pdftoppm` 将全部页面渲染后逐页检查，再替换本目录正式成品。本次发布已完成全部 29 页的渲染检查。
 
 本次扩写未新增训练，885 条正式轨迹沿用既有归档。历史 8 页报告、PPT 和实验结果继续保留。
+
+## 重新生成 Word 版
+
+Word 生成器读取已归档的 `course_report_full.md`，正文与表格内容不另写一份。先从仓库根目录执行：
+
+```powershell
+python -m pip install python-docx
+cd reports/course_final/source
+python build_full_report_docx.py ../../.. --out output
+```
+
+输出为 `source/output/course_report_full.docx`。生成后的自动目录需要由 Word 更新；打开后更新整个目录和页码再保存。安装桌面 Microsoft Word 的 Windows 机器还可用以下脚本在后台更新字段并导出排版检查 PDF：
+
+```powershell
+$wordReport = (Resolve-Path output/course_report_full.docx).Path
+$previewPdf = Join-Path (Resolve-Path output).Path 'word_preview.pdf'
+.\render_full_report_word.ps1 -DocumentPath $wordReport -PdfPath $previewPdf
+```
+
+脚本只处理传入文档，更新目录及页码后保存，并将预览 PDF 写到指定位置。本次成品已用本机 Word 实际打开、更新字段、导出预览并逐页检查。不同字体或 Word 版本可能改变分页，修改内容后应重新更新目录。曲线图以图片嵌入，正文和表格为原生可编辑对象；预览中间文件不随仓库发布。
 
 ## 重新生成原精简报告与 PPT 材料
 
