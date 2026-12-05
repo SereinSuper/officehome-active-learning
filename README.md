@@ -10,8 +10,8 @@
 
 当前课程版按“工作全景—基线—迭代—累计提升—贡献拆分—消融—工作量—创新边界”组织。12 页主讲约 10 分钟，另有 4 页参数与曲线备份。
 
-- [29 页完整迭代报告（PDF）](reports/course_final/course_report_full.pdf) · [完整报告文字](reports/course_final/course_report_full.md)：覆盖全部 13 阶段的动机、实现、参数、对照、结果、失败分析与后续决策，并说明累计提升、创新边界、工作量和复现过程。
-- [完整报告 Word 版（可编辑）](reports/course_final/course_report_full.docx)：与完整报告同源，含原生表格、自动目录和页码，已在本机 Word 中更新并逐页检查。
+- [34 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：围绕“表示瓶颈—查询价值—低预算标签利用”展开，解释每项方法的动机、假设、对照、效果与原因；包括 6 幅图、核心公式、负结果与贡献边界。13 阶段映射和参数集中在附录，主要论证可直接在报告内读懂。
+- [旧 29 页阶段记录 PDF](reports/course_final/course_report_full.pdf) · [旧版 Word](reports/course_final/course_report_full.docx) · [旧版文字](reports/course_final/course_report_full.md)（保留历史版本；建议优先阅读上方研究报告）
 - [原 8 页精简报告](reports/course_final/course_report.pdf) · [原报告文字](reports/course_final/course_report.md)（保留历史版本）
 - [贡献主线版 PPT：12 页主讲＋4 页备份](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
 - [工作、提升与贡献总结](reports/course_final/work_summary.md)（含 885 条轨迹的统计口径）

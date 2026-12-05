@@ -1,0 +1,50 @@
+{
+  "pages": 34,
+  "chapters": 13,
+  "sections": 43,
+  "native_tables": 15,
+  "figures": 6,
+  "external_links": 25,
+  "source_blocks_preserved": 634,
+  "heading_pages": {
+    "摘要": 3,
+    "绪论：少量标签应当花在哪里": 4,
+    "数据、实验协议与方法基础": 6,
+    "从基线失败中识别表示瓶颈": 9,
+    "语义分歧、微调与可靠性：查询改进的设计和边界": 11,
+    "受控筛选：更深微调还是更强预训练表示": 16,
+    "低预算标签利用：从权重重平衡到近邻传播": 19,
+    "最终验证：强表示下哪些收益能够保持": 22,
+    "贡献归因、可信度与研究工作量": 26,
+    "结论与后续研究": 29,
+    "附录 A：阶段映射、参数与实验规模": 30,
+    "附录 B：复现入口、证据与成员说明": 32,
+    "参考文献": 34
+  },
+  "toc_pages_verified": true,
+  "key_values_verified": [
+    "31.42",
+    "885",
+    "15,176",
+    "92.09",
+    "93.18",
+    "94.67",
+    "18/18",
+    "3.41",
+    "4.18",
+    "6.29",
+    "0.85",
+    "BADGE"
+  ],
+  "out_of_page_characters": 0,
+  "visual_review": {
+    "status": "passed",
+    "pages": 34,
+    "method": "Microsoft Word COM export, Poppler PNG renders, all pages visually inspected; unchanged renders verified byte-identical"
+  },
+  "sha256": {
+    "course_research_report.docx": "d318e7b7a09f480b3936c24a084a08a4a30628090856ca744300bf8cd216f62b",
+    "course_research_report.md": "ff36f252720599c7d896b703257c1b4127ca76e11100404f98063f2538f1efca",
+    "course_research_report.pdf": "7df3170d2ec140738ec32aac2741f3e5568d0af86a5b2099932179f82afad202"
+  }
+}

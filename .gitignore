@@ -18,3 +18,7 @@ local_paths.json
 !.env.example
 .DS_Store
 Thumbs.db
+
+# Local report builds and Microsoft Office owner files.
+reports/course_final/source/research_output/
+~$*

@@ -1,0 +1,23 @@
+{
+  "title": "有限标注下的跨域图像识别：表示能力、主动查询与标签利用的系统研究",
+  "revision_date": "2026-12-05",
+  "base_repository_commit": "5eca640329c7d57b5665de8d838b78939cb557dc",
+  "pages": 34,
+  "scope": "Narrative rewrite of existing 13-stage evidence; no new training or metric changes",
+  "primary_outputs": [
+    "course_research_report.pdf",
+    "course_research_report.docx",
+    "course_research_report.md"
+  ],
+  "source": "source/research_content.md",
+  "figures": 6,
+  "native_tables_including_cover": 15,
+  "headings": 13,
+  "subsections": 43,
+  "source_blocks_preserved": 634,
+  "sha256": {
+    "course_research_report.docx": "d318e7b7a09f480b3936c24a084a08a4a30628090856ca744300bf8cd216f62b",
+    "course_research_report.md": "ff36f252720599c7d896b703257c1b4127ca76e11100404f98063f2538f1efca",
+    "course_research_report.pdf": "7df3170d2ec140738ec32aac2741f3e5568d0af86a5b2099932179f82afad202"
+  }
+}
