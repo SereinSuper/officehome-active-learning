@@ -10,7 +10,8 @@
 
 当前课程版按“工作全景—基线—迭代—累计提升—贡献拆分—消融—工作量—创新边界”组织。12 页主讲约 10 分钟，另有 4 页参数与曲线备份。
 
-- [8 页课程报告（PDF）](reports/course_final/course_report.pdf) · [报告文字](reports/course_final/course_report.md)
+- [29 页完整迭代报告（PDF）](reports/course_final/course_report_full.pdf) · [完整报告文字](reports/course_final/course_report_full.md)：覆盖全部 13 阶段的动机、实现、参数、对照、结果、失败分析与后续决策，并说明累计提升、创新边界、工作量和复现过程。
+- [原 8 页精简报告](reports/course_final/course_report.pdf) · [原报告文字](reports/course_final/course_report.md)（保留历史版本）
 - [贡献主线版 PPT：12 页主讲＋4 页备份](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
 - [工作、提升与贡献总结](reports/course_final/work_summary.md)（含 885 条轨迹的统计口径）
 - [上一版 11 页 PPT](reports/course_final/course_presentation.pptx)

@@ -4,7 +4,10 @@
 
 ## 文件
 
-- `course_report.pdf`：8 页课程报告，覆盖问题、数据、基线、改进、结果、困难、局限、分工和参考文献。
+- `course_report_full.pdf`：当前 29 页完整报告，覆盖 13 阶段的动机、方案、参数、对照、结果、失败分析与下一步依据，另有贡献归因、工作量、环境复现、局限和证据索引。
+- `course_report_full.md`：与完整 PDF 同源生成的文字版。
+- `full_report_manifest.json` / `full_report_checks.json`：实际页码、指标来源与文件结构检查记录。
+- `course_report.pdf`：原 8 页精简报告，保留用于历史对照。
 - `course_presentation_contributions.pptx`：当前版，12 页主讲约 10 分钟，另有 4 页备份。按基线、迭代、提升、消融、工作量和创新边界展开，保留蓝白参考风格及可编辑图表。
 - `course_presentation.pptx`：上一版 11 页 PPT，保留用于对照。
 - `work_summary.md`：工作、提升、贡献及 885 条轨迹的统计口径。
@@ -33,7 +36,22 @@ python studies/13_so400m_active/report.py artifacts/study13
 
 审计需要本地生成的逐图预测。仓库中的历史审计记录是已有实验的证据，不能代替新机器上的重跑。本次材料整理未重新执行训练。PDF 已逐页渲染检查；PPT 已检查逐页渲染、包结构、表格和图表数据一致性，并通过 Artifact Tool 重新导入，未声称经过桌面 PowerPoint 打开验证。
 
-## 重新生成材料
+## 重新生成完整报告
+
+在普通 Python 环境中即可生成，不依赖 Codex 或 GPU。默认使用 Windows 的 Microsoft YaHei；其他系统可通过 `--font` 指定包含中文字形的 TrueType 字体或字体集合。文字源为 `source/full_report_content.md`，So400m 表格与轨迹数量从归档 JSON 读取并核对。
+
+```powershell
+python -m pip install reportlab pypdf pdfplumber
+cd reports/course_final/source
+python build_full_report.py ../../.. --out output
+python verify_full_report.py output
+```
+
+输出为 `source/output/course_report_full.pdf`、同名 Markdown、manifest 和 checks。修改文字后可传 `--date YYYY-MM-DD` 设置材料修订日期，它不代表实验运行日期。检查脚本核对 13 阶段、关键数字、书签页码、链接和文本边界；仍需用 Poppler 的 `pdftoppm` 将全部页面渲染后逐页检查，再替换本目录正式成品。本次发布已完成全部 29 页的渲染检查。
+
+本次扩写未新增训练，885 条正式轨迹沿用既有归档。历史 8 页报告、PPT 和实验结果继续保留。
+
+## 重新生成原精简报告与 PPT 材料
 
 PDF 生成只读取已归档的指标和图，不需要 GPU。Windows 下使用 Microsoft YaHei 字体：
 
