@@ -1,20 +1,5 @@
 [
   {
-    "path": "reports/final_presentation.pptx",
-    "source": "outputs/OfficeHome_coupled/OfficeHome_编码器适配与主动学习汇报.pptx",
-    "sha256": "60bc69834fecfd0436e81ad9c95a3361f13fee295096f3ac1bb6e37ee2736b7d"
-  },
-  {
-    "path": "reports/final_presentation.pdf",
-    "source": "outputs/OfficeHome_coupled/OfficeHome_编码器适配与主动学习汇报.pdf",
-    "sha256": "1f3f8a1ec1807e7239fec55746844e6f8dba78990ff1c95cfb0fa001e7b78301"
-  },
-  {
-    "path": "reports/speaker_notes.md",
-    "source": "outputs/OfficeHome_coupled/OfficeHome_编码器适配汇报讲稿.md",
-    "sha256": "359a90a47fc748032cc0c146da6aa5e9ea7ac9ddc0ea94fea89e56f045dcba0e"
-  },
-  {
     "path": "docs/defense_notes.md",
     "source": "outputs/OfficeHome_coupled/答辩概念与复核清单.md",
     "sha256": "cc99194b56b36924a9a9208d1bcffcb4655a801e32469eb51ba974ee03bb46ad"

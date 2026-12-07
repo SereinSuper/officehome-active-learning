@@ -1,6 +1,6 @@
 # 第五组课程材料与复现入口
 
-最终研究报告提供 [PDF](course_research_report.pdf)、[可编辑 Word](course_research_report.docx) 和 [Markdown](course_research_report.md)。旧版报告可从 [Git 历史归档](https://github.com/SereinSuper/officehome-active-learning/tree/8573b9a2c58552ef2039a3eeaaad5ef78a1c1a74/reports) 查阅。
+最终研究报告提供 [PDF](course_research_report.pdf)、[可编辑 Word](course_research_report.docx) 和 [Markdown](course_research_report.md)。旧版报告和 PPT 可从 [Git 历史归档](https://github.com/SereinSuper/officehome-active-learning/tree/8573b9a2c58552ef2039a3eeaaad5ef78a1c1a74/reports) 查阅。
 
 本目录汇总课程汇报材料，实验基准为提交 `03cba60`。本次归档不新增训练结果，也不改变历史实验协议。
 
@@ -8,8 +8,7 @@
 
 - `course_research_report.pdf` / `.docx` / `.md`：当前 34 页研究报告，围绕方法动机、受控证据与解释组织。
 - `research_report_manifest.json` / `research_report_checks.json`：研究版页数、文件哈希、正文一致性、目录与视觉检查。
-- `course_presentation_contributions.pptx`：当前版，12 页主讲约 10 分钟，另有 4 页备份。按基线、迭代、提升、消融、工作量和创新边界展开，保留蓝白参考风格及可编辑图表。
-- `course_presentation.pptx`：上一版 11 页 PPT，保留用于对照。
+- `course_presentation_contributions.pptx`：最终答辩版，12 页主讲约 10 分钟，另有 4 页备份。按基线、迭代、提升、消融、工作量和创新边界展开，保留蓝白参考风格及可编辑图表。
 - `work_summary.md`：工作、提升、贡献及 885 条轨迹的统计口径。
 - `speaker_notes.md`：逐页提示及建议用时，合计 600 秒。
 - `defense_questions.md`：答辩前需要掌握的问题与回答边界。
@@ -55,7 +54,7 @@ python reports/course_final/source/verify_research_report.py reports/course_fina
 
 `prepare_research_report.py` 可传 `--date YYYY-MM-DD` 修改材料修订日期。Python 可生成正文和 DOCX；上面的自动字段更新与 PDF 导出需要 Windows 桌面 Word。也可在 Word 中手工更新整个目录、保存并导出 PDF，再运行检查程序。重复导出前关闭占用输出 PDF 的阅读器；不同字体或 Word 版本可能改变分页。
 
-验证程序核对 634 个当前正文／表格文本块、原生表格和图数、证据链接、关键数字、目录实际页码及 PDF 页边界。修改源稿后，应按实际结构更新检查预期，并将最终 PDF 全部渲染、逐页检查。当前发布的 34 页已完成该检查，记录见 `research_report_checks.json`；PDF 直接导出自正式 DOCX。正文、公式和表格可编辑，图以高分辨率图片嵌入。历史 PPT 本轮未改动。
+验证程序核对 634 个当前正文／表格文本块、原生表格和图数、证据链接、关键数字、目录实际页码及 PDF 页边界。修改源稿后，应按实际结构更新检查预期，并将最终 PDF 全部渲染、逐页检查。当前发布的 34 页已完成该检查，记录见 `research_report_checks.json`；PDF 直接导出自正式 DOCX。正文、公式和表格可编辑，图以高分辨率图片嵌入。
 
 ## 重新生成答辩 PPT
 
