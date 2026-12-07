@@ -8,10 +8,10 @@
 
 ## 第五组课程汇报材料
 
-当前课程版按“工作全景—基线—迭代—累计提升—贡献拆分—消融—工作量—创新边界”组织。12 页主讲约 10 分钟，另有 4 页参数与曲线备份。
+答辩从跨域识别的例子引入，结合流程图讲解选样、域权重和近邻传播，再用配对实验说明结果。12 页主讲约 10 分钟，另有一页答辩备查，最后一页为参考文献。
 
 - [34 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：围绕“表示瓶颈—查询价值—低预算标签利用”展开，解释每项方法的动机、假设、对照、效果与原因；包括 6 幅图、核心公式、负结果与贡献边界。13 阶段映射和参数集中在附录，主要论证可直接在报告内读懂。
-- [最终答辩 PPT（12 页主讲＋4 页备份）](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
+- [最终答辩 PPT（14 页）](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
 - [工作、提升与贡献总结](reports/course_final/work_summary.md)（含 885 条轨迹的统计口径）
 - [答辩问题与回答边界](reports/course_final/defense_questions.md)
 - [实验复现入口、材料生成与环境说明](reports/course_final/reproduction.md) · [材料生成器](reports/course_final/source)

@@ -8,7 +8,7 @@
 
 - `course_research_report.pdf` / `.docx` / `.md`：当前 34 页研究报告，围绕方法动机、受控证据与解释组织。
 - `research_report_manifest.json` / `research_report_checks.json`：研究版页数、文件哈希、正文一致性、目录与视觉检查。
-- `course_presentation_contributions.pptx`：最终答辩版，12 页主讲约 10 分钟，另有 4 页备份。按基线、迭代、提升、消融、工作量和创新边界展开，保留蓝白参考风格及可编辑图表。
+- `course_presentation_contributions.pptx`：最终答辩版，共 14 页。12 页主讲约 10 分钟，另有一页答辩备查，最后一页列参考文献。方法示意图与结果曲线均可编辑。
 - `work_summary.md`：工作、提升、贡献及 885 条轨迹的统计口径。
 - `speaker_notes.md`：逐页提示及建议用时，合计 600 秒。
 - `defense_questions.md`：答辩前需要掌握的问题与回答边界。
@@ -32,7 +32,7 @@ python studies/13_so400m_active/report.py artifacts/study13
 
 将示例权重路径换成实际路径；采用官方 Big Vision 归档时，给 `encode` 增加 `--vision-archive D:\weights\siglip2_so400m16_256.npz`。标准目录不需要 `--use-local`；使用旧机器资源配置时才添加该参数。完整说明及中断续跑方式见[第十三阶段说明](../../studies/13_so400m_active/README.md)。
 
-审计需要本地生成的逐图预测。仓库中的历史审计记录是已有实验的证据，不能代替新机器上的重跑。本次材料整理未重新执行训练。PDF 已逐页渲染检查；PPT 已检查逐页渲染、包结构、表格和图表数据一致性，并通过 Artifact Tool 重新导入，未声称经过桌面 PowerPoint 打开验证。
+审计需要本地生成的逐图预测。仓库中的历史审计记录是已有实验的证据，不能代替新机器上的重跑。本次材料整理未重新执行训练。PDF 已逐页渲染检查；PPT 已在桌面 PowerPoint 中打开并逐页导出检查，也通过包结构、图表数据和 Artifact Tool 重新导入检查。
 
 ## 当前研究报告：阅读与重新生成
 
