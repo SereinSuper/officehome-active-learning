@@ -1,10 +1,5 @@
 [
   {
-    "path": "reports/final_report.pdf",
-    "source": "outputs/OfficeHome_coupled/OfficeHome_编码器适配与主动学习实验报告.pdf",
-    "sha256": "5e4201348e1e216865a4bb0c52ad066482db6cee474b3cd722dc503f8f11323a"
-  },
-  {
     "path": "reports/final_presentation.pptx",
     "source": "outputs/OfficeHome_coupled/OfficeHome_编码器适配与主动学习汇报.pptx",
     "sha256": "60bc69834fecfd0436e81ad9c95a3361f13fee295096f3ac1bb6e37ee2736b7d"

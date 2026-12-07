@@ -11,15 +11,13 @@
 当前课程版按“工作全景—基线—迭代—累计提升—贡献拆分—消融—工作量—创新边界”组织。12 页主讲约 10 分钟，另有 4 页参数与曲线备份。
 
 - [34 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：围绕“表示瓶颈—查询价值—低预算标签利用”展开，解释每项方法的动机、假设、对照、效果与原因；包括 6 幅图、核心公式、负结果与贡献边界。13 阶段映射和参数集中在附录，主要论证可直接在报告内读懂。
-- [旧 29 页阶段记录 PDF](reports/course_final/course_report_full.pdf) · [旧版 Word](reports/course_final/course_report_full.docx) · [旧版文字](reports/course_final/course_report_full.md)（保留历史版本；建议优先阅读上方研究报告）
-- [原 8 页精简报告](reports/course_final/course_report.pdf) · [原报告文字](reports/course_final/course_report.md)（保留历史版本）
 - [贡献主线版 PPT：12 页主讲＋4 页备份](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
 - [工作、提升与贡献总结](reports/course_final/work_summary.md)（含 885 条轨迹的统计口径）
 - [上一版 11 页 PPT](reports/course_final/course_presentation.pptx)
 - [答辩问题与回答边界](reports/course_final/defense_questions.md)
 - [实验复现入口、材料生成与环境说明](reports/course_final/reproduction.md) · [材料生成器](reports/course_final/source)
 
-组别为第五组，成员为 A、B、C、D；分工为待成员确认的建议复核范围，AI 协助已注明。本次只整理已有实验，不增加训练或重写历史结果。旧版报告和 PPT 继续保留。
+组别为第五组，成员为 A、B、C、D；分工为待成员确认的建议复核范围，AI 协助已注明。本次只整理已有实验，不增加训练或重写历史结果。旧版报告可从 [Git 历史归档](https://github.com/SereinSuper/officehome-active-learning/tree/8573b9a2c58552ef2039a3eeaaad5ef78a1c1a74/reports) 查阅。
 
 ## 相对初版的累计提升
 
@@ -94,7 +92,6 @@
 - [结果边界与失败分析](docs/limitations.md)
 - [四人建议分工与AI协助说明](docs/contributions.md)
 - [答辩概念与复核清单](docs/defense_notes.md)
-- [历史五阶段报告（PDF，36页）](reports/final_report.pdf)
 - [历史五阶段PPT（12页主讲＋24页备份）](reports/final_presentation.pptx)
 - [PPT预览PDF](reports/final_presentation.pdf)
 - [逐页讲稿](reports/speaker_notes.md)
