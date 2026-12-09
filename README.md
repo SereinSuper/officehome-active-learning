@@ -8,15 +8,15 @@
 
 ## 第五组课程汇报材料
 
-答辩从跨域识别的例子引入，结合流程图讲解选样、域权重和近邻传播，再用配对实验说明结果。12 页主讲约 10 分钟，另有一页答辩备查，最后一页为参考文献。
+答辩使用 Office-Home 的真实样例引入跨域识别，再用流程图、分域对照和学习曲线解释实验。14 页主讲约 9 分 30 秒，另留 30 秒给换人和停顿。两页备查供 2 分钟提问时使用，最后一页为参考文献。
 
-- [34 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：围绕“表示瓶颈—查询价值—低预算标签利用”展开，解释每项方法的动机、假设、对照、效果与原因；包括 6 幅图、核心公式、负结果与贡献边界。13 阶段映射和参数集中在附录，主要论证可直接在报告内读懂。
-- [最终答辩 PPT（14 页）](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
+- [34 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：围绕“表示瓶颈—查询价值—低预算标签利用”展开，解释每项方法的动机、假设、对照、效果与原因；包括 6 幅图、核心公式、负结果与贡献边界。报告以一轮剪贴画实验说明从选样到评估的过程，13 阶段映射和参数集中在附录。Word 和 PDF 正文首行缩进 2 字符，取消页眉页脚。
+- [最终答辩 PPT（17 页）](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
 - [工作、提升与贡献总结](reports/course_final/work_summary.md)（含 885 条轨迹的统计口径）
 - [答辩问题与回答边界](reports/course_final/defense_questions.md)
 - [实验复现入口、材料生成与环境说明](reports/course_final/reproduction.md) · [材料生成器](reports/course_final/source)
 
-组别为第五组，成员为 A、B、C、D；分工为待成员确认的建议复核范围，AI 协助已注明。本次只整理已有实验，不增加训练或重写历史结果。旧版报告和 PPT 可从 [Git 历史归档](https://github.com/SereinSuper/officehome-active-learning/tree/8573b9a2c58552ef2039a3eeaaad5ef78a1c1a74/reports) 查阅。
+第五组成员为 A、B、C、D。逐页讲稿和报告记录答辩分工，AI 协助情况见报告。旧版报告和 PPT 可从 [Git 历史归档](https://github.com/SereinSuper/officehome-active-learning/tree/8573b9a2c58552ef2039a3eeaaad5ef78a1c1a74/reports) 查阅。
 
 ## 相对初版的累计提升
 
@@ -63,7 +63,7 @@
 
 原图、预训练权重、激活/特征缓存、逐图预测数组、检查点和Python环境不进入Git。准备与训练脚本会下载或生成这些资源；完整实验档案另行保留。`local_paths.json`是被Git忽略的本机资源配置，新克隆的仓库没有这个文件。
 
-因此，克隆后可以直接阅读结果和报告；运行模型前需要准备依赖和数据。前五阶段报告/PPT成品在`reports/`，其原排版生成器未纳入这个精简仓库，详见[复现说明](docs/reproduction.md)。第六阶段六页报告及生成器随该阶段提供；原PPT保留为历史版本，未包含第六阶段结果。
+因此，克隆后可以直接阅读结果和报告；运行模型前需要准备依赖和数据。当前课程成品和生成说明集中在 [reports/course_final](reports/course_final/reproduction.md)。早期版式可从 Git 历史查阅，第六阶段的六页报告及生成器随该阶段归档。
 
 代码和材料由AI代理协助完成。成员姓名与实际贡献应如实填写。提交记录表示整理动作，不表示四名成员各自完成了这些代码。
 

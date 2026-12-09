@@ -12,10 +12,18 @@ def main():
     ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
     with zipfile.ZipFile(docx) as z:
         xml=etree.fromstring(z.read('word/document.xml'));rels=etree.fromstring(z.read('word/_rels/document.xml.rels'))
+        styles=etree.fromstring(z.read('word/styles.xml'))
         text=''.join(xml.xpath('//w:t/text()',namespaces=ns))
         instr=''.join(xml.xpath('//w:instrText/text()',namespaces=ns))
         table_count=len(xml.xpath('//w:tbl',namespaces=ns));figures=len(xml.xpath('//*[local-name()="drawing"]'))
         links=[x.attrib['Target'] for x in rels if x.attrib.get('TargetMode')=='External']
+        assert not any(re.fullmatch(r'word/(header|footer)\d+\.xml', name) for name in z.namelist())
+        assert not xml.xpath('//w:headerReference|//w:footerReference',namespaces=ns)
+        indent=styles.xpath('//w:style[@w:styleId="ReportBody"]/w:pPr/w:ind/@w:firstLineChars',namespaces=ns)
+        assert indent==['200'],indent
+        body_paras=xml.xpath('//w:p[w:pPr/w:pStyle/@w:val="ReportBody"]',namespaces=ns)
+        assert len(body_paras)>100
+        assert not any(p.xpath('w:pPr/w:ind|ancestor::w:tbl',namespaces=ns) for p in body_paras)
     norm=lambda s:re.sub(r'\s+','',s)
     flat=norm(text);blocks=[]
     for line in body.splitlines():
@@ -31,8 +39,8 @@ def main():
             s=re.sub(r'\[([^\]]+)\]\((.*?)\)',r'\1',s);blocks.append(s)
     missing=[s for s in blocks if norm(s) not in flat]
     assert not missing,missing[:3]
-    assert table_count==15 and figures==6
-    assert 'TOC' in instr and 'PAGE' in instr and len(links)>=24
+    assert table_count==14 and figures==6
+    assert 'TOC' in instr and not re.search(r'\bPAGE\b',instr) and len(links)>=24
     reader=PdfReader(pdf);pages=[p.extract_text() for p in reader.pages];full=norm(''.join(pages))
     tokens=['31.42','885','15,176','92.09','93.18','94.67','18/18','3.41','4.18','6.29','0.85','BADGE']
     for t in tokens:assert norm(t) in full,t
@@ -47,14 +55,15 @@ def main():
     toc=norm(pages[1])
     for title,page in zip(headings,heading_pages):
         assert re.search(re.escape(norm(title))+r'\.*'+str(page),toc),(title,page)
-    assert all(len(norm(t))>120 for t in pages)
+    assert '第五组' in norm(pages[0])
+    assert all(len(norm(t))>120 for t in pages[1:])
     overflow=[]
     with pdfplumber.open(pdf) as p:
         for i,page in enumerate(p.pages):
             for ch in page.chars:
                 if ch['text'].strip() and (ch['x0']<0 or ch['x1']>page.width+1 or ch['top']<0 or ch['bottom']>page.height+1):overflow.append((i+1,ch['text']))
     assert not overflow,overflow[:10]
-    result={'pages':len(pages),'chapters':len(headings),'sections':sum(x.startswith('## ') for x in body.splitlines()),'native_tables':table_count,'figures':figures,'external_links':len(links),'source_blocks_preserved':len(blocks),'heading_pages':dict(zip(headings,heading_pages)),'toc_pages_verified':True,'key_values_verified':tokens,'out_of_page_characters':0,'visual_review':'Required separately after rendering every final page','sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [docx,pdf,root/'course_research_report.md']}}
+    result={'pages':len(pages),'chapters':len(headings),'sections':sum(x.startswith('## ') for x in body.splitlines()),'native_tables':table_count,'figures':figures,'external_links':len(links),'source_blocks_preserved':len(blocks),'heading_pages':dict(zip(headings,heading_pages)),'toc_pages_verified':True,'key_values_verified':tokens,'out_of_page_characters':0,'body_paragraphs_with_two_character_indent':len(body_paras),'has_headers_or_footers':False,'sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [docx,pdf,root/'course_research_report.md']}}
     (root/'research_report_checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(result,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':main()

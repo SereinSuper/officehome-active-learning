@@ -31,7 +31,6 @@ def main():
     doc.settings.odd_and_even_pages_header_footer=False
     sec.page_width=Mm(210);sec.page_height=Mm(297)
     sec.top_margin=Mm(18);sec.bottom_margin=Mm(19);sec.left_margin=Mm(19);sec.right_margin=Mm(19)
-    sec.header_distance=Mm(8);sec.footer_distance=Mm(8);sec.different_first_page_header_footer=True
     navy='16324F';blue='2479A6';ink='283748'
     def font(style,size,color=ink,bold=False):
         style.font.name='Microsoft YaHei';style.font.size=Pt(size);style.font.color.rgb=RGBColor.from_string(color);style.font.bold=bold;style.font.italic=False
@@ -39,7 +38,7 @@ def main():
         for k in list(rf.attrib):
             if 'Theme' in k:del rf.attrib[k]
         for k in ('ascii','hAnsi','eastAsia','cs'):rf.set(qn('w:'+k),'Microsoft YaHei')
-    for name in ['Normal','Title','Subtitle','Heading 1','Heading 2','Caption','Header','Footer']:
+    for name in ['Normal','Title','Subtitle','Heading 1','Heading 2','Caption']:
         font(doc.styles[name],11)
     normal=doc.styles['Normal'];normal.paragraph_format.line_spacing=Pt(18.5);normal.paragraph_format.space_after=Pt(8)
     normal.paragraph_format.widow_control=True
@@ -51,13 +50,21 @@ def main():
     doc.styles['Heading 1'].paragraph_format.space_before=Pt(18)
     font(doc.styles['Title'],27,navy);font(doc.styles['Subtitle'],14,blue)
     for border in doc.styles['Title'].element.xpath('./w:pPr/w:pBdr'):border.getparent().remove(border)
-    for name in ['Header','Footer','Caption']:
-        font(doc.styles[name],9,blue);doc.styles[name].paragraph_format.space_after=Pt(0)
-    for name,size in [('TOC 1',9.5),('Report Code',8.5)]:
+    font(doc.styles['Caption'],9,blue);doc.styles['Caption'].paragraph_format.space_after=Pt(0)
+    for name,size in [('TOC 1',9.5),('Report Code',8.5),('Report Body',11),('Report Reference',10.5)]:
         if name not in doc.styles:doc.styles.add_style(name,1)
         s=doc.styles[name];font(s,size);s.paragraph_format.space_after=Pt(0)
         s.paragraph_format.line_spacing=Pt(20 if name=='TOC 1' else 13)
     doc.styles['TOC 1'].paragraph_format.keep_with_next=False
+    body_style=doc.styles['Report Body']
+    body_style.base_style=normal
+    body_style.paragraph_format.line_spacing=Pt(18.5)
+    body_style.paragraph_format.space_after=Pt(8)
+    body_style.element.get_or_add_pPr().append(node('ind',firstLineChars=200,firstLine=440))
+    reference_style=doc.styles['Report Reference']
+    reference_style.base_style=normal
+    reference_style.paragraph_format.line_spacing=Pt(17)
+    reference_style.paragraph_format.space_after=Pt(7)
     # Native numbering on level-one headings; TOC uses real heading styles.
     numbering=doc.part.numbering_part.element
     abstract_id=max([int(x.get(qn('w:abstractNumId'))) for x in numbering.findall(qn('w:abstractNum'))]+[-1])+1
@@ -73,10 +80,6 @@ def main():
         r=par.add_run();el=node('instrText');el.set(qn('xml:space'),'preserve');el.text=' '+instruction+' ';r._r.append(el)
         par.add_run()._r.append(node('fldChar',fldCharType='separate'))
         par.add_run()._r.append(node('fldChar',fldCharType='end'))
-    header=sec.header.paragraphs[0];header.text='第五组  /  Office-Home 研究报告';header.style=doc.styles['Header']
-    footer=sec.footer.paragraphs[0];footer.style=doc.styles['Footer']
-    footer.text='研究报告  2026-12-05'
-    footer.add_run()._r.append(node('ptab',alignment='right',relativeTo='margin',leader='none'));field(footer,'PAGE')
     def link(par,label,url=None,anchor=None):
         h=node('hyperlink')
         if url:h.set(qn('r:id'),par.part.relate_to(url,RT.HYPERLINK,is_external=True))
@@ -118,14 +121,13 @@ def main():
                     if index==0:rp.append(node('color',val='FFFFFF'))
         doc.add_paragraph().paragraph_format.space_after=Pt(0)
         return t
-    cover=para('有限标注下的跨域图像识别','Title');cover.paragraph_format.space_before=Pt(80)
-    para('表示能力、主动查询与标签利用的系统研究','Subtitle')
-    x=para('第五组\n成员 A、B、C、D\n机器学习课程研究报告\n材料更新：2026-12-05');x.paragraph_format.space_before=Pt(40);x.paragraph_format.space_after=Pt(30)
-    para('研究主线：表示瓶颈 → 查询价值 → 低预算标签利用')
-    table([['证据重点','主要结果与边界'],['历史累计提升','原划分两域、每域 520 张：63.43% → 94.85%，+31.42 点；属于跨版本系统变化'],['最新低预算消融','So400m 固定标签，130 张：92.09% → 93.18%；18/18 配对提高'],['完整过程','885 条正式轨迹；保留未稳定胜出的策略、筛选失败与复现问题']])
-    para('本报告由既有实验归档整理。AI 协助情况及建议分工见正文。')
+    label=para('机器学习课程研究报告');label.paragraph_format.space_before=Pt(108)
+    label.runs[0].font.color.rgb=RGBColor.from_string(blue)
+    cover=para('有限标注下的跨域图像识别','Title');cover.paragraph_format.space_before=Pt(20)
+    para('基于 Office-Home 的主动学习与低预算训练','Subtitle')
+    x=para('第五组\n成员 A、B、C、D');x.paragraph_format.space_before=Pt(96)
+    x.paragraph_format.line_spacing=Pt(24)
     doc.add_page_break();x=para('目录','Title');x.paragraph_format.space_before=Pt(0)
-    para('目录链接可跳转到章节；修改正文后可在 Word 中更新目录。').paragraph_format.space_after=Pt(10)
     field(doc.add_paragraph(),'TOC \\o "1-1" \\h \\z')
     lines=body.splitlines();i=0;chapters=[];table_count=1;image_count=0
     while i<len(lines):
@@ -163,8 +165,10 @@ def main():
             strings=[s];i+=1
             while i<len(lines) and lines[i].strip() and not lines[i].startswith(('#','|','!','```')):strings.append(lines[i].strip());i+=1
             value=' '.join(strings)
-            q=para(value,'Caption' if re.match(r'表 [A-Z]?\d+　',value) else None)
-            if re.match(r'表 [A-Z]?\d+　',value):q.paragraph_format.keep_with_next=True
+            is_caption=bool(re.match(r'表 [A-Z]?\d+　',value))
+            is_reference=bool(re.match(r'\[R\d+\]',value))
+            q=para(value,'Caption' if is_caption else 'Report Reference' if is_reference else 'Report Body')
+            if is_caption:q.paragraph_format.keep_with_next=True
     doc.core_properties.title='有限标注下的跨域图像识别：研究报告'
     doc.core_properties.subject='全部 13 个阶段，与归档完整报告同源'
     doc.core_properties.author='第五组 A、B、C、D';doc.core_properties.last_modified_by='第五组'

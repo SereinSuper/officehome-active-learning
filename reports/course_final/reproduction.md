@@ -8,17 +8,17 @@
 
 - `course_research_report.pdf` / `.docx` / `.md`：当前 34 页研究报告，围绕方法动机、受控证据与解释组织。
 - `research_report_manifest.json` / `research_report_checks.json`：研究版页数、文件哈希、正文一致性、目录与视觉检查。
-- `course_presentation_contributions.pptx`：最终答辩版，共 14 页。12 页主讲约 10 分钟，另有一页答辩备查，最后一页列参考文献。方法示意图与结果曲线均可编辑。
+- `course_presentation_contributions.pptx`：提交版共 17 页。14 页主讲约 9 分 30 秒，预留 30 秒换人和停顿。两页备查供提问时使用，最后一页列参考文献。方法示意图、数据表和结果曲线可编辑。
 - `work_summary.md`：工作、提升、贡献及 885 条轨迹的统计口径。
-- `speaker_notes.md`：逐页提示及建议用时，合计 600 秒。
+- `speaker_notes.md`：逐页提示和四人讲述安排，正式讲述合计 570 秒。
 - `defense_questions.md`：答辩前需要掌握的问题与回答边界。
 - `source/`：材料生成器及文字输入。修改文字后应重新检查分页和幻灯片布局。
 
-第五组成员为 A、B、C、D。材料内分工是建议认领范围，实际个人贡献仍需成员确认；AI 协助情况已注明。
+第五组成员为 A、B、C、D。逐页讲稿记录四人的答辩安排。AI 协助情况见报告。
 
 ## 复现实验
 
-从仓库根目录执行命令。首次克隆先依照[总复现说明](../../docs/reproduction.md)及根目录 [README](../../README.md)准备锁定环境、图像和预训练权重。原图、模型权重、特征缓存和逐图预测不随 Git 分发，只有报告阅读不需要这些资源。
+从仓库根目录执行命令。首次克隆先依照[总复现说明](../../docs/reproduction.md)及根目录 [README](../../README.md)准备锁定环境、图像和预训练权重。完整图像数据集、模型权重、特征缓存和逐图预测需另行准备。PPT 内嵌四张用于说明域差异的 Office-Home 图像样例，出处见讲者备注。
 
 按[第十一阶段](../../studies/11_siglip_active_learning/README.md)准备 Base 视觉和文本缓存，以及固定标注轨迹；按[第十二阶段](../../studies/12_siglip_followups/README.md)准备 So400m 配置及同标签特征。第十三阶段执行：
 
@@ -36,7 +36,7 @@ python studies/13_so400m_active/report.py artifacts/study13
 
 ## 当前研究报告：阅读与重新生成
 
-当前成品为 `course_research_report.pdf` 与 `course_research_report.docx`，本机 Word 导出均为 34 页。报告按研究问题组织，使用连贯论证解释动机、设计、结果与局限；`course_research_report.md` 是同源正文。
+当前成品为 `course_research_report.pdf` 与 `course_research_report.docx`，本机 Word 导出均为 34 页。报告按研究问题组织，使用连贯论证解释动机、设计、结果与局限；`course_research_report.md` 是同源正文。Word 和 PDF 取消页眉、页脚和页面页码，正文使用首行缩进 2 字符的段落样式。
 
 研究版源稿为 `source/research_content.md`。准备程序读取第十三阶段 648 个指标点及各阶段轨迹归档，生成配对表格并核对 885 条正式轨迹；五幅新图由脚本绘制，另复用归档学习曲线。当前报告没有新增训练，也没有修改历史实验分数。
 
@@ -44,21 +44,21 @@ python studies/13_so400m_active/report.py artifacts/study13
 
 ```powershell
 python -m pip install matplotlib python-docx lxml pypdf pdfplumber
-python reports/course_final/source/prepare_research_report.py . --out reports/course_final/source/research_output
-python reports/course_final/source/build_research_docx.py . --source reports/course_final/source/research_output/course_research_report.md --out reports/course_final/source/research_output
-$researchDoc = (Resolve-Path reports/course_final/source/research_output/course_research_report.docx).Path
-$researchPdf = Join-Path (Resolve-Path reports/course_final/source/research_output).Path 'course_research_report.pdf'
+python reports/course_final/source/prepare_research_report.py . --out reports/course_final/source/output/research --date 2026-12-08
+python reports/course_final/source/build_research_docx.py . --source reports/course_final/source/output/research/course_research_report.md --out reports/course_final/source/output/research
+$researchDoc = (Resolve-Path reports/course_final/source/output/research/course_research_report.docx).Path
+$researchPdf = Join-Path (Resolve-Path reports/course_final/source/output/research).Path 'course_research_report.pdf'
 & reports/course_final/source/render_full_report_word.ps1 -DocumentPath $researchDoc -PdfPath $researchPdf
-python reports/course_final/source/verify_research_report.py reports/course_final/source/research_output
+python reports/course_final/source/verify_research_report.py reports/course_final/source/output/research
 ```
 
 `prepare_research_report.py` 可传 `--date YYYY-MM-DD` 修改材料修订日期。Python 可生成正文和 DOCX；上面的自动字段更新与 PDF 导出需要 Windows 桌面 Word。也可在 Word 中手工更新整个目录、保存并导出 PDF，再运行检查程序。重复导出前关闭占用输出 PDF 的阅读器；不同字体或 Word 版本可能改变分页。
 
-验证程序核对 634 个当前正文／表格文本块、原生表格和图数、证据链接、关键数字、目录实际页码及 PDF 页边界。修改源稿后，应按实际结构更新检查预期，并将最终 PDF 全部渲染、逐页检查。当前发布的 34 页已完成该检查，记录见 `research_report_checks.json`；PDF 直接导出自正式 DOCX。正文、公式和表格可编辑，图以高分辨率图片嵌入。
+验证程序核对 638 个正文和表格文本块、原生表格和图数、证据链接、关键数字、目录实际页码及 PDF 页边界，也检查页眉页脚和正文首行缩进。修改源稿后，应按实际结构更新检查预期，并将最终 PDF 全部渲染、逐页检查。当前发布的 34 页已完成该检查，记录见 `research_report_checks.json`；PDF 直接导出自正式 DOCX。正文、公式和表格可编辑，图以高分辨率图片嵌入。
 
 ## 重新生成答辩 PPT
 
-先根据归档指标生成答辩 PPT 的图表数据。此步骤不需要 GPU。
+先根据归档指标生成图表数据，并在本地准备 Office-Home 图像。此步骤不需要 GPU。
 
 ```powershell
 python -m pip install openpyxl
@@ -71,6 +71,7 @@ python build_evidence.py ../../..
 ```powershell
 $env:COURSE_RUNTIME = '<运行时 dependencies 绝对目录>'
 $env:COURSE_SKILL = '<presentations 技能绝对目录>'
+$env:COURSE_IMAGES = '<Office-Home 解压后包含 Product、Real_World、Clipart 和 Art 的目录>'
 $env:RUNTIME_NODE_MODULES = Join-Path $env:COURSE_RUNTIME 'node/node_modules'
 $env:RUNTIME_NODE = Join-Path $env:COURSE_RUNTIME 'node/bin/node.exe'
 & $env:RUNTIME_NODE build_deck.mjs

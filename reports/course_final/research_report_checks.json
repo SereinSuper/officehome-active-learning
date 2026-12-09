@@ -1,17 +1,17 @@
 {
   "pages": 34,
   "chapters": 13,
-  "sections": 43,
-  "native_tables": 15,
+  "sections": 44,
+  "native_tables": 14,
   "figures": 6,
-  "external_links": 25,
-  "source_blocks_preserved": 634,
+  "external_links": 26,
+  "source_blocks_preserved": 638,
   "heading_pages": {
     "摘要": 3,
     "绪论：少量标签应当花在哪里": 4,
     "数据、实验协议与方法基础": 6,
     "从基线失败中识别表示瓶颈": 9,
-    "语义分歧、微调与可靠性：查询改进的设计和边界": 11,
+    "语义分歧、微调与可靠性：查询改进的设计和边界": 12,
     "受控筛选：更深微调还是更强预训练表示": 16,
     "低预算标签利用：从权重重平衡到近邻传播": 19,
     "最终验证：强表示下哪些收益能够保持": 22,
@@ -37,14 +37,16 @@
     "BADGE"
   ],
   "out_of_page_characters": 0,
+  "body_paragraphs_with_two_character_indent": 200,
+  "has_headers_or_footers": false,
+  "sha256": {
+    "course_research_report.docx": "42a0be4fb4bed9f260f9818d853b34a3819311d1638ae85c9eb1eb08d773d0e7",
+    "course_research_report.pdf": "53343b8a57578bc9e7d1c2d76de833ba8d0c8b384a0ef2e8d1103fa62def9a99",
+    "course_research_report.md": "7bec8137370d9c0888b4c6377acdc29a86addc9e1edf6ffeb4efc5f0f9fad08e"
+  },
   "visual_review": {
     "status": "passed",
     "pages": 34,
-    "method": "Microsoft Word COM export, Poppler PNG renders, all pages visually inspected; unchanged renders verified byte-identical"
-  },
-  "sha256": {
-    "course_research_report.docx": "d318e7b7a09f480b3936c24a084a08a4a30628090856ca744300bf8cd216f62b",
-    "course_research_report.md": "ff36f252720599c7d896b703257c1b4127ca76e11100404f98063f2538f1efca",
-    "course_research_report.pdf": "7df3170d2ec140738ec32aac2741f3e5568d0af86a5b2099932179f82afad202"
+    "method": "Microsoft Word PDF export and Poppler PNG renders, all pages visually inspected"
   }
 }
