@@ -82,7 +82,8 @@ def build_figures(out,rows,high_budget):
         ax.plot(budgets, observed, color=blue, lw=1.9, marker='o', ms=4)
         ax.plot([budgets[-1], full['budget']], [observed[-1], full['accuracy']], color=green, lw=1.5, ls='--')
         ax.scatter(full['budget'], full['accuracy'], color=green, marker='D', s=29, zorder=5)
-        ax.set_title(label, loc='left', color=navy)
+        full_gain = (full['accuracy'] - records['1040']['accuracy']) * 100
+        ax.set_title(f'{label}   {full_gain:+.2f} 个百分点', loc='left', color=navy)
         ax.set_xticks([520, 1040, full['budget']])
         ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=1))
         ax.grid(axis='y', alpha=.2)

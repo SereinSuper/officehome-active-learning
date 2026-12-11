@@ -8,10 +8,10 @@
 
 ## 第五组课程汇报材料
 
-答辩使用 Office-Home 的真实样例引入跨域识别，重点讲解渐进权重、近邻传播及同标签对照。14 页主讲约 9 分 30 秒，另留 30 秒机动。三页备查供 2 分钟提问时使用，最后一页为参考文献。
+答辩使用 Office-Home 的真实样例引入跨域识别，重点讲解渐进权重、近邻传播及同标签对照。12 页主讲约 9 分 30 秒，另留 30 秒机动。三页备查供 2 分钟提问时使用，最后一页为参考文献。
 
-- [29 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：绪论汇总主要对照，正文保留关键迭代，详述渐进权重和近邻传播的动机、实现及证据。报告含 8 幅图，并补充各档带标签训练图数与全量候选图结果。早期完整对照、13 阶段映射和参数见附录。Word 和 PDF 正文首行缩进 2 字符，取消页眉页脚。
-- [最终答辩 PPT（18 页）](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
+- [29 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：绪论按预算、固定条件和比较对象汇总主要证据，正文保留关键迭代，详述渐进权重和近邻传播的动机、实现及证据。报告含 8 幅图，并补充各档带标签训练图数与全量候选图结果。早期完整对照、13 阶段映射和参数见附录。Word 和 PDF 正文首行缩进 2 字符，取消页眉页脚。
+- [最终答辩 PPT（16 页）](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
 - [工作、提升与贡献总结](reports/course_final/work_summary.md)（含 885 条轨迹的统计口径）
 - [答辩问题与回答边界](reports/course_final/defense_questions.md)
 - [实验复现入口、材料生成与环境说明](reports/course_final/reproduction.md) · [材料生成器](reports/course_final/source) · [高预算对照记录](reports/course_final/source/high_budget_evidence.json)

@@ -97,10 +97,10 @@ function resultTable(slide, values, widths, x, y, rowHeight) {
     }
   }
 }
-async function sample(slide, domain, file, x, y, width, height) {
-  const bytes = await fs.readFile(path.join(sampleRoot, domain, 'Mug', file));
+async function sample(slide, domain, file, x, y, width, height, category = 'Mug') {
+  const bytes = await fs.readFile(path.join(sampleRoot, domain, category, file));
   slide.images.add({ blob: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
-    contentType: 'image/jpeg', alt: `Office-Home ${domain} Mug ${file}`, fit: 'contain',
+    contentType: 'image/jpeg', alt: `Office-Home ${domain} ${category} ${file}`, fit: 'contain',
     position: { left: x, top: y, width, height } });
 }
 function record(slide, title, duration, cue, sources, kind = '主讲') {
@@ -157,8 +157,8 @@ for (const [i, [name, desc, domain, file]] of domains.entries()) {
 takeaway(s, '研究问题是在少量新标签下，让商品图模型适应这些风格');
 source(s, '图片来源为 Office-Home 数据集 Mug 类。域名与原文件见讲者备注。');
 
-s = slide('从哪里选图，又用哪些图评分', 'Office-Home 包含 65 类物体，去除完全重复文件后共 15,176 张', 25,
-  '只讲剪贴画一行。程序从 3,401 张候选图中选样，每次只揭示选中的 65 张标签。851 张测试图始终独立，只用于评分。实拍图和艺术图照此分别开展实验。', [report, links.dataset]);
+s = slide('从哪里选图，又用哪些图评分', 'Office-Home 包含 65 类物体，去除完全重复文件后共 15,176 张', 30,
+  '以剪贴画为例。3,849 张商品图已带标签。程序每轮从 3,401 张候选图里挑 65 张揭示标签，851 张测试图只用于评分，实拍图和艺术图也各自切分。表格保留了各域的实际图数。', [report, links.dataset]);
 resultTable(s, [
   ['图像域', '训练或候选池', '保留或测试'],
   ['商品图', '3,849', '428'],
@@ -167,11 +167,15 @@ resultTable(s, [
   ['艺术图', '1,844', '462'],
 ], [220, 215, 181], 63, 206, 61);
 heading(s, '以剪贴画为例', 735, 215, 455, blue, 22);
-text(s, '每轮揭示 65 张候选图的类别\n8 轮累计 520 张真实标签', 735, 280, 472, 107, 19);
-text(s, '候选池用于选样和训练。\n测试集只用于评分。', 735, 411, 475, 98, 19, { color: muted });
+rect(s, 735, 274, 473, 87, pale);
+heading(s, '3,401 张候选图', 751, 280, 430, blue, 20);
+text(s, '每轮揭示其中 65 张的真实类别', 751, 323, 430, 32, 15, { color: muted });
+rect(s, 735, 385, 473, 87, mint);
+heading(s, '851 张独立测试图', 751, 392, 430, teal, 20);
+text(s, '只用于测试评分', 751, 435, 430, 32, 15, { color: muted });
 source(s, '项目去重版。表中为原始划分，后期增加第二套划分作可靠性检验。');
 
-s = slide('模型如何决定下一批标注哪些图', '冻结 ResNet-18 负责提取特征，分类器根据已有标签学习', 45,
+s = slide('模型如何决定下一批标注哪些图', '冻结 ResNet-18 负责提取特征，分类器根据已有标签学习', 35,
   '冻结表示是先缓存图像向量，每轮只拟合分类头。组合选样先找预测概率最分散的 325 个候选，再用特征距离挑出覆盖更广的 65 张。随机、仅熵和仅覆盖为基础对照。首批共享随机标签，后来各组按各自规则查询。', [baseline, links.resnet, links.coreset]);
 const steps = [['预测候选池','给每张图输出\n类别概率'],['组合选样','先取 325 张高熵图\n按特征距离挑 65 张'],['揭示 65 张标签','用已有数据集答案\n模拟人工标注'],['重训分类头','用源域与累积标签\n更新下一轮预测']];
 steps.forEach(([name, desc], i) => {
@@ -189,55 +193,24 @@ text(s, '首批共享随机样本，之后按更新后的预测选样', 245, 479
 takeaway(s, '初版用满 520 张时，剪贴画 50.53%，实拍图 76.33%');
 source(s, '冻结 ResNet-18＋组合选样。原始划分，各目标域结果分别计算。');
 
-s = slide('选样与微调结果怎样改变研究方向', '从 ResNet 基线出发，先检查表示与查询，再处理低预算训练', 30,
-  '起初希望补充覆盖就能找到盲区，实际只改变了样本分布，准确率的收益依域而变。部分微调和冻结 CLIP 提供了更清楚的表示证据。再试图用文本教师补选样，并测试 LoRA。更深 LoRA 在新种子的确认提升只有 0.85 点，未达到预设 1 点门槛，后续改用强冻结表示，再考察低预算训练。', [baseline, p('experiments/04_semantic_exploration/archive_notes/report.md'), p('studies/07_training_capacity/results/report/report.md'), report]);
+s = slide('从组合选样基线走向低预算训练', '三次实验结果决定了下一步怎么做', 50,
+  '最初尝试扩大选样覆盖，甚至用文本教师帮忙找分歧，但准确率收益随域和预算变化。继续加深 LoRA，换种子后提升只有 0.85 个百分点，低于预设门槛。于是锁定同一批 520 张标签和分类器设置，换成更强的 SigLIP 2 Base 后，三域仍比 CLIP B/16 高 9.47 个百分点。早期 ResNet 方案到改进后的 SigLIP 2 系统，在原始划分的两域各用 520 张时累计提升 31.42 个百分点。这个历史差值覆盖多个改动。接下来我们用同标签实验拆开检验两项训练改进。', [baseline, p('experiments/04_semantic_exploration/archive_notes/report.md'), p('studies/07_training_capacity/results/report/report.md'), stage('10_siglip_domain_weights'), history, report]);
 const decisions = [
-  ['首批在实拍域从覆盖 38 类增至 42 类', '探索提高了覆盖，准确率收益仍随域和预算变化'],
-  ['更深 LoRA 的验证收益由 +3.10 点回落至 +0.85 点', '更换种子后低于预设的 1 点门槛，于是转向更强的预训练特征'],
-  ['更强表示缩小了选样差异', '固定已选标签，检验早期权重和未标注邻居能否改善训练'],
+  ['探索与组合选样', '覆盖更多类别，准确率收益随域和预算变化', '继续检查模型能否区分这些图'],
+  ['加深 LoRA 微调', '验证收益 +3.10 点，新种子确认 +0.85 点', '转向更强的冻结图像特征'],
+  ['固定标签更换特征', 'SigLIP 2 Base 比 CLIP B/16 高 9.47 点', '固定标签，检验训练规则'],
 ];
-rect(s, 76, 207, 3, 333, line);
-decisions.forEach(([observation, action], i) => {
-  const y = 204 + 116 * i;
-  dot(s, 78, y + 19, 13, i === 2 ? teal : blue);
-  heading(s, observation, 105, y, 1072, i === 2 ? teal : ink, 20);
-  text(s, action, 105, y + 42, 1085, 43, 18, { color: muted });
+decisions.forEach(([trial, observation, action], i) => {
+  const y = 198 + 112 * i;
+  rect(s, 63, y, 1150, 93, i === 2 ? mint : pale);
+  heading(s, trial, 80, y + 12, 265, i === 2 ? teal : blue, 17);
+  text(s, observation, 345, y + 10, 860, 35, 17, { bold: true });
+  text(s, action, 345, y + 51, 860, 32, 15, { color: muted });
 });
-takeaway(s, '13 个迭代阶段，885 条正式主动学习轨迹');
-source(s, '轨迹含方法对照、不同划分和随机种子。固定标签消融另计。');
+takeaway(s, '历史系统累计 +31.42 个百分点（实拍、剪贴画各 520 张）', 561, blue);
+source(s, '13 个迭代阶段、885 条正式轨迹。累计差值为原始划分的跨版本比较。');
 
-s = slide('固定标签以后，表示升级仍然有效', 'CLIP B/16 与 SigLIP 2 Base 使用同一批图像标签和同样的分类器设置', 40,
-  '同一个选样方法换了编码器也可能选到不同样本。这里先锁定查询 ID，两组分别对同一组图像提取向量，再训练相同设置的逻辑回归。两划分和三域三种子中，520 张预算下三域平均从 83.95% 到 93.41%，差值由未舍入值计算。它支持完整表示配置的收益。', [stage('10_siglip_domain_weights'), links.clip, links.siglip]);
-heading(s, '同一批 520 张目标标签', 63, 238, 374, blue, 22);
-text(s, '候选图像和标签 ID 固定\n两组共用训练及测试划分', 63, 299, 350, 84, 17, { color: muted });
-arrow(s, 402, 316, 39);
-rect(s, 476, 206, 1, 253, line);
-heading(s, '冻结 CLIP B/16', 510, 215, 590, ink);
-heading(s, '冻结 SigLIP 2 Base', 510, 344, 590, teal);
-text(s, '83.95%', 914, 200, 280, 65, 35, { bold: true, align: 'right', color: ink });
-text(s, '93.41%', 914, 328, 280, 65, 35, { bold: true, align: 'right', color: teal });
-rect(s, 510, 298, 684, 1, line);
-text(s, '目标三域平均测试准确率', 737, 422, 457, 37, 16, { color: muted, align: 'right' });
-takeaway(s, '更换表示后提高 9.47 个百分点');
-source(s, 'Office-Home 两划分、三目标域、三种子，同标签配对。差值按舍入前数据计算。');
-
-s = slide('文本教师能帮我们发现哪些图值得问', '教师比较图像和各类别名称的相似度，分类器从已标注图像学习', 35,
-  '以杯子和碗解释为什么两套判断相差大时值得核实。自适应配额按符合条件的候选所占比例计算。加上置信度和邻域支持要求之后，合格候选很少。艺术图 120 个查询轮次中有 61 轮没有探索，这支持筛选过严的解释。', [p('experiments/04_semantic_exploration/archive_notes/report.md'), p('experiments/06_reliable_active_learning/RESULTS.md'), latest, links.badge]);
-rect(s, 63, 206, 300, 303, pale);
-cup(s, 128, 260, 1.10, ['#FCF2E4', '#A45424', '#A45424', '#E0A575']);
-text(s, '一幅难判的剪贴画', 81, 435, 267, 39, 17, { align: 'center', color: blue });
-arrow(s, 387, 341, 30);
-heading(s, '图像分类器', 447, 211, 333, ink);
-text(s, '更像“碗”', 447, 260, 333, 42, 20, { color: muted });
-heading(s, '文本教师', 447, 358, 333, ink);
-text(s, '更像“杯子”', 447, 406, 333, 42, 20, { color: muted });
-rect(s, 785, 213, 1, 270, line);
-heading(s, '给分歧留出查询机会', 823, 244, 382, teal, 20);
-text(s, '如果双方判断差别大，\n且教师有足够可信度，\n就优先考虑揭示真值。', 823, 312, 384, 128, 18, { color: muted });
-takeaway(s, '自适应门控在艺术域的 120 个查询轮次中有 61 轮未探索');
-source(s, '决策示意。门控结果来自第四阶段，可靠性对照见第六和第十三阶段。');
-
-s = slide('渐进权重让少量目标标签逐步发挥作用', '起初只有 65 张目标图带标签，源域已有 3,849 张训练图', 60,
+s = slide('渐进权重让少量目标标签逐步发挥作用', '起初只有 65 张目标图带标签，源域已有 3,849 张训练图', 70,
   '损失衡量模型的预测错误。两域各算平均损失，再按图中的比例相加。若各给一半，平均每张目标图在损失中的权重约是每张源图的 59 倍，首批标签偶然集中在少数类别时影响可能过大。目标权重从 12.5% 起步，随标注预算逐步增大，到 260 张达到 50%。固定骨干和 65 张标签，只改权重再训练，三域平均上升 4.18 个百分点。', [stage('10_siglip_domain_weights'), stage('11_siglip_active_learning')]);
 const barX = 310, barWidth = 651;
 const weightRows = [['恒定权重，65 张', .5], ['渐进权重，65 张', .125], ['渐进权重，130 张', .25], ['渐进权重，260 张', .5]];
@@ -253,35 +226,40 @@ weightRows.forEach(([caption, q], i) => {
   rect(s, barX + sourceWidth, y + 7, barWidth * q, 36, teal);
   text(s, `${100 * q}%`, 981, y, 196, 51, 21, { color: teal, bold: i === 1 });
 });
-text(s, '总损失 ≈ (1 − q) × 源域平均损失 + q × 目标域平均损失', 63, 465, 1154, 44, 18, { color: ink, bold: true });
-text(s, 'q 是目标域权重。两域各占一半时，单张目标图的平均训练权重约是单张源图的 59 倍。', 63, 518, 1154, 42, 16, { color: muted });
+text(s, '总损失 ≈ (1 − q) × 源域平均损失 + q × 目标域平均损失', 63, 472, 1154, 39, 14, { color: muted });
+text(s, '两域各占一半时，单张目标图的平均训练权重约为单张商品图的 59 倍。', 63, 516, 1154, 42, 18, { color: ink, bold: true });
 takeaway(s, '固定同一批 65 张标签，三域平均提高 4.18 个百分点');
 source(s, '第十一阶段固定标签消融。右侧百分比为目标域训练权重。');
 
-s = slide('近邻传播怎样把未标注图用起来', '在 So400m 特征中连接相近图像，再用真实标签和文本教师约束传播', 70,
-  '每个节点是一张训练池图像，连接 15 个特征近邻。用文本教师初始化类别概率。每轮结合相邻图的预测和教师的原始判断更新概率，再把已标图恢复为真标签。以左图为例，两张图都被传播判成杯子，但只有教师也判成杯子的甲符合筛选条件，乙被舍弃。入选的伪标签占目标域训练权重的 20%。图中概率用于说明筛选规则，测试图片从建图开始就隔离。', [stage('12_siglip_followups'), latest, links.graph, links.siglip]);
-rect(s, 155, 345, 100, 3, line);
-rect(s, 250, 263, 3, 173, line);
-rect(s, 251, 263, 112, 3, line);
-rect(s, 251, 434, 112, 3, line);
-dot(s, 155, 347, 70, teal);
-text(s, '杯', 122, 321, 66, 52, 22, { color: white, bold: true, align: 'center' });
-text(s, '真标签锁定', 82, 396, 147, 40, 15, { color: teal, align: 'center' });
-dot(s, 362, 264, 47, mint, teal, 2);
-dot(s, 362, 435, 47, '#F8E5D5', warm, 2);
-text(s, '甲', 340, 241, 44, 46, 18, { color: teal, align: 'center', bold: true });
-text(s, '乙', 340, 413, 44, 44, 18, { color: warm, align: 'center', bold: true });
-heading(s, '杯 0.86，教师也判杯', 402, 228, 230, teal, 16);
-text(s, '保留为伪标签', 402, 269, 215, 41, 15, { color: teal });
-heading(s, '杯 0.91，教师判碗', 402, 396, 230, warm, 16);
-text(s, '舍弃', 402, 437, 215, 40, 15, { color: warm });
-rect(s, 645, 205, 1, 341, line);
-const phases = [['用相似图片更新概率', '汇总近邻的预测，保留教师的部分判断'],['锁定已经揭晓的类别', '每轮把已标图的预测恢复成真实标签'],['筛选伪标签再加入训练', '置信度够高且与教师同类才接收']];
-phases.forEach(([a,b],i)=>{heading(s,a,680,209+i*103,520, i===1?teal:ink,19);text(s,b,680,251+i*103,535,43,16,{color:muted});});
-takeaway(s, '筛选后的伪标签合计占目标域训练权重的 20%');
-source(s, '图中概率为机制示例。实际训练仅使用各目标域的候选池。');
+s = slide('近邻传播怎样把未标注图用起来', '在 So400m 特征中找相似图，再用真标签和文本教师约束传播', 85,
+  '每个节点是一张训练池图像。对未标注图，文本教师先根据图片和类别名称给出判断。每轮综合 15 个近邻的预测和教师的初始判断，同时把已标图的预测恢复成真标签。右上方的未标注图经传播被判为杯，置信度 0.86，教师也判杯，所以纳入。下方那张的传播置信度有 0.91，但教师判为水桶，所以跳过。图像来自 Office-Home 的 Clipart/Mug/00001.jpg、Clipart/Mug/00002.jpg 和 Clipart/Bucket/00001.jpg，类别判断和概率用于解释规则。最终伪标签占目标域训练权重的 20%。', [stage('12_siglip_followups'), latest, links.graph, links.dataset]);
+rect(s, 240, 357, 56, 2, line);
+rect(s, 294, 273, 2, 170, line);
+arrow(s, 296, 264, 48);
+arrow(s, 296, 433, 48);
+rect(s, 65, 281, 175, 164, white, teal, 2);
+await sample(s, 'Clipart', '00001.jpg', 79, 294, 147, 109);
+text(s, '真标签：杯', 75, 410, 155, 33, 16, { bold: true, color: teal, align: 'center' });
 
-s = slide('同标签对照与自主选样回答不同问题', '两条实验路线共用 So400m 特征、数据划分和标注预算', 35,
+rect(s, 354, 203, 476, 138, mint);
+rect(s, 354, 372, 476, 138, '#F8E5D5');
+await sample(s, 'Clipart', '00002.jpg', 368, 220, 116, 105);
+await sample(s, 'Clipart', '00001.jpg', 368, 389, 116, 105, 'Bucket');
+heading(s, '传播判杯 0.86', 499, 214, 312, teal, 20);
+text(s, '教师也判杯，纳入伪标签', 499, 273, 312, 45, 16, { color: ink });
+heading(s, '传播判杯 0.91', 499, 383, 312, warm, 20);
+text(s, '教师判水桶，跳过这张图', 499, 442, 312, 45, 16, { color: ink });
+
+rect(s, 858, 203, 1, 320, line);
+const phases = [['更新概率', '综合近邻和文本教师的判断'], ['锁定真标签', '每轮恢复已标图的真实类别'], ['筛选伪标签', '置信度达 0.8，且与教师同类']];
+phases.forEach(([label, detail], i) => {
+  heading(s, label, 885, 209 + i * 103, 316, i === 2 ? teal : ink, 18);
+  text(s, detail, 885, 256 + i * 103, 329, 40, 15, { color: muted });
+});
+takeaway(s, '筛选后的伪标签合计占目标域训练权重的 20%');
+source(s, '插图使用 Office-Home 样例。概率、预测与连线均为机制示意。');
+
+s = slide('同标签对照与自主选样回答不同问题', '两条实验路线共用 So400m 特征、数据划分和标注预算', 55,
   '固定标签路线复用历史查询 ID，只改变训练是否加入传播。自主路线共享随机首批后各自逐轮选择，比较组合和可靠性，聚类方案另外替换首批。每臂两划分、三个目标域、三种子，形成 18 个条件。传播和自主选样没有组成一个联动系统。', [latest, p('studies/13_so400m_active/README.md')]);
 heading(s, '同标签对照', 64, 217, 552, blue, 23);
 heading(s, '自主选样', 670, 217, 513, teal, 23);
@@ -294,7 +272,7 @@ text(s, '同一批标签能否用得更好？', 64, 490, 548, 42, 18, { color: b
 text(s, '哪种规则能选出更有用的标签？', 670, 490, 547, 42, 18, { color: teal, bold: true });
 source(s, '后期配对设计：两套划分、三个目标域、三个随机种子，共 18 个条件。');
 
-s = slide('近邻传播在预算较低时收益更大', '固定 So400m 和真实标签，比较三目标域平均测试准确率', 60,
+s = slide('近邻传播在预算较低时收益更大', '固定 So400m 和真实标签，比较三目标域平均测试准确率', 70,
   '先看左端的曲线间距。130 张从 92.09% 到 93.18%，增加 1.09 个百分点，260 张增加 0.46，520 张只相差 0.06。可能的解释是，标签少时，相似但未标注的图片能补上一部分训练监督。已标注图片数量保持一致，因此这里验证的是传播如何帮助训练。下一页查看哪些域和条件出现了变化。', [latest, p('studies/13_so400m_active/results/metrics.json')]);
 const budgets = [130, 260, 390, 520];
 function accuracy(arm, budget, domain = null) {
@@ -324,12 +302,22 @@ text(s, '+0.46 个百分点', 889, 457, 323, 54, 23, { bold: true });
 takeaway(s, '到 520 张时，加入传播的平均收益缩小到 0.06 个百分点');
 source(s, '第十三阶段逐条件指标。三域等权平均，两套划分共享图像来源。');
 
-s = slide('三个目标域里，剪贴画从传播中获益最多', 'So400m 同标签对照，表中为加入传播后测试准确率的变化', 45,
+s = slide('三个目标域里，剪贴画从传播中获益最多', 'So400m 同标签对照，每域 130 张时，加入传播带来的准确率变化', 45,
   '十八组是两套划分乘三个域再乘三个种子。130 张时三个域各自六组全部提高。260 张时有两组退步，均在实拍域。实拍图原本更接近商品图，已有较高基线，可能限制了进一步改善空间。这里报告所测条件的一致性。', [latest, report]);
 const signed = n => `${n < 0 ? '−' : '+'}${Math.abs(n).toFixed(2)}`;
-const byDomain = [['剪贴画', 'Clipart'], ['艺术图', 'Art'], ['实拍图', 'Real']].map(
-  ([label, d]) => [label, ...[130, 260].map(b => signed(accuracy('propagation', b, d) - accuracy('fixed', b, d)))]);
-resultTable(s, [['目标域', '130 张（百分点）', '260 张（百分点）'], ...byDomain], [230, 235, 235], 63, 202, 65);
+const byDomain = [['剪贴画', 'Clipart'], ['艺术图', 'Art'], ['实拍图', 'Real']];
+const plotX = 215, widthPerPoint = 214;
+rect(s, plotX, 204, 2, 248, line);
+for (const [i, [label, domain]] of byDomain.entries()) {
+  const y = 214 + 79 * i;
+  const gain = accuracy('propagation', 130, domain) - accuracy('fixed', 130, domain);
+  const barWidth = gain * widthPerPoint;
+  heading(s, label, 64, y + 3, 149, i === 0 ? teal : ink, 18);
+  rect(s, plotX, y, barWidth, 43, i === 0 ? teal : '#86AEC7');
+  text(s, signed(gain), plotX + barWidth + 14, y - 1, 114, 45, 19, { color: i === 0 ? teal : ink, bold: i === 0 });
+}
+text(s, '准确率差值（百分点）', 215, 478, 473, 38, 16, { color: muted });
+rect(s, 782, 210, 1, 312, line);
 text(s, '18 / 18', 823, 211, 330, 75, 38, { color: teal, bold: true });
 text(s, '130 张时提高的配对数', 823, 291, 376, 45, 17, { color: muted });
 text(s, '15 / 18', 823, 374, 330, 75, 38, { color: blue, bold: true });
@@ -337,7 +325,7 @@ text(s, '260 张时提高的配对数', 823, 452, 382, 45, 17, { color: muted })
 takeaway(s, '260 张时，下降的两组都在实拍域');
 source(s, '两套数据划分、三目标域、三种子。260 张时另有 1 组持平、2 组下降。');
 
-s = slide('可靠性选样没有稳定超过组合基线', 'So400m 自主选样，表中为三域平均测试准确率', 40,
+s = slide('可靠性选样没有稳定超过组合基线', 'So400m 自主选样，表中为三域平均测试准确率', 45,
   '组合和可靠性共享随机首批，再各自逐轮选择。130 张时聚类首批加可靠性最高，260 张时组合最高。逐项比较可靠性和组合，两个低预算的差分别为负 0.07、负 0.37 点。聚类首批把三个域的平均覆盖类别数从 37.9 扩大到 51.3，但单独的覆盖指标不能说明新标签训练价值。', [latest, p('studies/13_so400m_active/results/metrics.json')]);
 const autoArms = [['组合选样', 'combined'], ['可靠性选样', 'reliable'], ['聚类首批＋可靠性', 'cluster']];
 const formatPct = n => `${n.toFixed(2)}%`;
@@ -353,7 +341,7 @@ takeaway(s, '哪种选样表现最好，随预算变化');
 source(s, '聚类方案另外替换首批标签。差值基于舍入前结果。');
 
 s = slide('两种训练改进都在低预算下带来收益', '每项对照分别固定骨干和真实标签', 50,
-  '我们固定每组真标签，单独检验两种训练规则。65 张时渐进权重减少首批目标图对训练的过度影响，130 张时传播通过受筛选的伪标签补充监督。加到 1,560 张后，传播的平均差值接近零。把 1,040 张真标签加到全量候选图，三域平均只再提高 0.24 个百分点。历史 31.42 个百分点是原始两域各 520 张的跨版本系统提升。', [history, stage('11_siglip_active_learning'), latest, highBudgetSource, report]);
+  '我们固定每组真标签，单独检验两种训练规则。65 张时渐进权重减少首批目标图对训练的过度影响，130 张时传播通过受筛选的伪标签补充监督。加到 1,560 张后，传播的平均差值接近零。把 1,040 张真标签加到全量候选图，三域平均只再提高 0.24 个百分点。当前实验里，改进训练在低预算时更有价值。', [stage('11_siglip_active_learning'), latest, highBudgetSource, report]);
 heading(s, '渐进权重', 67, 212, 510, blue, 23);
 heading(s, '近邻传播', 653, 212, 520, teal, 23);
 text(s, '+4.18 个百分点', 64, 264, 530, 82, 38, { bold: true, color: blue });
@@ -362,10 +350,9 @@ text(s, '65 张标签，SigLIP 2 Base 三域平均', 67, 355, 532, 52, 17, { col
 text(s, '130 张标签，So400m 三域平均，18/18 组提高', 653, 355, 553, 52, 16, { color: muted });
 rect(s, 617, 212, 1, 205, line);
 rect(s, 65, 450, 1147, 1, line);
-heading(s, '历史系统提升 31.42 个百分点', 66, 465, 1115, blue, 19);
-text(s, '63.43% 到 94.85%。原始划分，实拍与剪贴画各 520 张，跨版本涉及多个改动。', 66, 509, 1135, 49, 16, { color: muted });
-text(s, '高预算补充实验：1,040 张到全量标签，三域平均从 96.34% 到 96.58%。', 66, 584, 1135, 42, 16, { color: muted });
-source(s, '项目累计提升总结与低预算同标签消融。代码、实验与材料整理有 AI 代理协助。');
+heading(s, '高预算时，继续加标签的收益缩小', 66, 478, 1115, blue, 20);
+text(s, '1,040 张加到全量，三域准确率从 96.34% 到 96.58%，提高 0.24 个百分点。', 66, 532, 1135, 55, 17, { color: muted });
+source(s, '低预算同标签消融与高预算补充实验。代码、实验与材料整理有 AI 代理协助。');
 
 s = slide('传播参数与配对口径', '答辩备查', 0,
   '目标池 15 余弦近邻，边权 exp(−d/0.07) 后行归一。二十步迭代中图邻居权重 0.85，教师锚定 0.15，真标签每步锁定。过滤条件为置信度至少 0.8 并与教师同类。两划分差值均为正，且至少三分之二配对获胜，是描述性的稳定标准。', [p('studies/13_so400m_active/README.md'), latest], '备查');
@@ -442,12 +429,8 @@ const repoLink = text(s, '完整实验与配对证据见第五组研究报告', 
 repoLink.text.get('第五组研究报告').link = { uri: report, isExternal: true };
 
 const duration = notes.reduce((total, entry) => total + entry.duration, 0);
-if (duration !== 570 || deck.slides.items.length !== 18) throw new Error(`Unexpected talk length or slide count: ${duration}`);
-const sequence = [...deck.slides.items];
-[sequence[5], sequence[6]] = [sequence[6], sequence[5]];
-[notes[5], notes[6]] = [notes[6], notes[5]];
-deck.slides.reorder(sequence.map(slide => slide.id));
-const notesMd = ['# 第五组答辩讲稿', '', '14 页主讲用时 9 分 30 秒，预留 30 秒机动，另有 3 页备查与参考文献。提问时段为 2 分钟。', '', '前 7 页用时 3 分 30 秒。两项方法、对照和结果安排在第 8–14 页，共 6 分钟。', ''];
+if (duration !== 570 || deck.slides.items.length !== 16) throw new Error(`Unexpected talk length or slide count: ${duration}`);
+const notesMd = ['# 第五组答辩讲稿', '', '12 页主讲用时 9 分 30 秒，预留 30 秒机动，另有 3 页备查与参考文献。提问时段为 2 分钟。', '', '前 5 页用时 2 分 30 秒。两项方法、对照和结果安排在第 6–12 页，共 7 分钟。', ''];
 for (const n of notes) {
   notesMd.push(`## ${n.title}`, '', `${n.duration ? `${n.duration} 秒。` : `${n.kind}。`}${n.cue}`, '',
     `资料来源 ${n.sources.map((url, i) => `[${i + 1}](${url})`).join('、')}`, '');
@@ -464,8 +447,8 @@ await finalizePresentation({
   integrityValidatorPath: path.join(skill, 'container_tools/inspect_presentation_package_integrity.py'),
   layoutValidatorPath: path.join(skill, 'container_tools/inspect_presentation_layout_geometry.py'),
   layoutArgs: ['--expected-slide-size-emu', '12192000,6858000',
-    ...[3, 12, 13, 17].flatMap(n => ['--require-native-table-slide', String(n)])],
-  explicitTotalSlideCount: 18, requiredNativeChartOwnerSlides: [11, 16], requiredNativeTableOwnerSlides: [3, 12, 13, 17],
+    ...[3, 11, 15].flatMap(n => ['--require-native-table-slide', String(n)])],
+  explicitTotalSlideCount: 16, requiredNativeChartOwnerSlides: [9, 14], requiredNativeTableOwnerSlides: [3, 11, 15],
   fontPolicy: { basis: 'design', families: [font] }, verifyArtifactToolImport: true,
   receiptPath: path.join(draft, `validation-${Date.now()}.json`),
 });

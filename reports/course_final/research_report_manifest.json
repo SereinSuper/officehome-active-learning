@@ -1,9 +1,9 @@
 {
   "title": "有限标注下的跨域图像识别：基于 Office-Home 的主动学习与低预算训练",
   "revision_date": "2026-12-11",
-  "base_repository_commit": "2a09fb6a47ce9455558540e6c23a4a4e9a735854",
+  "base_repository_commit": "00790049325fecb153f84eaba70a6d710f9a9c16",
   "pages": 29,
-  "scope": "Thirteen-stage research narrative and high-budget Office-Home comparisons through full candidate-pool labels",
+  "scope": "Thirteen-stage research narrative with a matched-evidence overview and high-budget image-count comparisons",
   "primary_outputs": [
     "course_research_report.pdf",
     "course_research_report.docx",
@@ -13,11 +13,11 @@
   "figures": 8,
   "headings": 13,
   "subsections": 34,
-  "source_blocks_preserved": 624,
+  "source_blocks_preserved": 640,
   "sha256": {
-    "course_research_report.docx": "57271fbac8ca1802da0a37ddbcec635a07602486b0453c7974b8a4725227232e",
-    "course_research_report.pdf": "2fffd9c95e8973e3a23f45ee7e8cff763d36f09f3ac6fc4d89c1f156d2e4f9d7",
-    "course_research_report.md": "c7093360571578afbf278faffdb3dad8fab9f01f56f918c10159ea6e749c5aa2"
+    "course_research_report.docx": "9bcdf17e91e5022d3cf8e17120ee0b2e3dbc78645fc4eb0c2ee70fa1e869d4fb",
+    "course_research_report.pdf": "d92fcef2cbb98f4484a1bc6136f1d17d905f602b1905bcef494008a9e31fbc7c",
+    "course_research_report.md": "abb3b9b27cb3680f3999a5115e16365b34af252baed2ed6bac98735e5dce0b93"
   },
   "native_tables": 17,
   "has_headers_or_footers": false,

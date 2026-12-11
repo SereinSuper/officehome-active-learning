@@ -8,7 +8,7 @@
 
 - `course_research_report.pdf` / `.docx` / `.md`：当前 29 页研究报告，含证据总览、关键迭代、两项低预算改进、高预算对照和四人技术分工。
 - `research_report_manifest.json` / `research_report_checks.json`：研究版页数、文件哈希、正文一致性、目录与视觉检查。
-- `course_presentation_contributions.pptx`：提交版共 18 页。14 页主讲约 9 分 30 秒，预留 30 秒机动。三页备查供提问时使用，最后一页列参考文献。方法示意图、数据表和结果曲线可编辑。
+- `course_presentation_contributions.pptx`：提交版共 16 页。12 页主讲约 9 分 30 秒，预留 30 秒机动。三页备查供提问时使用，最后一页列参考文献。方法示意图、数据表和结果曲线可编辑。
 - `work_summary.md`：工作、提升、贡献及 885 条轨迹的统计口径。
 - `speaker_notes.md`：逐页提示和时间安排，正式讲述合计 570 秒。
 - `defense_questions.md`：答辩前需要掌握的问题与回答边界。
@@ -18,7 +18,7 @@
 
 ## 复现实验
 
-从仓库根目录执行命令。首次克隆先依照[总复现说明](../../docs/reproduction.md)及根目录 [README](../../README.md)准备锁定环境、图像和预训练权重。完整图像数据集、模型权重、特征缓存和逐图预测需另行准备。PPT 内嵌四张用于说明域差异的 Office-Home 图像样例，出处见讲者备注。
+从仓库根目录执行命令。首次克隆先依照[总复现说明](../../docs/reproduction.md)及根目录 [README](../../README.md)准备锁定环境、图像和预训练权重。完整图像数据集、模型权重、特征缓存和逐图预测需另行准备。PPT 使用 Office-Home 图像样例解释域差异和伪标签筛选。样例路径见讲者备注。
 
 按[第十一阶段](../../studies/11_siglip_active_learning/README.md)准备 Base 视觉和文本缓存，以及固定标注轨迹；按[第十二阶段](../../studies/12_siglip_followups/README.md)准备 So400m 配置及同标签特征。第十三阶段执行：
 
@@ -54,7 +54,7 @@ python reports/course_final/source/verify_research_report.py reports/course_fina
 
 `prepare_research_report.py` 可传 `--date YYYY-MM-DD` 修改材料修订日期。Python 可生成正文和 DOCX；上面的自动字段更新与 PDF 导出需要 Windows 桌面 Word。也可在 Word 中手工更新整个目录、保存并导出 PDF，再运行检查程序。重复导出前关闭占用输出 PDF 的阅读器；不同字体或 Word 版本可能改变分页。
 
-验证程序核对 624 个正文和表格文本块，并检查证据链接、关键数字、目录页码、版式和 PDF 页边界。近邻传播主结果表和高预算对照表分别完整呈现在同一页内。修改源稿后，应按实际结构更新检查预期，并将最终 PDF 全部渲染、逐页检查。当前版的 29 页已完成该检查，记录见 `research_report_checks.json`；PDF 直接导出自正式 DOCX。正文、公式和表格可编辑，图以高分辨率图片嵌入。
+验证程序核对 640 个正文和表格文本块，并检查证据链接、关键数字、目录页码、版式和 PDF 页边界。证据总览、数据划分、近邻传播主结果和高预算对照各自完整呈现在同一页内。修改源稿后，应按实际结构更新检查预期，并将最终 PDF 全部渲染、逐页检查。当前版的 29 页已完成该检查，记录见 `research_report_checks.json`；PDF 直接导出自正式 DOCX。正文、公式和表格可编辑，图以高分辨率图片嵌入。
 
 ## 重新生成答辩 PPT
 

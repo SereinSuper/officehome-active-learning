@@ -45,7 +45,7 @@ def main():
     assert '答辩按四部分组织' not in flat
     assert 'TOC' in instr and not re.search(r'\bPAGE\b',instr) and len(links)>=24
     reader=PdfReader(pdf);pages=[p.extract_text() for p in reader.pages];full=norm(''.join(pages))
-    tokens=['31.42','885','15,176','92.09','93.18','94.67','18/18','3.41','4.18','6.29','0.85','BADGE','96.58','96.42','3,472','1,560','5,409']
+    tokens=['31.42','885','15,176','92.09','93.18','94.67','18/18','3.41','4.18','6.29','0.85','BADGE','96.58','96.42','3,472','1,560','5,409','4,889','7,321','869、851、462','检验项目与预算']
     for t in tokens:assert norm(t) in full,t
     for n in range(1,17):assert f'E{n:02}' in full
     headings=[x[2:] for x in body.splitlines() if x.startswith('# ')]
@@ -60,6 +60,14 @@ def main():
         assert re.search(re.escape(norm(title))+r'\.*'+str(page),toc),(title,page)
     assert '第五组' in norm(pages[0])
     assert all(len(norm(t))>120 for t in pages[1:])
+    for caption, keys in (
+        ('表1主要发现及其比较条件', ('检验项目与预算', '18/18', '63.43%至94.85%')),
+        ('表2本项目去重后的数据规模', ('3,849', '3,472', '3,401', '1,844')),
+        ('表3冻结ResNet-18的初始选样对照', ('随机','20%覆盖探索','76.45%')),
+        ('表7高预算与全量候选图', ('4,889', '7,321', '96.58%')),
+    ):
+        hits=[norm(t) for t in pages if caption in norm(t)]
+        assert len(hits)==1 and all(key in hits[0] for key in keys), caption
     propagation_pages=[i+1 for i,t in enumerate(pages) if '表4So400m固定同一批标签的近邻传播对照' in norm(t)]
     assert len(propagation_pages)==1
     propagation_text=norm(pages[propagation_pages[0]-1])
