@@ -4,17 +4,17 @@
 
 本仓库按实验阶段整理已有代码与运行证据。**Git提交使用真实归档时间，不代表原实验执行日期。** 原始运行时间、固定协议和结果保持原样，未重写历史，也不把整理提交算作新增实验。
 
-源域为Product；每轮查询65张目标图，8轮至520张。不同阶段的模型、训练规则和划分范围不同，比较时必须使用各自匹配基线。
+源域为 Product。主实验每轮查询 65 张目标图，8 轮累计 520 张目标域标签。高预算补充实验延伸至 1,560 张，并比较各域全量候选图。不同阶段的模型、训练规则和划分范围不同，比较时必须使用各自匹配基线。
 
 ## 第五组课程汇报材料
 
-答辩使用 Office-Home 的真实样例引入跨域识别，重点讲解渐进权重、近邻传播及同标签对照。14 页主讲约 9 分 30 秒，另留 30 秒机动。两页备查供 2 分钟提问时使用，最后一页为参考文献。
+答辩使用 Office-Home 的真实样例引入跨域识别，重点讲解渐进权重、近邻传播及同标签对照。14 页主讲约 9 分 30 秒，另留 30 秒机动。三页备查供 2 分钟提问时使用，最后一页为参考文献。
 
-- [28 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：绪论汇总主要对照，正文保留关键迭代，详述渐进权重和近邻传播的动机、实现及证据。报告含 7 幅图，早期完整对照、13 阶段映射和参数见附录。Word 和 PDF 正文首行缩进 2 字符，取消页眉页脚。
-- [最终答辩 PPT（17 页）](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
+- [29 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：绪论汇总主要对照，正文保留关键迭代，详述渐进权重和近邻传播的动机、实现及证据。报告含 8 幅图，并补充各档带标签训练图数与全量候选图结果。早期完整对照、13 阶段映射和参数见附录。Word 和 PDF 正文首行缩进 2 字符，取消页眉页脚。
+- [最终答辩 PPT（18 页）](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
 - [工作、提升与贡献总结](reports/course_final/work_summary.md)（含 885 条轨迹的统计口径）
 - [答辩问题与回答边界](reports/course_final/defense_questions.md)
-- [实验复现入口、材料生成与环境说明](reports/course_final/reproduction.md) · [材料生成器](reports/course_final/source)
+- [实验复现入口、材料生成与环境说明](reports/course_final/reproduction.md) · [材料生成器](reports/course_final/source) · [高预算对照记录](reports/course_final/source/high_budget_evidence.json)
 
 第五组成员为 A、B、C、D。技术职责及 AI 协助情况见报告。旧版报告和 PPT 可从 [Git 历史归档](https://github.com/SereinSuper/officehome-active-learning/tree/8573b9a2c58552ef2039a3eeaaad5ef78a1c1a74/reports) 查阅。
 

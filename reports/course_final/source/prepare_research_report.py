@@ -55,6 +55,18 @@ def main():
     assert sum(c for _, c in counts) == 885
     names = ['ResNet 基线', 'ResNet 微调', '冻结 CLIP', '语义分歧与消融', 'CLIP LoRA', '可靠性与伪标签', 'CLIP 骨干闭环', 'SigLIP 2 闭环', 'So400m 自主查询']
     tables['workload_table'] = [['阶段', '正式闭环工作', '完整轨迹数']] + [[s,n,str(c)] for (s,c),n in zip(counts,names)] + [['合计','上述归档轨迹','885']]
+    high_budget_path = Path(__file__).with_name('high_budget_evidence.json')
+    high_budget = json.loads(high_budget_path.read_text(encoding='utf-8'))
+    source_train = high_budget['protocol']['source_train']
+    full_budgets = [domain['full']['budget'] for domain in high_budget['domains'].values()]
+    tables['high_budget_table'] = [['每域真标签预算','单模型带标签训练图数（含源域）','三域平均准确率','宏平均召回率']]
+    for b, metric in high_budget['overall'].items():
+        if b == 'full':
+            label = '各域全部候选图'
+            image_count = f'{source_train + min(full_budgets):,} 至 {source_train + max(full_budgets):,}'
+        else:
+            label, image_count = f'{int(b):,} 张', f'{source_train + int(b):,}'
+        tables['high_budget_table'].append([label, image_count, f"{metric['accuracy']:.2%}", f"{metric['macro_recall']:.2%}"])
     evidence = [
         ('E01','阶段 01','experiments/01_baseline/archive_notes/report.md'),
         ('E02','阶段 02','experiments/02_resnet_finetuning/archive_notes/report.md'),
@@ -71,11 +83,12 @@ def main():
         ('E13','阶段 13','studies/13_so400m_active/results/REPORT.md'),
         ('E14','累计贡献','docs/cumulative_accuracy_summary.md'),
         ('E15','独立环境复现','docs/clean_environment_validation.md'),
+        ('E16','高预算与全量训练','reports/course_final/source/high_budget_evidence.json'),
     ]
     root_url = 'https://github.com/SereinSuper/officehome-active-learning/blob/main/'
     tables['evidence_table'] = [['编号／内容','仓库内证据路径（点击访问）']]
     for key, name, rel in evidence:
-        assert (repo / rel).is_file(), rel
+        assert (high_budget_path if key == 'E16' else repo / rel).is_file(), rel
         tables['evidence_table'].append([f'{key}／{name}', f'[{rel}]({root_url}{rel})'])
     content = Path(__file__).with_name('research_content.md').read_text(encoding='utf-8')
     for k, values in tables.items():
@@ -91,7 +104,7 @@ def main():
     md_content = re.sub(r'(!\[[^\]]*\]\()([^)]*)(\))', lambda m: m[1]+(m[2].replace('reports/course_final/','') if m[2].startswith('reports/course_final/') else '../../'+m[2])+m[3], content)
     (out / 'course_research_report.md').write_text(f'# {title}\n\n{subtitle}\n\n第五组，成员 A、B、C、D；材料更新 {args.date}\n\n'+md_content, encoding='utf-8')
 
-    build_figures(out/'figures', rows)
-    print('Prepared the report and six figures, and verified 648 metric points and 885 trajectories.')
+    build_figures(out/'figures', rows, high_budget)
+    print('Prepared the report and seven figures, and verified 648 legacy metric points and 885 legacy trajectories.')
 
 if __name__=='__main__':main()

@@ -13,6 +13,7 @@ const out = path.resolve('output');
 const draft = path.resolve('draft');
 await Promise.all([fs.mkdir(out, { recursive: true }), fs.mkdir(draft, { recursive: true })]);
 const evidence = JSON.parse(await fs.readFile(path.join(out, 'presentation_evidence.json'), 'utf8'));
+const highBudget = JSON.parse(await fs.readFile(path.join(sourceDir, 'high_budget_evidence.json'), 'utf8'));
 
 const font = 'Microsoft YaHei';
 const ink = '#142C44', muted = '#496277', blue = '#165A8A', teal = '#08786D';
@@ -43,6 +44,7 @@ const stage = n => p(`studies/${n}/results/REPORT.md`);
 const latest = stage('13_so400m_active');
 const baseline = p('experiments/01_baseline/archive_notes/report.md');
 const history = p('docs/cumulative_accuracy_summary.md');
+const highBudgetSource = p('reports/course_final/source/high_budget_evidence.json');
 const sampleRoot = process.env.COURSE_IMAGES;
 
 function shape(slide, geometry, x, y, w, h, fill, stroke = 'none', sw = 0, name = 'Diagram shape') {
@@ -351,7 +353,7 @@ takeaway(s, '哪种选样表现最好，随预算变化');
 source(s, '聚类方案另外替换首批标签。差值基于舍入前结果。');
 
 s = slide('两种训练改进都在低预算下带来收益', '每项对照分别固定骨干和真实标签', 50,
-  '我们先验证了更换特征模型的收益，再固定每组标签，单独检验两项训练规则。65 张时渐进权重让初期少数目标图的影响不过大。130 张时近邻传播通过受筛选的伪标签补充监督。下方 31.42 个百分点描述原始实拍和剪贴画两域、各 520 张条件下的跨版本系统表现，其中包含骨干、训练设置与随机种子的变化。下一步可以研究加了传播的模型再参与新一轮选样后有什么效果。', [history, stage('11_siglip_active_learning'), latest, report]);
+  '我们固定每组真标签，单独检验两种训练规则。65 张时渐进权重减少首批目标图对训练的过度影响，130 张时传播通过受筛选的伪标签补充监督。加到 1,560 张后，传播的平均差值接近零。把 1,040 张真标签加到全量候选图，三域平均只再提高 0.24 个百分点。历史 31.42 个百分点是原始两域各 520 张的跨版本系统提升。', [history, stage('11_siglip_active_learning'), latest, highBudgetSource, report]);
 heading(s, '渐进权重', 67, 212, 510, blue, 23);
 heading(s, '近邻传播', 653, 212, 520, teal, 23);
 text(s, '+4.18 个百分点', 64, 264, 530, 82, 38, { bold: true, color: blue });
@@ -362,7 +364,7 @@ rect(s, 617, 212, 1, 205, line);
 rect(s, 65, 450, 1147, 1, line);
 heading(s, '历史系统提升 31.42 个百分点', 66, 465, 1115, blue, 19);
 text(s, '63.43% 到 94.85%。原始划分，实拍与剪贴画各 520 张，跨版本涉及多个改动。', 66, 509, 1135, 49, 16, { color: muted });
-text(s, '传播训练参与下一轮选样后的表现有待验证。', 66, 584, 1135, 42, 16, { color: muted });
+text(s, '高预算补充实验：1,040 张到全量标签，三域平均从 96.34% 到 96.58%。', 66, 584, 1135, 42, 16, { color: muted });
 source(s, '项目累计提升总结与低预算同标签消融。代码、实验与材料整理有 AI 代理协助。');
 
 s = slide('传播参数与配对口径', '答辩备查', 0,
@@ -391,6 +393,30 @@ applyPresentationChartFont(autoChart, { fontFamily: font });
 autoChart.legend.textStyle.fontSize = 20;
 source(s, '第十三阶段完整自主选样轨迹。三种策略在每个预算均有 18 个条件。');
 
+s = slide('用到全量候选图后，准确率只小幅上升', '答辩备查。冻结 So400m，训练图数计入 3,849 张源域商品图', 0,
+  '新增标签沿用原标注顺序，每轮 65 张。共同预算按 18 个条件平均，全量模型按两套划分的六个域条件平均。全量目标域各用实拍 3,472、剪贴画 3,401、艺术图 1,844 张，测试集沿用原划分。1,560 张时近邻传播额外纳入约 632 张伪标签图，5 胜、7 平、6 负。', [highBudgetSource, latest, report], '备查');
+const fullCounts = Object.values(highBudget.domains).map(domain => domain.full.budget);
+const sourceCount = highBudget.protocol.source_train;
+const formatCount = n => n.toLocaleString('en-US');
+const budgetTable = Object.entries(highBudget.overall).map(([budget, row]) => {
+  if (budget === 'full') {
+    const from = formatCount(sourceCount + Math.min(...fullCounts));
+    const to = formatCount(sourceCount + Math.max(...fullCounts));
+    return ['各域全部候选图', `${from} 至 ${to}`, formatPct(100 * row.accuracy)];
+  }
+  return [formatCount(Number(budget)) + ' 张', formatCount(sourceCount + Number(budget)), formatPct(100 * row.accuracy)];
+});
+resultTable(s, [['目标域标签数', '带标签训练图数', '三域准确率'], ...budgetTable], [216, 240, 182], 63, 192, 55);
+heading(s, '1,040 张到全量标签', 749, 213, 456, blue, 20);
+const extraGain = 100 * (highBudget.overall.full.accuracy - highBudget.overall['1040'].accuracy);
+text(s, `${signed(extraGain)} 个百分点`, 749, 265, 455, 66, 29, { color: teal, bold: true });
+text(s, '各域全量标签数为 1,844 至 3,472 张。\n独立测试集保持原划分。', 749, 340, 455, 81, 16, { color: muted });
+rect(s, 749, 440, 455, 1, line);
+heading(s, '1,560 张时加入近邻传播', 749, 463, 455, ink, 18);
+const highPropagation = highBudget.propagation['1560'];
+text(s, `${formatPct(100 * highPropagation.fixed)} 到 ${formatPct(100 * highPropagation.propagation)}`, 749, 512, 455, 49, 20, { color: muted });
+source(s, '高预算补充对照。共同预算平均 18 个条件，全量平均六个域与划分条件。');
+
 s = slide('参考文献', '数据集、预训练表示及查询与传播方法', 0,
   '论文用于追溯数据集、模型与基础方法。第十三阶段的配对结果、代码和完整报告由本组仓库归档。', [...Object.values(links), report], '参考');
 const refs = [
@@ -416,12 +442,12 @@ const repoLink = text(s, '完整实验与配对证据见第五组研究报告', 
 repoLink.text.get('第五组研究报告').link = { uri: report, isExternal: true };
 
 const duration = notes.reduce((total, entry) => total + entry.duration, 0);
-if (duration !== 570 || deck.slides.items.length !== 17) throw new Error(`Unexpected talk length or slide count: ${duration}`);
+if (duration !== 570 || deck.slides.items.length !== 18) throw new Error(`Unexpected talk length or slide count: ${duration}`);
 const sequence = [...deck.slides.items];
 [sequence[5], sequence[6]] = [sequence[6], sequence[5]];
 [notes[5], notes[6]] = [notes[6], notes[5]];
 deck.slides.reorder(sequence.map(slide => slide.id));
-const notesMd = ['# 第五组答辩讲稿', '', '14 页主讲用时 9 分 30 秒，预留 30 秒机动，另有 2 页备查与参考文献。提问时段为 2 分钟。', '', '前 7 页用时 3 分 30 秒。两项方法、对照和结果安排在第 8–14 页，共 6 分钟。', ''];
+const notesMd = ['# 第五组答辩讲稿', '', '14 页主讲用时 9 分 30 秒，预留 30 秒机动，另有 3 页备查与参考文献。提问时段为 2 分钟。', '', '前 7 页用时 3 分 30 秒。两项方法、对照和结果安排在第 8–14 页，共 6 分钟。', ''];
 for (const n of notes) {
   notesMd.push(`## ${n.title}`, '', `${n.duration ? `${n.duration} 秒。` : `${n.kind}。`}${n.cue}`, '',
     `资料来源 ${n.sources.map((url, i) => `[${i + 1}](${url})`).join('、')}`, '');
@@ -438,8 +464,8 @@ await finalizePresentation({
   integrityValidatorPath: path.join(skill, 'container_tools/inspect_presentation_package_integrity.py'),
   layoutValidatorPath: path.join(skill, 'container_tools/inspect_presentation_layout_geometry.py'),
   layoutArgs: ['--expected-slide-size-emu', '12192000,6858000',
-    ...[3, 12, 13].flatMap(n => ['--require-native-table-slide', String(n)])],
-  explicitTotalSlideCount: 17, requiredNativeChartOwnerSlides: [11, 16], requiredNativeTableOwnerSlides: [3, 12, 13],
+    ...[3, 12, 13, 17].flatMap(n => ['--require-native-table-slide', String(n)])],
+  explicitTotalSlideCount: 18, requiredNativeChartOwnerSlides: [11, 16], requiredNativeTableOwnerSlides: [3, 12, 13, 17],
   fontPolicy: { basis: 'design', families: [font] }, verifyArtifactToolImport: true,
   receiptPath: path.join(draft, `validation-${Date.now()}.json`),
 });

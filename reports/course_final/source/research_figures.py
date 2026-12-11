@@ -4,9 +4,10 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from matplotlib.font_manager import FontProperties
+from matplotlib.ticker import PercentFormatter
 from pathlib import Path
 
-def build_figures(out,rows):
+def build_figures(out,rows,high_budget):
     out.mkdir(parents=True,exist_ok=True)
     plt.rcParams.update({'font.family':'Microsoft YaHei','axes.unicode_minus':False,'font.size':11,'axes.spines.top':False,'axes.spines.right':False,'savefig.dpi':190})
     blue='#2479A6';navy='#16324F';orange='#D17E31';green='#388375'
@@ -70,3 +71,22 @@ def build_figures(out,rows):
     arrow((6.38,1.30),(6.81,1.30))
     box(6.92,.33,2.99,1.94,'教师一致性筛选\n\n图甲：教师判杯，纳入\n图乙：教师判碗，舍弃','#E8F3EF')
     save(f,'propagation_example.png')
+
+    domains = {'Real':'实拍图', 'Clipart':'剪贴画', 'Art':'艺术图'}
+    budgets = [520, 780, 1040, 1300, 1560]
+    f, axes = plt.subplots(1, 3, figsize=(10, 3.55), sharey=True)
+    for ax, (domain, label) in zip(axes, domains.items()):
+        records = high_budget['domains'][domain]
+        observed = [records[str(b)]['accuracy'] for b in budgets]
+        full = records['full']
+        ax.plot(budgets, observed, color=blue, lw=1.9, marker='o', ms=4)
+        ax.plot([budgets[-1], full['budget']], [observed[-1], full['accuracy']], color=green, lw=1.5, ls='--')
+        ax.scatter(full['budget'], full['accuracy'], color=green, marker='D', s=29, zorder=5)
+        ax.set_title(label, loc='left', color=navy)
+        ax.set_xticks([520, 1040, full['budget']])
+        ax.yaxis.set_major_formatter(PercentFormatter(xmax=1, decimals=1))
+        ax.grid(axis='y', alpha=.2)
+    axes[0].set_ylabel('独立测试集准确率')
+    f.supxlabel('每个目标域的真实标注数（张）', y=.02, fontsize=10)
+    f.tight_layout(rect=(0,.06,1,1))
+    save(f, 'high_budget_accuracy.png')

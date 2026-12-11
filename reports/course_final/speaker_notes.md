@@ -1,6 +1,6 @@
 # 第五组答辩讲稿
 
-14 页主讲用时 9 分 30 秒，预留 30 秒机动，另有 2 页备查与参考文献。提问时段为 2 分钟。
+14 页主讲用时 9 分 30 秒，预留 30 秒机动，另有 3 页备查与参考文献。提问时段为 2 分钟。
 
 前 7 页用时 3 分 30 秒。两项方法、对照和结果安排在第 8–14 页，共 6 分钟。
 
@@ -84,9 +84,9 @@
 
 ## 两种训练改进都在低预算下带来收益
 
-50 秒。我们先验证了更换特征模型的收益，再固定每组标签，单独检验两项训练规则。65 张时渐进权重让初期少数目标图的影响不过大。130 张时近邻传播通过受筛选的伪标签补充监督。下方 31.42 个百分点描述原始实拍和剪贴画两域、各 520 张条件下的跨版本系统表现，其中包含骨干、训练设置与随机种子的变化。下一步可以研究加了传播的模型再参与新一轮选样后有什么效果。
+50 秒。我们固定每组真标签，单独检验两种训练规则。65 张时渐进权重减少首批目标图对训练的过度影响，130 张时传播通过受筛选的伪标签补充监督。加到 1,560 张后，传播的平均差值接近零。把 1,040 张真标签加到全量候选图，三域平均只再提高 0.24 个百分点。历史 31.42 个百分点是原始两域各 520 张的跨版本系统提升。
 
-资料来源 [1](https://github.com/SereinSuper/officehome-active-learning/blob/main/docs/cumulative_accuracy_summary.md)、[2](https://github.com/SereinSuper/officehome-active-learning/blob/main/studies/11_siglip_active_learning/results/REPORT.md)、[3](https://github.com/SereinSuper/officehome-active-learning/blob/main/studies/13_so400m_active/results/REPORT.md)、[4](https://github.com/SereinSuper/officehome-active-learning/blob/main/reports/course_final/course_research_report.md)
+资料来源 [1](https://github.com/SereinSuper/officehome-active-learning/blob/main/docs/cumulative_accuracy_summary.md)、[2](https://github.com/SereinSuper/officehome-active-learning/blob/main/studies/11_siglip_active_learning/results/REPORT.md)、[3](https://github.com/SereinSuper/officehome-active-learning/blob/main/studies/13_so400m_active/results/REPORT.md)、[4](https://github.com/SereinSuper/officehome-active-learning/blob/main/reports/course_final/source/high_budget_evidence.json)、[5](https://github.com/SereinSuper/officehome-active-learning/blob/main/reports/course_final/course_research_report.md)
 
 ## 传播参数与配对口径
 
@@ -99,6 +99,12 @@
 备查。组合与可靠性共享随机首批。聚类方案在第一轮也改了选择方式。需要说明 BADGE 时，SigLIP 2 Base 在 520 张的对应数据为组合 93.48%、BADGE 93.54%、可靠性 93.55%。该阶段结果与当前 So400m 曲线使用不同骨干。
 
 资料来源 [1](https://github.com/SereinSuper/officehome-active-learning/blob/main/studies/13_so400m_active/results/REPORT.md)、[2](https://github.com/SereinSuper/officehome-active-learning/blob/main/studies/11_siglip_active_learning/results/REPORT.md)
+
+## 用到全量候选图后，准确率只小幅上升
+
+备查。新增标签沿用原标注顺序，每轮 65 张。共同预算按 18 个条件平均，全量模型按两套划分的六个域条件平均。全量目标域各用实拍 3,472、剪贴画 3,401、艺术图 1,844 张，测试集沿用原划分。1,560 张时近邻传播额外纳入约 632 张伪标签图，5 胜、7 平、6 负。
+
+资料来源 [1](https://github.com/SereinSuper/officehome-active-learning/blob/main/reports/course_final/source/high_budget_evidence.json)、[2](https://github.com/SereinSuper/officehome-active-learning/blob/main/studies/13_so400m_active/results/REPORT.md)、[3](https://github.com/SereinSuper/officehome-active-learning/blob/main/reports/course_final/course_research_report.md)
 
 ## 参考文献
 

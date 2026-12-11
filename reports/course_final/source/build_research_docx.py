@@ -101,7 +101,7 @@ def main():
         if n==3 and values[0][0]=='阶段':ratios=[.09,.43,.48] if '问题' in values[0][1] else [.12,.65,.23]
         if n==3 and values[0][0]=='研究问题':ratios=[.24,.35,.41]
         if n==3 and values[0][0]=='成员':ratios=[.10,.31,.59]
-        keep_together=values[0][0] in {'预算／域','研究问题','成员'}
+        keep_together=values[0][0] in {'预算／域','研究问题','成员','每域真标签预算'}
         for col,r in zip(t.columns,ratios):col.width=Mm(172*r)
         for index,values_row in enumerate(values):
             row=t.add_row();trpr=row._tr.get_or_add_trPr();trpr.append(node('cantSplit'))

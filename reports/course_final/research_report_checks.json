@@ -1,11 +1,11 @@
 {
-  "pages": 28,
+  "pages": 29,
   "chapters": 13,
-  "sections": 33,
-  "native_tables": 16,
-  "figures": 7,
-  "external_links": 26,
-  "source_blocks_preserved": 589,
+  "sections": 34,
+  "native_tables": 17,
+  "figures": 8,
+  "external_links": 27,
+  "source_blocks_preserved": 624,
   "heading_pages": {
     "摘要": 3,
     "绪论：少量标签应当花在哪里": 4,
@@ -15,11 +15,11 @@
     "受控筛选：更深微调还是更强预训练表示": 11,
     "低预算标签利用：从权重重平衡到近邻传播": 12,
     "最终验证：强表示下哪些收益能够保持": 16,
-    "贡献归因、可信度与研究工作量": 20,
+    "贡献归因、可信度与研究工作量": 21,
     "结论与后续研究": 22,
-    "附录 A：阶段映射、参数与实验规模": 23,
-    "附录 B：复现入口、证据与成员说明": 26,
-    "参考文献": 28
+    "附录 A：阶段映射、参数与实验规模": 24,
+    "附录 B：复现入口、证据与成员说明": 27,
+    "参考文献": 29
   },
   "toc_pages_verified": true,
   "key_values_verified": [
@@ -34,20 +34,25 @@
     "4.18",
     "6.29",
     "0.85",
-    "BADGE"
+    "BADGE",
+    "96.58",
+    "96.42",
+    "3,472",
+    "1,560",
+    "5,409"
   ],
   "propagation_table_page": 17,
   "out_of_page_characters": 0,
-  "body_paragraphs_with_two_character_indent": 133,
+  "body_paragraphs_with_two_character_indent": 135,
   "has_headers_or_footers": false,
   "sha256": {
-    "course_research_report.docx": "f093b199a33db70427d04fcd035240afa9cfdc676a0c8c0449db46ec65611612",
-    "course_research_report.pdf": "3f3362d2ec9f10ebc8cc033c1e5363554b31fca294a2d743d91794780fb5eaf8",
-    "course_research_report.md": "1dd925dfb3fe9aca5f5603c8729a548b48e8ce500735be9d1d0941e07e383bec"
+    "course_research_report.docx": "57271fbac8ca1802da0a37ddbcec635a07602486b0453c7974b8a4725227232e",
+    "course_research_report.pdf": "2fffd9c95e8973e3a23f45ee7e8cff763d36f09f3ac6fc4d89c1f156d2e4f9d7",
+    "course_research_report.md": "c7093360571578afbf278faffdb3dad8fab9f01f56f918c10159ea6e749c5aa2"
   },
   "visual_review": {
     "status": "passed",
-    "pages": 28,
+    "pages": 29,
     "method": "Microsoft Word PDF export and Poppler PNG renders, all pages visually inspected"
   }
 }

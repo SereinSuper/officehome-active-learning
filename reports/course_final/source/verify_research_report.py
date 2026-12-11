@@ -39,15 +39,15 @@ def main():
             s=re.sub(r'\[([^\]]+)\]\((.*?)\)',r'\1',s);blocks.append(s)
     missing=[s for s in blocks if norm(s) not in flat]
     assert not missing,missing[:3]
-    assert table_count==16 and figures==7
+    assert table_count==17 and figures==8
     for label in ('数据划分、初始基线与渐进权重','模型微调与骨干对照','主动选样与对照分析','近邻传播与稳定性验证'):
         assert label in flat, label
     assert '答辩按四部分组织' not in flat
     assert 'TOC' in instr and not re.search(r'\bPAGE\b',instr) and len(links)>=24
     reader=PdfReader(pdf);pages=[p.extract_text() for p in reader.pages];full=norm(''.join(pages))
-    tokens=['31.42','885','15,176','92.09','93.18','94.67','18/18','3.41','4.18','6.29','0.85','BADGE']
+    tokens=['31.42','885','15,176','92.09','93.18','94.67','18/18','3.41','4.18','6.29','0.85','BADGE','96.58','96.42','3,472','1,560','5,409']
     for t in tokens:assert norm(t) in full,t
-    for n in range(1,16):assert f'E{n:02}' in full
+    for n in range(1,17):assert f'E{n:02}' in full
     headings=[x[2:] for x in body.splitlines() if x.startswith('# ')]
     assert len(headings)==13
     heading_pages=[]
