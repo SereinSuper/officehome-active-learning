@@ -9,7 +9,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('repo',type=Path)
     ap.add_argument('--out',type=Path,default=Path('output'))
-    ap.add_argument('--date',default='2026-12-05')
+    ap.add_argument('--date',default='2026-12-11')
     args=ap.parse_args();repo=args.repo.resolve();out=args.out.resolve()
     out.mkdir(parents=True,exist_ok=True)
     def read(rel):return json.loads((repo/rel).read_text(encoding='utf-8'))
@@ -92,6 +92,6 @@ def main():
     (out / 'course_research_report.md').write_text(f'# {title}\n\n{subtitle}\n\n第五组，成员 A、B、C、D；材料更新 {args.date}\n\n'+md_content, encoding='utf-8')
 
     build_figures(out/'figures', rows)
-    print('Prepared narrative, verified 648 metrics / 885 trajectories, and five figures.')
+    print('Prepared the report and six figures, and verified 648 metric points and 885 trajectories.')
 
 if __name__=='__main__':main()

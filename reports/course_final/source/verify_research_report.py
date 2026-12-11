@@ -39,7 +39,10 @@ def main():
             s=re.sub(r'\[([^\]]+)\]\((.*?)\)',r'\1',s);blocks.append(s)
     missing=[s for s in blocks if norm(s) not in flat]
     assert not missing,missing[:3]
-    assert table_count==14 and figures==6
+    assert table_count==16 and figures==7
+    for label in ('数据划分、初始基线与渐进权重','模型微调与骨干对照','主动选样与对照分析','近邻传播与稳定性验证'):
+        assert label in flat, label
+    assert '答辩按四部分组织' not in flat
     assert 'TOC' in instr and not re.search(r'\bPAGE\b',instr) and len(links)>=24
     reader=PdfReader(pdf);pages=[p.extract_text() for p in reader.pages];full=norm(''.join(pages))
     tokens=['31.42','885','15,176','92.09','93.18','94.67','18/18','3.41','4.18','6.29','0.85','BADGE']
@@ -57,13 +60,17 @@ def main():
         assert re.search(re.escape(norm(title))+r'\.*'+str(page),toc),(title,page)
     assert '第五组' in norm(pages[0])
     assert all(len(norm(t))>120 for t in pages[1:])
+    propagation_pages=[i+1 for i,t in enumerate(pages) if '表4So400m固定同一批标签的近邻传播对照' in norm(t)]
+    assert len(propagation_pages)==1
+    propagation_text=norm(pages[propagation_pages[0]-1])
+    assert '130／三域' in propagation_text and '260／实拍图' in propagation_text
     overflow=[]
     with pdfplumber.open(pdf) as p:
         for i,page in enumerate(p.pages):
             for ch in page.chars:
                 if ch['text'].strip() and (ch['x0']<0 or ch['x1']>page.width+1 or ch['top']<0 or ch['bottom']>page.height+1):overflow.append((i+1,ch['text']))
     assert not overflow,overflow[:10]
-    result={'pages':len(pages),'chapters':len(headings),'sections':sum(x.startswith('## ') for x in body.splitlines()),'native_tables':table_count,'figures':figures,'external_links':len(links),'source_blocks_preserved':len(blocks),'heading_pages':dict(zip(headings,heading_pages)),'toc_pages_verified':True,'key_values_verified':tokens,'out_of_page_characters':0,'body_paragraphs_with_two_character_indent':len(body_paras),'has_headers_or_footers':False,'sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [docx,pdf,root/'course_research_report.md']}}
+    result={'pages':len(pages),'chapters':len(headings),'sections':sum(x.startswith('## ') for x in body.splitlines()),'native_tables':table_count,'figures':figures,'external_links':len(links),'source_blocks_preserved':len(blocks),'heading_pages':dict(zip(headings,heading_pages)),'toc_pages_verified':True,'key_values_verified':tokens,'propagation_table_page':propagation_pages[0],'out_of_page_characters':0,'body_paragraphs_with_two_character_indent':len(body_paras),'has_headers_or_footers':False,'sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [docx,pdf,root/'course_research_report.md']}}
     (root/'research_report_checks.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8');print(json.dumps(result,ensure_ascii=False,indent=2))
 
 if __name__=='__main__':main()

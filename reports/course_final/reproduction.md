@@ -6,15 +6,15 @@
 
 ## 文件
 
-- `course_research_report.pdf` / `.docx` / `.md`：当前 34 页研究报告，围绕方法动机、受控证据与解释组织。
+- `course_research_report.pdf` / `.docx` / `.md`：当前 28 页研究报告，含证据总览、关键迭代、两项低预算改进和四人技术分工。
 - `research_report_manifest.json` / `research_report_checks.json`：研究版页数、文件哈希、正文一致性、目录与视觉检查。
-- `course_presentation_contributions.pptx`：提交版共 17 页。14 页主讲约 9 分 30 秒，预留 30 秒换人和停顿。两页备查供提问时使用，最后一页列参考文献。方法示意图、数据表和结果曲线可编辑。
+- `course_presentation_contributions.pptx`：提交版共 17 页。14 页主讲约 9 分 30 秒，预留 30 秒机动。两页备查供提问时使用，最后一页列参考文献。方法示意图、数据表和结果曲线可编辑。
 - `work_summary.md`：工作、提升、贡献及 885 条轨迹的统计口径。
-- `speaker_notes.md`：逐页提示和四人讲述安排，正式讲述合计 570 秒。
+- `speaker_notes.md`：逐页提示和时间安排，正式讲述合计 570 秒。
 - `defense_questions.md`：答辩前需要掌握的问题与回答边界。
 - `source/`：材料生成器及文字输入。修改文字后应重新检查分页和幻灯片布局。
 
-第五组成员为 A、B、C、D。逐页讲稿记录四人的答辩安排。AI 协助情况见报告。
+第五组成员为 A、B、C、D。四项技术职责和 AI 协助情况见报告。
 
 ## 复现实验
 
@@ -36,15 +36,15 @@ python studies/13_so400m_active/report.py artifacts/study13
 
 ## 当前研究报告：阅读与重新生成
 
-当前成品为 `course_research_report.pdf` 与 `course_research_report.docx`，本机 Word 导出均为 34 页。报告按研究问题组织，使用连贯论证解释动机、设计、结果与局限；`course_research_report.md` 是同源正文。Word 和 PDF 取消页眉、页脚和页面页码，正文使用首行缩进 2 字符的段落样式。
+当前成品为 `course_research_report.pdf` 与 `course_research_report.docx`，本机 Word 导出均为 28 页。报告按研究问题组织，使用连贯论证解释动机、设计、结果与局限；`course_research_report.md` 是同源正文。Word 和 PDF 取消页眉、页脚和页面页码，正文使用首行缩进 2 字符的段落样式。
 
-研究版源稿为 `source/research_content.md`。准备程序读取第十三阶段 648 个指标点及各阶段轨迹归档，生成配对表格并核对 885 条正式轨迹；五幅新图由脚本绘制，另复用归档学习曲线。当前报告没有新增训练，也没有修改历史实验分数。
+研究版源稿为 `source/research_content.md`。准备程序读取第十三阶段 648 个指标点及各阶段轨迹归档，生成配对表格并核对 885 条正式轨迹；六幅图由脚本绘制，另复用归档学习曲线。当前报告没有新增训练，也没有修改历史实验分数。
 
 从仓库根目录运行。排版使用 Windows Microsoft YaHei；最终 PDF 由桌面 Microsoft Word 导出，从而与 Word 保持相同内容和分页。此材料生成过程不需要 GPU，也不依赖 Codex：
 
 ```powershell
 python -m pip install matplotlib python-docx lxml pypdf pdfplumber
-python reports/course_final/source/prepare_research_report.py . --out reports/course_final/source/output/research --date 2026-12-08
+python reports/course_final/source/prepare_research_report.py . --out reports/course_final/source/output/research --date 2026-12-11
 python reports/course_final/source/build_research_docx.py . --source reports/course_final/source/output/research/course_research_report.md --out reports/course_final/source/output/research
 $researchDoc = (Resolve-Path reports/course_final/source/output/research/course_research_report.docx).Path
 $researchPdf = Join-Path (Resolve-Path reports/course_final/source/output/research).Path 'course_research_report.pdf'
@@ -54,7 +54,7 @@ python reports/course_final/source/verify_research_report.py reports/course_fina
 
 `prepare_research_report.py` 可传 `--date YYYY-MM-DD` 修改材料修订日期。Python 可生成正文和 DOCX；上面的自动字段更新与 PDF 导出需要 Windows 桌面 Word。也可在 Word 中手工更新整个目录、保存并导出 PDF，再运行检查程序。重复导出前关闭占用输出 PDF 的阅读器；不同字体或 Word 版本可能改变分页。
 
-验证程序核对 638 个正文和表格文本块、原生表格和图数、证据链接、关键数字、目录实际页码及 PDF 页边界，也检查页眉页脚和正文首行缩进。修改源稿后，应按实际结构更新检查预期，并将最终 PDF 全部渲染、逐页检查。当前发布的 34 页已完成该检查，记录见 `research_report_checks.json`；PDF 直接导出自正式 DOCX。正文、公式和表格可编辑，图以高分辨率图片嵌入。
+验证程序核对 589 个正文和表格文本块，并检查证据链接、关键数字、目录页码、版式和 PDF 页边界。近邻传播的主结果表在同一页内。修改源稿后，应按实际结构更新检查预期，并将最终 PDF 全部渲染、逐页检查。当前发布的 28 页已完成该检查，记录见 `research_report_checks.json`；PDF 直接导出自正式 DOCX。正文、公式和表格可编辑，图以高分辨率图片嵌入。
 
 ## 重新生成答辩 PPT
 

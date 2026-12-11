@@ -1,25 +1,25 @@
 {
   "title": "有限标注下的跨域图像识别：基于 Office-Home 的主动学习与低预算训练",
-  "revision_date": "2026-12-08",
-  "base_repository_commit": "d6c365faf52a4b9333f67ee475907f64872fa654",
-  "pages": 34,
-  "scope": "Submission-ready revision of the existing 13-stage report, with an explanatory worked example and updated formatting",
+  "revision_date": "2026-12-11",
+  "base_repository_commit": "44aa87078fa0e2ab6d30527dfd7f13a7bcf0e188",
+  "pages": 28,
+  "scope": "Condensed 13-stage narrative with more detail on low-budget methods and the agreed technical responsibilities",
   "primary_outputs": [
     "course_research_report.pdf",
     "course_research_report.docx",
     "course_research_report.md"
   ],
   "source": "source/research_content.md",
-  "figures": 6,
+  "figures": 7,
   "headings": 13,
-  "subsections": 44,
-  "source_blocks_preserved": 638,
+  "subsections": 33,
+  "source_blocks_preserved": 589,
   "sha256": {
-    "course_research_report.docx": "42a0be4fb4bed9f260f9818d853b34a3819311d1638ae85c9eb1eb08d773d0e7",
-    "course_research_report.pdf": "53343b8a57578bc9e7d1c2d76de833ba8d0c8b384a0ef2e8d1103fa62def9a99",
-    "course_research_report.md": "7bec8137370d9c0888b4c6377acdc29a86addc9e1edf6ffeb4efc5f0f9fad08e"
+    "course_research_report.docx": "f093b199a33db70427d04fcd035240afa9cfdc676a0c8c0449db46ec65611612",
+    "course_research_report.pdf": "3f3362d2ec9f10ebc8cc033c1e5363554b31fca294a2d743d91794780fb5eaf8",
+    "course_research_report.md": "1dd925dfb3fe9aca5f5603c8729a548b48e8ce500735be9d1d0941e07e383bec"
   },
-  "native_tables": 14,
+  "native_tables": 16,
   "has_headers_or_footers": false,
   "body_first_line_indent_characters": 2
 }

@@ -8,15 +8,15 @@
 
 ## 第五组课程汇报材料
 
-答辩使用 Office-Home 的真实样例引入跨域识别，再用流程图、分域对照和学习曲线解释实验。14 页主讲约 9 分 30 秒，另留 30 秒给换人和停顿。两页备查供 2 分钟提问时使用，最后一页为参考文献。
+答辩使用 Office-Home 的真实样例引入跨域识别，重点讲解渐进权重、近邻传播及同标签对照。14 页主讲约 9 分 30 秒，另留 30 秒机动。两页备查供 2 分钟提问时使用，最后一页为参考文献。
 
-- [34 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：围绕“表示瓶颈—查询价值—低预算标签利用”展开，解释每项方法的动机、假设、对照、效果与原因；包括 6 幅图、核心公式、负结果与贡献边界。报告以一轮剪贴画实验说明从选样到评估的过程，13 阶段映射和参数集中在附录。Word 和 PDF 正文首行缩进 2 字符，取消页眉页脚。
+- [28 页研究报告（PDF，当前版）](reports/course_final/course_research_report.pdf) · [可编辑 Word](reports/course_final/course_research_report.docx) · [报告文字](reports/course_final/course_research_report.md)：绪论汇总主要对照，正文保留关键迭代，详述渐进权重和近邻传播的动机、实现及证据。报告含 7 幅图，早期完整对照、13 阶段映射和参数见附录。Word 和 PDF 正文首行缩进 2 字符，取消页眉页脚。
 - [最终答辩 PPT（17 页）](reports/course_final/course_presentation_contributions.pptx) · [逐页提示与用时](reports/course_final/speaker_notes.md)
 - [工作、提升与贡献总结](reports/course_final/work_summary.md)（含 885 条轨迹的统计口径）
 - [答辩问题与回答边界](reports/course_final/defense_questions.md)
 - [实验复现入口、材料生成与环境说明](reports/course_final/reproduction.md) · [材料生成器](reports/course_final/source)
 
-第五组成员为 A、B、C、D。逐页讲稿和报告记录答辩分工，AI 协助情况见报告。旧版报告和 PPT 可从 [Git 历史归档](https://github.com/SereinSuper/officehome-active-learning/tree/8573b9a2c58552ef2039a3eeaaad5ef78a1c1a74/reports) 查阅。
+第五组成员为 A、B、C、D。技术职责及 AI 协助情况见报告。旧版报告和 PPT 可从 [Git 历史归档](https://github.com/SereinSuper/officehome-active-learning/tree/8573b9a2c58552ef2039a3eeaaad5ef78a1c1a74/reports) 查阅。
 
 ## 相对初版的累计提升
 
@@ -89,7 +89,7 @@
 - [复现步骤与数据准备](docs/reproduction.md)
 - [全新环境实跑验证与耗时](docs/clean_environment_validation.md)
 - [结果边界与失败分析](docs/limitations.md)
-- [四人建议分工与AI协助说明](docs/contributions.md)
+- [四人技术分工与 AI 协助说明](docs/contributions.md)
 - [答辩概念与复核清单](docs/defense_notes.md)
 
 ## 快速开始：克隆与检查

@@ -99,6 +99,9 @@ def main():
         n=len(values[0]);t=doc.add_table(rows=0,cols=n);t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False
         ratios={2:[.29,.71],3:[.25,.40,.35],4:[.34,.22,.22,.22],5:[.20]*5}[n]
         if n==3 and values[0][0]=='阶段':ratios=[.09,.43,.48] if '问题' in values[0][1] else [.12,.65,.23]
+        if n==3 and values[0][0]=='研究问题':ratios=[.24,.35,.41]
+        if n==3 and values[0][0]=='成员':ratios=[.10,.31,.59]
+        keep_together=values[0][0] in {'预算／域','研究问题','成员'}
         for col,r in zip(t.columns,ratios):col.width=Mm(172*r)
         for index,values_row in enumerate(values):
             row=t.add_row();trpr=row._tr.get_or_add_trPr();trpr.append(node('cantSplit'))
@@ -110,7 +113,7 @@ def main():
                 for side,w in [('top',75),('bottom',75),('left',85),('right',85)]:margins.append(node(side,w=w,type='dxa'))
                 pr.append(margins)
                 q=cell.paragraphs[0];q.paragraph_format.space_after=Pt(0);q.paragraph_format.line_spacing=Pt(15)
-                q.paragraph_format.keep_with_next=(index==0)
+                q.paragraph_format.keep_with_next=(index==0 or (keep_together and index<len(values)-1))
                 if index>0 and re.fullmatch(r'[+−\-\d.,%／/ ]+',value):q.alignment=WD_ALIGN_PARAGRAPH.RIGHT
                 text(q,value)
                 # Apply table font to regular runs and hyperlink runs equally.

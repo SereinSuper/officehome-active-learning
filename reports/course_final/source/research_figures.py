@@ -60,3 +60,13 @@ def build_figures(out,rows):
         ax.set_title(f'{b} 张标签，18 个配对');ax.set_xlabel('传播 − 固定标签（百分点）');ax.grid(axis='x',alpha=.15)
         ax.set_yticks([2.5,9.5,16.5],['Real','Clipart','Art']);ax.invert_yaxis()
     axes[1].tick_params(labelleft=True);f.tight_layout();save(f,'propagation_pairs.png')
+
+    f,ax=plt.subplots(figsize=(10,2.65))
+    ax.set(xlim=(0,10),ylim=(0,2.65))
+    ax.axis('off')
+    box(.08,.33,2.54,1.94,'目标训练池\n\n已标图的类别为杯\n每轮恢复真标签')
+    arrow((2.72,1.30),(3.14,1.30))
+    box(3.25,.33,3.03,1.94,'相近图像更新类别概率\n\n图甲：杯，0.86\n图乙：杯，0.91')
+    arrow((6.38,1.30),(6.81,1.30))
+    box(6.92,.33,2.99,1.94,'教师一致性筛选\n\n图甲：教师判杯，纳入\n图乙：教师判碗，舍弃','#E8F3EF')
+    save(f,'propagation_example.png')

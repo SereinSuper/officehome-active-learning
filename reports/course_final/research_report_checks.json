@@ -1,25 +1,25 @@
 {
-  "pages": 34,
+  "pages": 28,
   "chapters": 13,
-  "sections": 44,
-  "native_tables": 14,
-  "figures": 6,
+  "sections": 33,
+  "native_tables": 16,
+  "figures": 7,
   "external_links": 26,
-  "source_blocks_preserved": 638,
+  "source_blocks_preserved": 589,
   "heading_pages": {
     "摘要": 3,
     "绪论：少量标签应当花在哪里": 4,
     "数据、实验协议与方法基础": 6,
     "从基线失败中识别表示瓶颈": 9,
-    "语义分歧、微调与可靠性：查询改进的设计和边界": 12,
-    "受控筛选：更深微调还是更强预训练表示": 16,
-    "低预算标签利用：从权重重平衡到近邻传播": 19,
-    "最终验证：强表示下哪些收益能够保持": 22,
-    "贡献归因、可信度与研究工作量": 26,
-    "结论与后续研究": 29,
-    "附录 A：阶段映射、参数与实验规模": 30,
-    "附录 B：复现入口、证据与成员说明": 32,
-    "参考文献": 34
+    "语义分歧、微调与可靠性：查询改进的设计和边界": 10,
+    "受控筛选：更深微调还是更强预训练表示": 11,
+    "低预算标签利用：从权重重平衡到近邻传播": 12,
+    "最终验证：强表示下哪些收益能够保持": 16,
+    "贡献归因、可信度与研究工作量": 20,
+    "结论与后续研究": 22,
+    "附录 A：阶段映射、参数与实验规模": 23,
+    "附录 B：复现入口、证据与成员说明": 26,
+    "参考文献": 28
   },
   "toc_pages_verified": true,
   "key_values_verified": [
@@ -36,17 +36,18 @@
     "0.85",
     "BADGE"
   ],
+  "propagation_table_page": 17,
   "out_of_page_characters": 0,
-  "body_paragraphs_with_two_character_indent": 200,
+  "body_paragraphs_with_two_character_indent": 133,
   "has_headers_or_footers": false,
   "sha256": {
-    "course_research_report.docx": "42a0be4fb4bed9f260f9818d853b34a3819311d1638ae85c9eb1eb08d773d0e7",
-    "course_research_report.pdf": "53343b8a57578bc9e7d1c2d76de833ba8d0c8b384a0ef2e8d1103fa62def9a99",
-    "course_research_report.md": "7bec8137370d9c0888b4c6377acdc29a86addc9e1edf6ffeb4efc5f0f9fad08e"
+    "course_research_report.docx": "f093b199a33db70427d04fcd035240afa9cfdc676a0c8c0449db46ec65611612",
+    "course_research_report.pdf": "3f3362d2ec9f10ebc8cc033c1e5363554b31fca294a2d743d91794780fb5eaf8",
+    "course_research_report.md": "1dd925dfb3fe9aca5f5603c8729a548b48e8ce500735be9d1d0941e07e383bec"
   },
   "visual_review": {
     "status": "passed",
-    "pages": 34,
+    "pages": 28,
     "method": "Microsoft Word PDF export and Poppler PNG renders, all pages visually inspected"
   }
 }
