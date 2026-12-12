@@ -18,6 +18,123 @@
 
 第五组成员为 A、B、C、D。技术职责及 AI 协助情况见报告。旧版报告和 PPT 可从 [Git 历史归档](https://github.com/SereinSuper/officehome-active-learning/tree/8573b9a2c58552ef2039a3eeaaad5ef78a1c1a74/reports) 查阅。
 
+## 项目结构
+
+```text
+officehome-active-learning/
+├── README.md                       项目入口与复现路线
+├── experiments/                    第 01–06 阶段的代码、协议和结果
+├── studies/
+│   ├── 07_training_capacity/       微调容量筛选
+│   ├── 08_clip_backbone/           CLIP 骨干筛选
+│   ├── 09_backbone_active_learning/ 骨干与逐轮选样对照
+│   ├── 10_siglip_domain_weights/   SigLIP 2 与域权重
+│   ├── 11_siglip_active_learning/  SigLIP 2 闭环主动学习
+│   ├── 12_siglip_followups/        首批聚类、传播与 So400m 对照
+│   ├── 13_so400m_active/           So400m 近邻传播与自主选样
+│   └── high_budget/                高预算脚本、原始 CSV 和重跑说明
+├── reports/course_final/           最终 PPT、Word、PDF 和答辩材料
+├── docs/                           环境、数据准备与验证记录
+├── scripts/                        实验入口、归档核验和结果比较
+├── environment-win64.explicit.txt  Windows x86-64 的 Conda 构建锁
+└── requirements.txt                Python 依赖
+```
+
+## 复现步骤
+
+| 手头的资源和目标 | 入口 |
+| --- | --- |
+| 只有仓库，想检查已发布的材料和数据 | [只核验结果](#只核验结果) |
+| 有 Windows x86-64 和 CUDA GPU，想重新下载数据、提取特征并训练 | [从头重跑](#从头重跑) |
+| 已有匹配的特征和前置记录，想复跑指定实验 | [复用缓存重跑](#复用缓存重跑) |
+
+克隆后，在仓库根目录运行检查和复现命令。重跑时可用 `git rev-parse HEAD` 记录代码版本，和实验输出一并保存。
+
+### 只核验结果
+
+Git 和 Python 3.11 或更新版本即可运行仓库检查。
+
+```powershell
+git clone https://github.com/SereinSuper/officehome-active-learning.git
+cd officehome-active-learning
+python scripts/verify_repository.py
+```
+
+- `"passed": true` 表示第 01–06 阶段的归档哈希、锁定代码和逐轮选样记录通过检查。这一步无需下载数据或训练。
+- 高预算结果可以直接阅读[首轮 54 行配对指标](studies/high_budget/results/paired_results.csv)和[第二轮 60 行指标](studies/high_budget/saturation_results/saturation_metrics.csv)，并按[哈希核验步骤](studies/high_budget/README.md#核对结果)对照课程报告。
+
+### 从头重跑
+
+首次克隆使用默认 `artifacts/` 路径。先建立锁定环境，再准备数据、权重并运行第一阶段。历史环境使用 Windows x86-64、Python 3.13.5 和 PyTorch 2.10.0+cu128。精确比较用同一套二进制构建，JPEG 解码和 BLAS 实现的差异可能改变图像特征及选样顺序。[环境与数据准备](docs/reproduction.md)
+
+<details>
+<summary>安装并检查 Windows CUDA 环境</summary>
+
+```powershell
+conda create --prefix .\.conda-env --file environment-win64.explicit.txt --yes --no-default-packages
+conda env config vars set --prefix .\.conda-env PYTHONNOUSERSITE=1
+conda run --prefix .\.conda-env --no-capture-output python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+conda run --prefix .\.conda-env --no-capture-output python -m pip install -r requirements.txt
+conda run --prefix .\.conda-env --no-capture-output python scripts/check_environment.py --require-locked --require-cuda
+conda run --prefix .\.conda-env --no-capture-output python -m pip check
+```
+
+环境检查核对 Conda 包构建、JPEG、BLAS 与 CUDA。采用旧环境生成过缓存时，可用新的输出根目录重建资源，避免混用。环境锁适用于 Windows x86-64。安装所需的下载与首次运行耗时见[全新环境验证记录](docs/clean_environment_validation.md)。
+
+</details>
+
+先运行冻结 ResNet-18 基线，再对照历史的准确率、宏平均召回率、选样顺序和标签。
+
+```powershell
+# 01：下载数据、提取ResNet特征、运行冻结基线及分析
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 01_baseline --prepare --execute
+
+# 先核对第一阶段，再继续耗时更长的实验
+conda run --prefix .\.conda-env --no-capture-output python scripts/compare_replay.py --stage 01_baseline --require-exact
+```
+
+<details>
+<summary>继续运行第 02–05 阶段并核对历史结果</summary>
+
+```powershell
+# 02：准备图像缓存，运行ResNet微调、容量对照和诊断
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 02_resnet_finetuning --prepare --execute
+
+# 03：下载CLIP权重、提取特征、运行匹配冻结对照
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 03_frozen_clip --prepare --execute
+
+# 04：先测速，再运行语义分歧、多划分、BADGE与消融及分析
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 04_semantic_exploration --execute
+
+# 05：生成冻结前缀缓存，运行LoRA与主动选样及同标签对照
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 05_lora_active_learning --prepare --execute
+
+# 五阶段完成后检查全部新运行结果
+conda run --prefix .\.conda-env --no-capture-output python scripts/compare_replay.py --require-exact --output artifacts/replay_comparison.json
+```
+
+后续阶段读取前置协议、选样记录或预测。使用相同的资源根目录按顺序运行。完整 ResNet 检查点和图像缓存需要额外磁盘空间。
+
+</details>
+
+第六阶段使用[可靠性选样与伪标签复现入口](docs/stage06_reproduction.md)。第 07–13 阶段按 [studies/](studies/) 各目录的说明准备对应资源。重点复现近邻传播，见[第十三阶段](studies/13_so400m_active/README.md#复现)。继续跑每域 780 张到全量候选图，见[高预算实验](studies/high_budget/README.md#重跑前的准备)。
+
+### 复用缓存重跑
+
+已有同协议资源时，将它们放在默认 `artifacts/` 位置，或按[本机路径配置示例](docs/reproduction.md#本机资源配置格式)填写 `local_paths.json`。早期统一入口用 `--use-local` 读取自定义路径。高预算入口在配置文件存在时自动读取，其阶段缓存和输出位置见[前置资源清单](studies/high_budget/README.md#重跑前的准备)。
+
+例如，已有第 10–13 阶段所需的缓存和 520 张锚点预测时，可以用 CPU 先跑一个配对条件。
+
+```powershell
+conda run --prefix .\.conda-env --no-capture-output python studies/high_budget/run.py --repo . --output artifacts/high_budget/paired --threads 4 --pilot
+```
+
+小试通过后，在同一输出目录去掉 `--pilot`，续跑首轮 18 个条件，再做第二轮两套划分与全量对照。报告脚本从本地逐图预测重算 CSV，完整命令及比较方法见[高预算执行顺序](studies/high_budget/README.md#执行顺序)。如果目标是重跑第 05 阶段，已有冻结前缀缓存和其他前置资源时可用下列命令。
+
+```powershell
+conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 05_lora_active_learning --use-local --execute
+```
+
 ## 相对初版的累计提升
 
 在相同的 Office-Home 原始划分上，实拍图和剪贴画各使用 520 张目标域标注。两域平均测试准确率从冻结 ResNet-18＋组合选样的 **63.43%** 提高到冻结 SigLIP 2＋可靠性选样＋渐进权重的 **94.85%**，累计提升 **31.42 个百分点**。
@@ -94,92 +211,6 @@
 - [四人技术分工与 AI 协助说明](docs/contributions.md)
 - [答辩概念与复核清单](docs/defense_notes.md)
 
-## 快速开始：克隆与检查
-
-以下命令在 **Windows PowerShell** 中运行。需要Git和可用的Conda命令；锁定环境会安装Python 3.13.5。后续命令均在仓库根目录执行。
-
-```powershell
-git clone https://github.com/SereinSuper/officehome-active-learning.git
-cd officehome-active-learning
-conda --version
-conda run -n base --no-capture-output python scripts/verify_repository.py
-```
-
-最后一条只使用Python标准库，检查归档文件哈希、协议中的代码哈希、Python语法及选样记录，不下载数据、不训练模型。输出中`"passed": true`表示这些检查通过；它不等于全流程训练复现成功。
-
-## 安装训练环境：锁定Windows二进制构建
-
-历史环境为Windows、Python 3.13.5、PyTorch 2.10.0+cu128、RTX 3060 Laptop 6GB。完整五阶段训练需要可用的NVIDIA CUDA GPU。
-
-**仅固定Python包的版本号还不够。** 例如Pillow 11.1.0的PyPI安装包使用libjpeg-turbo，而历史Conda构建使用JPEG 9；NumPy的OpenBLAS和MKL构建也不同。已实测这种差异会改变图像特征和主动选样结果。核对历史实验请使用随仓库提供的Windows x86_64构建锁：
-
-```powershell
-conda create --prefix .\.conda-env --file environment-win64.explicit.txt --yes --no-default-packages
-conda env config vars set --prefix .\.conda-env PYTHONNOUSERSITE=1
-conda run --prefix .\.conda-env --no-capture-output python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
-conda run --prefix .\.conda-env --no-capture-output python -m pip install -r requirements.txt
-conda run --prefix .\.conda-env --no-capture-output python scripts/check_environment.py --require-locked --require-cuda
-conda run --prefix .\.conda-env --no-capture-output python -m pip check
-```
-
-环境检查应输出`"passed": true`。检查工具核对Conda包构建记录、JPEG解码库、NumPy的BLAS实现和CUDA；它不代替后续训练验证。`conda run`保证子进程使用该环境的DLL和Python，无需激活脚本。不要只替换Python解释器却省略Conda环境配置。
-
-构建锁记录77个包的官方下载地址和校验值，不依赖原电脑的Anaconda安装目录或系统包；requirements固定官方CLIP代码版本。安装需要访问Anaconda软件源、PyTorch软件源、PyPI和GitHub。锁文件仅适用于Windows x86_64，不适用于macOS或Linux。
-
-上述Windows CUDA版PyTorch安装包约2.87 GB，此外还有约294 MB的Conda包和其他依赖。pip默认可以复用软件安装包缓存；这不等于复用旧Python环境或实验结果。创建新环境通常不需要额外加`--no-cache-dir`，否则可能增加大量重复下载时间。
-
-如果已经按旧版README在pip环境中生成过实验缓存，切换环境后请使用新的`--artifact-root`，例如给所有阶段和比较命令都加`--artifact-root artifacts/locked`。更换环境不会自动重建已经存在的特征或训练结果。
-
-## 新电脑：从原始数据开始复现
-
-**第一次克隆时不要加`--use-local`。** 按以下顺序逐条执行，确认前一步成功后再运行下一步：
-
-```powershell
-# 01：下载数据、提取ResNet特征、运行冻结基线及分析
-conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 01_baseline --prepare --execute
-
-# 先核对第一阶段，再继续耗时更长的实验
-conda run --prefix .\.conda-env --no-capture-output python scripts/compare_replay.py --stage 01_baseline --require-exact
-
-# 02：准备图像缓存，运行ResNet微调、容量对照和诊断
-conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 02_resnet_finetuning --prepare --execute
-
-# 03：下载CLIP权重、提取特征、运行匹配冻结对照
-conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 03_frozen_clip --prepare --execute
-
-# 04：先测速，再运行语义分歧、多划分、BADGE与消融及分析
-conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 04_semantic_exploration --execute
-
-# 05：生成冻结前缀缓存，运行LoRA与主动选样及同标签对照
-conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 05_lora_active_learning --prepare --execute
-```
-
-后续阶段会读取前阶段的协议、源域配置、选样记录或预测，不能在输入未准备时直接跳到第五阶段。只想查看将执行哪些命令，可以去掉`--execute`；命令预览不会下载或训练，也不会检查所有输入文件是否存在。
-
-五阶段完成后，检查新运行记录并与历史结果比较：
-
-```powershell
-conda run --prefix .\.conda-env --no-capture-output python scripts/compare_replay.py --require-exact --output artifacts/replay_comparison.json
-```
-
-完整协议包含543条学习轨迹、4,887个预算点。`--require-exact`要求准确率、宏平均召回率、选样顺序和选中标签均与历史记录一致；不同则返回非零退出码。它检查的是本次新生成的结果，`verify_repository.py`检查的是随Git提供的历史档案。时间记录、文件路径和模型文件字节不在这里的精确比较范围内；预测复算和检查点重载由各阶段分析脚本执行。
-
-原图下载约1.13 GB，CLIP权重约354 MB，另需下载ResNet权重。缓存和完整检查点会占用额外磁盘空间，历史ResNet完整轨迹超过10 GB，请预留数十GB空间。本次全新环境的五阶段命令合计约3小时35分钟，含阶段准备和分析；另有约57分钟的首次原图下载、校验和解压，以及环境安装时间。第四阶段计入修复前失败与续跑耗时，初始pip诊断和排查时间不计入该合计。详见[实测时间表](docs/clean_environment_validation.md)，这些不是其他机器或网络条件下的耗时保证。
-
-## 已有资源：复用本机缓存
-
-仅当仓库根目录已有有效的`local_paths.json`，并且它指向的原图、缓存、权重和前阶段记录仍然存在时使用。原实验机器已配置此文件；新克隆不会带上它。配置格式见[本机资源配置说明](docs/reproduction.md#本机资源配置格式)。
-
-```powershell
-# 先预览命令，不训练
-conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 05_lora_active_learning --use-local
-
-# 确认输入就绪后执行，输出仍写入本仓库artifacts
-conda run --prefix .\.conda-env --no-capture-output python scripts/run_experiment.py 05_lora_active_learning --use-local --execute
-```
-
-如果使用其他已经安装依赖的环境，应先核对二进制构建；Conda环境仍通过`conda run`执行。本轮LoRA只训练最后视觉模块的低秩参数，冻结前11层的激活可复用；上述耗时不代表全CLIP微调成本。
-
 ## 输出位置与参数
 
 | 路径 | 内容 |
@@ -189,6 +220,7 @@ conda run --prefix .\.conda-env --no-capture-output python scripts/run_experimen
 | `artifacts/cache/` | 特征、中间激活和预训练权重 |
 | `artifacts/replays/<阶段>/` | 新运行的协议、逐轮记录、预测、统计和图表 |
 | `artifacts/checkpoints/<阶段>/` | 使用独立检查点目录的阶段模型；第一阶段模型随其运行结果保存 |
+| `artifacts/high_budget/paired/`、`artifacts/high_budget/saturation/` | 高预算两轮新运行的记录与复算结果 |
 
 第三、四、五阶段的结果子目录分别为`clip_results`、`adaptive_results`、`coupled_results`，前两阶段为`results`。分析脚本完成后，在其中查看`summary.json`、`budget_metrics.csv`和`figures/`。
 
@@ -216,3 +248,5 @@ conda run --prefix .\.conda-env --no-capture-output python scripts/run_experimen
 - **哈希不匹配：** 不要关闭校验。检查是否混用了不同版本的代码、数据或缓存；需要时在新的资源目录按顺序重建。
 
 **2026-12-01已完成全新环境实跑验证。** 从GitHub独立克隆、新建隔离环境、下载原图与权重，五阶段共543条轨迹、4,887个预算点的准确率、宏平均召回率、选样顺序和标签均与历史一致，24组额外对照指标也一致。修复了Python包二进制构建差异，以及第四阶段入口漏生成测速文件的问题。验证使用原Windows电脑的RTX 3060 Laptop 6GB；其他硬件和操作系统未实测。完整经过、失败与续跑记录、分阶段耗时见[验证报告](docs/clean_environment_validation.md)。
+
+高预算实验已用标准目录和匹配缓存独立试跑两轮的代表条件及一个全量模型，两份归档 CSV 已从本地预测全量复算并逐字节核对。[高预算实验说明](studies/high_budget/README.md)
