@@ -1,0 +1,13 @@
+{
+  "split": "20261217",
+  "cutoff_budgets": [
+    1300,
+    1560
+  ],
+  "propagation_budget": 1560,
+  "source_train": 3849,
+  "first_budget": 1040,
+  "full_target_uses_every_pool_image": true,
+  "prior_protocol_sha256": "acd743ebeaebd8ef5900a537e7176a0a23e0d8cdb23a1892b7a53d3316e2d461",
+  "implementation_sha256": "a379f04027d6a73bd89303400f4a53482ecc2e78ef6e3df26bae2851894d6d23"
+}

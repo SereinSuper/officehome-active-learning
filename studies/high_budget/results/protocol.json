@@ -1,0 +1,21 @@
+{
+  "archived_study13_protocol_sha256": "f080cece1d67360488ced00266bfe1267584a4a999d7735c490a871becce506a",
+  "so400m_feature_sha256": "7313540df306e0fb4dfdea3de1ffa5795bad11d8f87787862941c4699f499771",
+  "query_feature_sha256": "955a818f4cb70e0813375667275950278223e99ca740cdb0e8a252b3e9139396",
+  "teacher_text_feature_sha256": "918a92264e21f8ea9a5a687bf837843f3a66217e776ebca47184bd09fdb97991",
+  "code_sha256": "3852ab24f48d6872c1ac952b9bec0fa674bdc2d1861a702964b6bb03196a7fdf",
+  "numpy": "2.1.3",
+  "scipy": "1.15.3",
+  "sklearn": "1.6.1",
+  "threads": 4,
+  "budgets": [
+    520,
+    780,
+    1040
+  ],
+  "cases": 18,
+  "batch_size": 65,
+  "continuation": "SigLIP 2 Base reliable_scheduled",
+  "query_uses_propagation": false,
+  "evaluation": "matched fixed labels with frozen So400m"
+}

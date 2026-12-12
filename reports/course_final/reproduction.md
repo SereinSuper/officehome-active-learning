@@ -32,6 +32,8 @@ python studies/13_so400m_active/report.py artifacts/study13
 
 将示例权重路径换成实际路径；采用官方 Big Vision 归档时，给 `encode` 增加 `--vision-archive D:\weights\siglip2_so400m16_256.npz`。标准目录不需要 `--use-local`；使用旧机器资源配置时才添加该参数。完整说明及中断续跑方式见[第十三阶段说明](../../studies/13_so400m_active/README.md)。
 
+如需重跑 780、1,040、1,300、1,560 张及全量候选图对照，见[高预算补充实验](../../studies/high_budget/README.md)，其中提供原始指标 CSV、两轮运行入口和本地复算步骤。
+
 审计需要本地生成的逐图预测。仓库中的历史审计记录是已有实验的证据，不能代替新机器上的重跑。本次材料整理未重新执行训练。PDF 已逐页渲染检查；PPT 已在桌面 PowerPoint 中打开并逐页导出检查，也通过包结构、图表数据和 Artifact Tool 重新导入检查。
 
 ## 当前研究报告：阅读与重新生成
